@@ -1,26 +1,426 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/*  Theme tokens — "Washi" (light, warm manga paper) is the default;  */
+/*  "Night Ops" (dark) mirrors the original logo palette.             */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f4efe4;
+  --bg-deep: #ece5d4;
+  --surface: #fdfaf2;
+  --line: rgba(25, 28, 37, 0.12);
+  --line-strong: rgba(25, 28, 37, 0.28);
+  --ink: #191c25;
+  --faint: #5c6270;
+  --crimson: #b02a24;
+  --cyan: #0c7d86;
+  --ember: #c25f17;
+  --gold: #8a6a2f;
+  --glow-crimson: rgba(176, 42, 36, 0.08);
+  --glow-cyan: rgba(12, 125, 134, 0.08);
+  --scrollbar-track: #d9d0ba;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0b10;
+  --bg-deep: #12141d;
+  --surface: #151823;
+  --line: rgba(241, 237, 227, 0.09);
+  --line-strong: rgba(241, 237, 227, 0.22);
+  --ink: #f1ede3;
+  --faint: #97a0b5;
+  --crimson: #e0453f;
+  --cyan: #5ee1e6;
+  --ember: #e8772e;
+  --gold: #ffd9a0;
+  --glow-crimson: rgba(224, 69, 63, 0.07);
+  --glow-cyan: rgba(94, 225, 230, 0.06);
+  --scrollbar-track: #1a1d29;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-faint: var(--faint);
+  --color-crimson: var(--crimson);
+  --color-cyan: var(--cyan);
+  --color-ember: var(--ember);
+  --color-gold: var(--gold);
+  --font-display: var(--font-nexa), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-kanji: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ------------------------------------------------------------------ */
+/*  Base                                                              */
+/* ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+  /* native scrollbar hidden — the bamboo ninja rail replaces it */
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  overflow-x: clip;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+/* film grain — a static fractal-noise tile blended over everything for
+   depth. Static on purpose: animated grain burns CPU for no story. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.05;
+}
+
+[data-theme="dark"] body::after {
+  opacity: 0.06;
+}
+
+/* Pre-hydration preloader cover. On a first visit the head script stamps
+   [data-preloading] before first paint, so this solid cover hides the hero
+   until React's animated gate (z-100) mounts and takes over — no flash of
+   the page before the preloader. The Preloader drops the flag once its gate
+   has painted; the failsafe animation clears the cover if JS never boots. */
+html[data-preloading] {
+  overflow: hidden;
+}
+html[data-preloading]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--bg-deep);
+  animation: preload-failsafe 0s linear 6s forwards;
+}
+@keyframes preload-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+::selection {
+  background: var(--crimson);
+  color: #f1ede3;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Section background motifs — each section gets its own texture     */
+/* ------------------------------------------------------------------ */
+.bg-grid {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.bg-dots {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* seigaiha — traditional japanese wave pattern, drawn with radial rings */
+.bg-seigaiha {
+  background-image: radial-gradient(
+      circle at 50% 110%,
+      transparent 28%,
+      var(--line) 29%,
+      transparent 31%,
+      transparent 42%,
+      var(--line) 43%,
+      transparent 45%,
+      transparent 56%,
+      var(--line) 57%,
+      transparent 59%
+    );
+  background-size: 72px 40px;
+}
+
+/* terminal scanlines for the cyber sections */
+.bg-scanlines {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 3px,
+    var(--line) 3px,
+    var(--line) 4px
+  );
+}
+
+/* diagonal hardwood court lines for basketball moments */
+.bg-court {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent 0px,
+    transparent 46px,
+    var(--line) 46px,
+    var(--line) 47px
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reveal entrances — IntersectionObserver flips .is-in; pure CSS     */
+/*  does the rest. Hidden state exists only when JS is present (.js). */
+/* ------------------------------------------------------------------ */
+.reveal-item {
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .reveal-item:not(.is-in) {
+  opacity: 0;
+  transform: translateY(26px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-item:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Panel — the house card language: sharp frame, corner ticks,       */
+/*  vertical spines. Distinct from the rounded-card default.          */
+/* ------------------------------------------------------------------ */
+.panel {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+/* corner ticks: top-left + bottom-right L-marks that sharpen on hover */
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--line-strong);
+  transition: border-color 0.4s ease, width 0.4s ease, height 0.4s ease;
+  pointer-events: none;
+}
+.panel::before {
+  top: -1.5px;
+  left: -1.5px;
+  border-right: none;
+  border-bottom: none;
+}
+.panel::after {
+  bottom: -1.5px;
+  right: -1.5px;
+  border-left: none;
+  border-top: none;
+}
+.panel:hover::before,
+.panel:hover::after {
+  width: 22px;
+  height: 22px;
+  border-color: var(--panel-accent, var(--crimson));
+}
+
+/* vertical spine text for panels */
+.v-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* segmented chakra gauge track */
+.gauge-ticks {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 8px,
+    var(--bg) 8px,
+    var(--bg) 10px
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Genjutsu (404) — the illusion swallows the page chrome: no footer, */
+/*  no bamboo rail. The dock stays as the only tether to reality.      */
+/* ------------------------------------------------------------------ */
+main:has([data-genjutsu]) ~ footer {
+  display: none;
+}
+body:has([data-genjutsu]) [role="scrollbar"] {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Type helpers                                                      */
+/* ------------------------------------------------------------------ */
+.text-outline {
+  -webkit-text-stroke: 1px var(--line-strong);
+  color: transparent;
+}
+
+.kanji {
+  font-family: var(--font-kanji);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Keyframes                                                         */
+/* ------------------------------------------------------------------ */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes equalize {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+}
+
+@keyframes crow-fly {
+  from {
+    transform: translateX(-14vw) translateY(0) rotate(4deg) scale(var(--crow-scale, 1));
+  }
+  50% {
+    transform: translateX(46vw) translateY(-7vh) rotate(-4deg) scale(var(--crow-scale, 1));
+  }
+  to {
+    transform: translateX(114vw) translateY(3vh) rotate(3deg) scale(var(--crow-scale, 1));
+  }
+}
+
+@keyframes crow-flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+
+/* No opacity here on purpose: if an animation ever fails to start, the
+   stamp must still be visible — oversized beats invisible. */
+@keyframes stamp {
+  from {
+    transform: scale(1.55) rotate(-8deg);
+  }
+  60% {
+    transform: scale(0.94) rotate(1.5deg);
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(300%);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce-ball {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  45% {
+    transform: translateY(46%) scale(1, 0.96);
+  }
+  50% {
+    transform: translateY(48%) scale(1.06, 0.88);
+  }
+  55% {
+    transform: translateY(46%) scale(1, 0.96);
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 32s) linear infinite;
+}
+.animate-equalize {
+  animation: equalize 1.1s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.animate-caret {
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+.animate-bounce-ball {
+  animation: bounce-ball 1.4s cubic-bezier(0.5, 0.05, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-equalize,
+  .animate-spin-slow,
+  .animate-bounce-ball {
+    animation: none;
+  }
 }

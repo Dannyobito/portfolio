@@ -1,0 +1,63 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { cn } from "@/lib/utils";
+
+const accentBg: Record<string, string> = {
+  crimson: "bg-crimson",
+  cyan: "bg-cyan",
+  ember: "bg-ember",
+  gold: "bg-gold",
+};
+
+/**
+ * Mob-style mastery meter: reads "???%" until it enters the viewport, then
+ * charges up to its true value.
+ */
+export function MobMeter({ value, accent }: { value: number; accent: string }) {
+  const scope = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const label = labelRef.current;
+      const bar = barRef.current;
+      if (!label || !bar) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        label.textContent = `${value}%`;
+        bar.style.transform = `scaleX(${value / 100})`;
+        return;
+      }
+      const counter = { n: 0 };
+      gsap.set(bar, { scaleX: 0 });
+      gsap.to(counter, {
+        n: value,
+        duration: 1.8,
+        ease: "power3.out",
+        snap: { n: 1 },
+        delay: 0.35,
+        scrollTrigger: { trigger: scope.current, start: "top 88%" },
+        onUpdate: () => {
+          label.textContent = `${counter.n}%`;
+          bar.style.transform = `scaleX(${counter.n / 100})`;
+        },
+      });
+    },
+    { scope, dependencies: [value] }
+  );
+
+  return (
+    <div ref={scope} className="flex items-center gap-3">
+      <div className="relative h-1.5 flex-1 overflow-hidden bg-line">
+        <div ref={barRef} className={cn("h-full origin-left", accentBg[accent])} />
+        {/* segment ticks over the chakra gauge */}
+        <div aria-hidden="true" className="gauge-ticks absolute inset-0" />
+      </div>
+      <span ref={labelRef} className="w-12 text-right font-mono text-xs font-black tabular-nums">
+        ???%
+      </span>
+    </div>
+  );
+}

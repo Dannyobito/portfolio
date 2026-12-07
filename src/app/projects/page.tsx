@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/ui/PageHero";
+import { MissionBoard } from "@/components/projects/MissionBoard";
+import { CTABand } from "@/components/ui/CTABand";
+
+export const metadata: Metadata = {
+  title: "Projects — Mission Board",
+  description:
+    "Seven missions, ranked S to B: a national TIN portal, a fleet management SaaS, analytics dashboards and more. Declassify the dossiers.",
+};
+
+export default function ProjectsPage() {
+  return (
+    <div id="content">
+      <PageHero
+        kanji="任務"
+        chapter="第四章"
+        eyebrow="chapter 04 — mission board"
+        title="Missions, ranked and filed."
+        lead="Every dossier here is a real engagement — government portals, SaaS platforms, marketplaces. Filter by rank, then declassify the ones that interest you."
+        motif="bg-scanlines"
+      />
+      <MissionBoard />
+      <CTABand
+        title="Your project could be the next S-rank."
+        lead="If the mission board convinced you, the summoning scroll is the final chapter."
+      />
+    </div>
+  );
+}

@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local reference material (not part of the app)
+obito-logo.html
+Oluwatobi_Abayomi_Resume (1).pdf
+Oluwatobi_Abayomi_FlowCV_Resume_2026-10-06 (3).pdf
+

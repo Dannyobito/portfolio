@@ -1,0 +1,34 @@
+import { site } from "@/data/site";
+
+/** A One Piece style wanted poster — the recruiter-bait version. */
+export function WantedPoster() {
+  return (
+    <article className="bg-dots group relative overflow-hidden rounded-lg border-4 border-double border-line-strong bg-surface p-8 text-center transition-transform duration-500 hover:-rotate-1">
+      <p className="font-mono text-3xl font-black tracking-[0.3em]">WANTED</p>
+      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.35em] text-faint">
+        for excessive attention to detail
+      </p>
+
+      {/* the mark, in place of a mugshot */}
+      <div className="mx-auto mt-6 flex h-36 w-36 items-center justify-center rounded-md border border-line bg-bg-deep">
+        <span className="font-mono text-4xl font-black tracking-tight transition-transform duration-500 group-hover:scale-110">
+          &lt;O/&gt;
+        </span>
+      </div>
+
+      <p className="mt-6 text-2xl font-black tracking-tight">{site.fullName}</p>
+      <p className="font-mono text-xs text-faint">alias: “{site.name}” · {site.role}</p>
+
+      <div className="mt-5 border-t border-dashed border-line-strong pt-4">
+        <p className="font-mono text-sm">
+          <span className="text-ember">BOUNTY:</span>{" "}
+          <span className="font-black tracking-wide">NEGOTIABLE</span>
+        </p>
+        <p className="mt-2 flex items-center justify-center gap-2 font-mono text-xs text-cyan">
+          <span className="size-1.5 animate-pulse rounded-full bg-cyan" aria-hidden="true" />
+          last seen: {site.location} — open to new missions
+        </p>
+      </div>
+    </article>
+  );
+}
