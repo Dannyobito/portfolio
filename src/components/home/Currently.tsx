@@ -6,9 +6,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const boxScore = [
   { value: 3, suffix: "+", label: "years in the field", stat: "MIN" },
-  { value: 7, suffix: "", label: "projects shipped to production", stat: "PTS" },
-  { value: 9, suffix: "", label: "developers led across two squads", stat: "AST" },
-  { value: 12, suffix: "+", label: "data visualizations built", stat: "REB" },
+  { value: 75, suffix: "%", label: "p50 latency cut on aggregate endpoints", stat: "PTS" },
+  { value: 11, suffix: "", label: "developers led across three squads", stat: "AST" },
+  { value: 604, suffix: "", label: "tests behind the AI sales bot", stat: "REB" },
 ];
 
 /**
@@ -25,7 +25,7 @@ export function Currently() {
             chapter="現況"
             eyebrow="status report"
             title="Currently deployed."
-            lead="Live from the Hidden Leaf of Lagos — running government-scale portals by day, freelance data sagas by night."
+            lead="Live from the Hidden Leaf of Lagos — owning a real-estate platform's API and a crypto wallet's ledger, while leading the frontend crew."
           />
 
           {/* the box score */}
@@ -69,11 +69,11 @@ export function Currently() {
               { cmd: "whoami", out: ["oluwatobi-abayomi · alias: obito"] },
               {
                 cmd: "cat /etc/current-mission",
-                out: ["Datalytix — gov portals & fleet SaaS", "role: frontend/fullstack · since 2025-03"],
+                out: ["Makkan Innovation — Nexus API & AcantPay", "role: fullstack · frontend lead · since 2026-07"],
               },
               {
-                cmd: "ps aux | grep side-quest",
-                out: ["geniex    7 dashboards   12+ visualizations   RUNNING"],
+                cmd: "ps aux | grep ledger",
+                out: ["acantpay   two-leg ledger   balanced   RUNNING"],
               },
               { cmd: "mpc current", out: ["▶ deep-focus.flac  ▁▃▅▇▅▃  128 BPM · on loop"] },
               { cmd: "sudo hire obito", out: ["[sudo] permission granted. → /contact"] },

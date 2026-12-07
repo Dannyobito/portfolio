@@ -50,7 +50,15 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description: site.description,
-  keywords: ["frontend engineer", "fullstack", "React", "Next.js", "TypeScript", "Lagos"],
+  keywords: [
+    "frontend engineer",
+    "fullstack engineer",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "NestJS",
+    "Lagos",
+  ],
   authors: [{ name: site.fullName }],
   openGraph: {
     title: `${site.name} — ${site.role}`,

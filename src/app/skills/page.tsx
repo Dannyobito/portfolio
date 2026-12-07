@@ -7,7 +7,7 @@ import { CTABand } from "@/components/ui/CTABand";
 export const metadata: Metadata = {
   title: "Skills — The Arsenal",
   description:
-    "The jutsu library: React, TypeScript, Next.js, Node and more — every discipline channeled through the anime character who mastered it.",
+    "The jutsu library: React, TypeScript, Next.js, NestJS and more — every discipline channeled through the anime character who mastered it.",
 };
 
 export default function SkillsPage() {
@@ -25,7 +25,7 @@ export default function SkillsPage() {
       <InterestsStrip />
       <CTABand
         title="Techniques are nothing without missions."
-        lead="See the arsenal deployed on real assignments — national portals, fleets, and dashboards by the dozen."
+        lead="See the arsenal deployed on real assignments — multi-tenant SaaS, fintech ledgers, an AI sales bot and national portals."
         ctaLabel="Browse the mission board"
         ctaHref="/projects"
       />

@@ -49,7 +49,7 @@ const chapters: Chapter[] = [
     kanji: "任務",
     title: "Missions",
     story:
-      "Ranked S to B: a national tax portal, a fleet SaaS, seven analytics dashboards, and the squads that shipped them. Every dossier declassified.",
+      "Ranked S to B: a multi-tenant real-estate platform, a crypto wallet's ledger, an AI sales bot, national tax portals, and the squads that shipped them. Every dossier declassified.",
     href: "/projects",
     cta: "Browse missions",
     motif: "bg-scanlines",

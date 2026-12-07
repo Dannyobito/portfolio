@@ -16,7 +16,7 @@ export function FeaturedMissions() {
             chapter="精鋭"
             eyebrow="s-rank missions"
             title="The elite assignments."
-            lead="Two missions with national-scale stakes. The rest of the board is waiting in the archive."
+            lead="Access control, money movement, and the line between code and model output — where being wrong is expensive. The rest of the board is waiting in the archive."
           />
           <Reveal delay={0.2}>
             <Link

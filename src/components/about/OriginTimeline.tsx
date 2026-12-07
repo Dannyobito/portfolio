@@ -8,6 +8,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 import type { TimelineEpisode } from "@/types";
 
+const arcCount = new Set(timeline.map((ep) => ep.arc)).size;
+
 function Episode({ ep, flip }: { ep: TimelineEpisode; flip: boolean }) {
   return (
     <Reveal
@@ -102,7 +104,7 @@ export function OriginTimeline() {
           chapter="時間軸"
           eyebrow="episode guide"
           title="The story so far."
-          lead="Eight episodes, three arcs, zero filler. Scroll to draw the thread."
+          lead={`${timeline.length} episodes, ${arcCount} arcs, zero filler. Scroll to draw the thread.`}
         />
 
         <div ref={ref} className="relative mt-16">

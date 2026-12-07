@@ -90,7 +90,7 @@ Character mapping (from the brief's allowed cast) → engineering disciplines:
 | Nami | One Piece | Data & databases | Navigation = data modeling |
 | Kakashi Hatake | Naruto | Git & deployment | The Copy Ninja literally version-controls jutsu |
 | Minato Namikaze | Naruto | Performance | The Yellow Flash = zero latency |
-| Monkey D. Luffy | One Piece | Team leadership | Captain of the crew (led 5-dev & 4-dev teams) |
+| Monkey D. Luffy | One Piece | Team leadership | Captain of the crew (led 5-, 4- and 2-dev teams) |
 | Cid Kagenou | Eminence in Shadow | Cybersecurity | Operates from the shadows |
 | Sasuke Uchiha | Naruto | UI precision | The Sharingan sees every pixel |
 
@@ -343,11 +343,11 @@ progress line filling underneath; stacks vertically on mobile/reduced-motion) �
 `InterestsStrip` (two counter-flowing marquees: interests with live icons / the toolbelt) →
 `Currently` (status report: **career box score** — MIN/PTS/AST/REB stat tiles with count-ups
 and a 24 shot-clock chip — beside a typed terminal ending in `sudo hire obito`) →
-`FeaturedMissions` (the two S-rank dossiers) → `CTABand`.
+`FeaturedMissions` (the top four S-rank dossiers) → `CTABand`.
 
 ### 8.3 About — Origin Story
-`OriginTimeline` — the resume as an episode guide (EP 01 University of Ilorin 2019 → EP 08
-Geniex 2026), alternating sides on desktop, a **crimson chakra thread that draws itself** down
+`OriginTimeline` — the resume as an episode guide (EP 01 University of Ilorin 2019 → EP 10
+Makkan Innovation 2026; the section lead derives its episode/arc counts from the data), alternating sides on desktop, a **crimson chakra thread that draws itself** down
 the center as you scroll (GSAP scrub), "NOW AIRING" pulses on current roles. →
 `InterestsGrid` — bento with hanko seal chips: anime shelf (four series, each with the lesson it
 taught), music equalizer ("now playing: deep-focus.flac"), cybersecurity recon terminal
@@ -360,10 +360,11 @@ values sworn on Lee/Itachi/Mob/Luffy quotes.
 are covered across the ten disciplines; the character's quote is the hover payoff.
 
 ### 8.5 Projects — Mission Board
-`MissionBoard` — rank filter (ALL / S / A / B with live count + flavor line) over seven real
-missions from the resume: TIN Verification Portal (S), Fleet Management SaaS (S), Enterprise
-Admin Portal (A), Email-Marketing Analytics (A), Real-Estate Marketplace MVP (A), FishDey (B),
-Whisper (B).
+`MissionBoard` — rank filter (ALL / S / A / B with live count + flavor line) over thirteen
+real missions from the resume: Project Nexus, AI Sales Manager, AcantPay, MyPraxisHub, JTB Fleet
+Management, TIN Verification Portal (S); Taxpayer Management Admin Portal, Marketing Analytics
+Suite, Real-Estate Marketplace MVP (A); Confris, OTwiseAI, FishDey, Whisper (B). Array order is
+board order; the home page features the first four S-rank entries.
 
 ### 8.6 MissionCard (flip dossier)
 Front: rank hanko (`RankSeal`, rotates on hover), status chip (deployed = pulsing cyan),
@@ -394,7 +395,7 @@ should offer one clear exit, not a sitemap; the dock remains as the tether.
 
 All copy that changes over time lives in `src/data/` — no page edits needed:
 
-- `site.ts` — name, role, email, tagline, **`url` (replace before deploy!)**, nav items, socials.
+- `site.ts` — name, role, email, tagline, **`url`** (`https://dannyobito.com`; feeds metadata, sitemap and robots), nav items, socials.
 - `projects.ts` — mission dossiers (rank, briefing, report bullets, stack, bounty, status).
 - `timeline.ts` — episode guide entries (arc, org, period, highlights, `current` flag).
 - `skills.ts` — the ten archetypes (character, jutsu name, skills, mastery %, quote, accent)
@@ -437,7 +438,7 @@ npm run start    # serve the production build
 ```
 
 Pre-deploy checklist:
-1. Set the real domain in `src/data/site.ts` (`site.url`).
+1. Confirm `site.url` in `src/data/site.ts` matches the deployed domain.
 2. `npm run build` must be green (it is at time of writing).
 3. Deploy (Vercel: zero config). 4. Confirm Nexa's license covers web embedding.
 5. Optional: real form backend (Resend/Formspree) to replace mailto.

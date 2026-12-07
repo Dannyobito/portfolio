@@ -8,8 +8,8 @@ export const site = {
   email: "dannyobito05@gmail.com",
   tagline: "I build interfaces the way shinobi fight — precise, fast, and a little dramatic.",
   description:
-    "Frontend engineer with 3 years of experience shipping data-intensive dashboards, enterprise admin systems, and SaaS apps with React, TypeScript, Next.js and Node.js.",
-  url: "https://obito.dev",
+    "Frontend and fullstack engineer with 3+ years shipping fintech and national government platforms, multi-tenant SaaS, data-heavy dashboards and enterprise admin systems with React, TypeScript, Next.js and NestJS.",
+  url: "https://dannyobito.com",
 } as const;
 
 export const navItems: NavItem[] = [

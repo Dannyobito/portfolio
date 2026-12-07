@@ -8,7 +8,7 @@ import { CTABand } from "@/components/ui/CTABand";
 export const metadata: Metadata = {
   title: "About — Origin Story",
   description:
-    "From the academy at Ilorin to leading dev squads in Lagos — the origin story of Oluwatobi 'Obito' Abayomi.",
+    "From the academy at Ilorin to sole backend engineer and frontend lead — the origin story of Oluwatobi 'Obito' Abayomi.",
 };
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
         chapter="第二章"
         eyebrow="chapter 02 — origin story"
         title="Every shinobi has an origin."
-        lead="Oluwatobi Abayomi — Obito to the village — is a frontend engineer from Lagos who treats interfaces like technique: practiced daily, refined obsessively, performed with flair. This is how the training arc went."
+        lead="Oluwatobi Abayomi — Obito to the village — is a frontend and fullstack engineer from Lagos who builds the parts of a system where being wrong is expensive: access control, money movement, and the line between deterministic code and model output. He'd rather the system make the wrong thing impossible than document that it's discouraged. This is how the training arc went."
         motif="bg-seigaiha"
       />
       <OriginTimeline />

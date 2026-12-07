@@ -12,7 +12,7 @@ const filters: Filter[] = ["ALL", "S", "A", "B"];
 
 const filterHints: Record<Filter, string> = {
   ALL: "every mission on record",
-  S: "national-scale stakes",
+  S: "money, access & national-scale stakes",
   A: "squad-level operations",
   B: "field training missions",
 };
