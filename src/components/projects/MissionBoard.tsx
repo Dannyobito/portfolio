@@ -23,8 +23,11 @@ export function MissionBoard() {
   const visible = filter === "ALL" ? projects : projects.filter((p) => p.rank === filter);
 
   return (
-    <section className="bg-scanlines relative py-20 sm:py-28">
+    <section className="bg-scanlines relative py-20 sm:py-28" aria-labelledby="mission-board-heading">
       <div className="mx-auto max-w-6xl px-6">
+        <h2 id="mission-board-heading" className="sr-only">
+          Mission board
+        </h2>
         <Reveal className="flex flex-wrap items-center gap-2">
           {filters.map((f) => (
             <button
@@ -35,7 +38,7 @@ export function MissionBoard() {
               className={cn(
                 "rounded-full border px-4 py-2 font-mono text-xs font-bold tracking-widest transition-all duration-300",
                 filter === f
-                  ? "border-crimson bg-crimson text-[#f6f1e6]"
+                  ? "border-crimson bg-crimson text-[#f6f1e6] dark:text-bg-deep"
                   : "border-line text-faint hover:border-line-strong hover:text-ink"
               )}
             >

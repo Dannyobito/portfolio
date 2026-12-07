@@ -111,7 +111,7 @@ dossiers, the hostile-input jokes on the contact form).
 - **GSAP + ScrollTrigger** (`@gsap/react`) — used *only* for scroll-scrubbed and canvas work
   (pinning, parallax, drawn lines, meters, the logo). Entrance animations deliberately do **not**
   use GSAP (see §7.1).
-- **Nexa** (local OTF, six weights, 300–900) as display/body; **JetBrains Mono** (Google) for
+- **Nexa** (local, weights 400/700/900 as WOFF2 subsets of the OTF sources) as display/body; **JetBrains Mono** (Google) for
   code/labels; system serif stack (`--font-kanji`) for kanji glyphs.
 
 ---
@@ -121,7 +121,7 @@ dossiers, the hostile-input jokes on the contact form).
 ```
 obito/
 ├─ public/
-│  ├─ fonts/nexa/                 # NexaLight/Book/Regular/Bold/Heavy/Black .otf
+│  ├─ fonts/nexa/                 # OTF sources + Book/Bold/Black .woff2 subsets (the ones loaded)
 │  └─ resume.pdf                  # downloadable resume (linked from Contact + footer)
 ├─ src/
 │  ├─ app/
@@ -146,10 +146,11 @@ obito/
 │  │  ├─ home/       Hero, Chapters, Currently, InterestsStrip, FeaturedMissions
 │  │  ├─ about/      OriginTimeline, InterestsGrid, Creed
 │  │  ├─ skills/     ArchetypeGrid, MobMeter
-│  │  ├─ projects/   MissionBoard, MissionCard, RankSeal
+│  │  ├─ projects/   MissionBoard, MissionCard, RankSeal, StatusChip, TrainingGrounds
+│  │  ├─ case-file/  CaseFileHeader, MissionBrief, Techniques, BountyLedger, ArsenalAndNotes, CaseFileNav
 │  │  ├─ contact/    WantedPoster, SummonForm, Channels
 │  │  └─ ui/         Button, SectionHeading, PageHero, CTABand
-│  ├─ data/          site, projects, timeline, skills, interests   ← ALL content lives here
+│  ├─ data/          site, projects, case-files/, side-projects, timeline, skills, interests   ← ALL content lives here
 │  ├─ hooks/         useReducedMotion
 │  ├─ lib/           gsap (plugin registration + font-refresh), utils (cn/clamp/lerp)
 │  └─ types/         index.ts — every shared domain type
@@ -177,7 +178,9 @@ Semantic utilities: `bg-bg`, `bg-bg-deep`, `bg-surface`, `text-ink`, `text-faint
 `border-line`, `border-line-strong`, plus the four accents.
 
 ### 5.2 Typography
-- `--font-display` → **Nexa** via `next/font/local` (`public/fonts/nexa`, weights 300–900).
+- `--font-display` → **Nexa** via `next/font/local` (`public/fonts/nexa`, weights 400/700/900). Only
+  the weights the UI uses are loaded, as WOFF2 subsets (Latin, punctuation, arrows) — re-subset with
+  fontTools if a new weight or script is needed.
 - `--font-mono` → **JetBrains Mono** — terminals, labels, eyebrows, code lines.
 - `--font-kanji` → serif stack for kanji seals (`.kanji` helper class).
 
@@ -310,7 +313,7 @@ render the **Tsukuyomi 404** (§8.7).
 | `InkSplash` | Two hand-drawn sumi-e splatter SVGs (heavy drop / dragged slash), `currentColor`. |
 | `CursorRing` | See §6.7. |
 | `Genjutsu404` | See §8.7. |
-| `MobMeter` | `???%` until scrolled into view, then charges to the true value over a segmented gauge (GSAP). |
+| `MobMeter` | `???` until scrolled into view, then charges to the number of missions a discipline shipped on, gauged against the strongest discipline (GSAP). |
 
 UI primitives: `Button` (primary/outline/ghost with katana-shine sweep), `SectionHeading`
 (kanji chapter seal + mono eyebrow + display title + lead), `PageHero` (inner-page opener with
@@ -356,21 +359,34 @@ draws itself and the ball runs it on a motion path, on loop). → `Creed` — fo
 values sworn on Lee/Itachi/Mob/Luffy quotes.
 
 ### 8.4 Skills — The Arsenal
-`ArchetypeGrid` — ten **character files** (see §5.4) with `MobMeter` gauges. All resume skills
-are covered across the ten disciplines; the character's quote is the hover payoff.
+`ArchetypeGrid` — ten **character files** (see §5.4) with `MobMeter` gauges. Each archetype lists
+the missions it was used on (`evidence` slugs); the meter counts them and the "field record" links
+to their case files on hover. The character's quote is the other hover payoff.
 
 ### 8.5 Projects — Mission Board
-`MissionBoard` — rank filter (ALL / S / A / B with live count + flavor line) over thirteen
-real missions from the resume: Project Nexus, AI Sales Manager, AcantPay, MyPraxisHub, JTB Fleet
-Management, TIN Verification Portal (S); Taxpayer Management Admin Portal, Marketing Analytics
-Suite, Real-Estate Marketplace MVP (A); Confris, OTwiseAI, FishDey, Whisper (B). Array order is
-board order; the home page features the first four S-rank entries.
+`MissionBoard` — rank filter (ALL / S / A / B with live count + flavor line) over the missions in
+`data/projects.ts`. Array order is board order; the home page features the first four S-rank
+entries. Cards are written project-first (context → contribution → result) and stay short.
+
+Below the board, `TrainingGrounds` is a collapsed `<details>` shelf of personal and early work
+(`data/side-projects.ts`) — compact cards, no ranks.
+
+**Case files** (`/projects/[slug]`): every mission with an entry in `data/case-files/` gets a
+statically generated page — header, mission brief + squad sheet, numbered techniques (optional code
+snippet), a bounty ledger whose numbers are footnoted to their sources, arsenal, field notes and
+prev/next navigation. Missions without a case file are card-only; unknown slugs 404
+(`dynamicParams = false`). The header panel and the dossier card share a React `<ViewTransition>`
+name (`dossier-<slug>`, `share="baika"`), so the card visibly expands into the file and shrinks back
+— the "Baika no Jutsu". Needs `experimental.viewTransition` in `next.config.ts`; styled in
+`globals.css` (`.baika`), off under reduced motion, and plain navigation where unsupported.
 
 ### 8.6 MissionCard (flip dossier)
 Front: rank hanko (`RankSeal`, rotates on hover), status chip (deployed = pulsing cyan),
 briefing, stack tags, **BOUNTY** line, `DECLASSIFY` button. Clicking flips the card in 3D
 (`preserve-3d` + `backface-hidden`) to the **field report**: scanline texture, 機密 stamp,
-role, mission bullets, "reseal dossier". Works on touch (click, not hover).
+role, mission bullets, links, "reseal dossier" and — when a case file exists — the crimson
+"倍化 baika — full file" button (the front also has a small "full file ↗"). Works on touch (click,
+not hover). Status chips: deployed pulses cyan, in development pulses ember.
 
 ### 8.7 Contact — Send a Summon
 `WantedPoster` (One Piece-style: WANTED for excessive attention to detail, `<O/>` mugshot,
@@ -396,9 +412,11 @@ should offer one clear exit, not a sitemap; the dock remains as the tether.
 All copy that changes over time lives in `src/data/` — no page edits needed:
 
 - `site.ts` — name, role, email, tagline, **`url`** (`https://dev.dannyobito.com`; feeds metadata, sitemap and robots), nav items, socials.
-- `projects.ts` — mission dossiers (rank, briefing, report bullets, stack, bounty, status).
+- `projects.ts` — mission dossiers (rank, briefing, report bullets, stack, bounty, status, links).
+- `case-files/<slug>.ts` — the full write-up per mission, registered in `case-files/index.ts`.
+- `side-projects.ts` — the training-grounds shelf.
 - `timeline.ts` — episode guide entries (arc, org, period, highlights, `current` flag).
-- `skills.ts` — the ten archetypes (character, jutsu name, skills, mastery %, quote, accent)
+- `skills.ts` — the ten archetypes (character, jutsu name, skills, evidence slugs, quote, accent)
   and the `toolbelt` marquee list.
 - `interests.ts` — the four interests + the creed quotes.
 
@@ -425,7 +443,7 @@ Types for all of it in `src/types/index.ts`.
 - **OG image** `src/app/opengraph-image.png` (1200×630; rendered from a hand-built HTML
   template via headless browser) + alt text — this is the card chat apps and feeds show when
   the URL is shared. Twitter `summary_large_image` configured.
-- `icon.svg` Mangekyō favicon, `sitemap.ts`, `robots.ts`, JSON-LD Person schema.
+- `icon.svg` Mangekyō favicon, `sitemap.ts` (pages + every case file), `robots.ts`, JSON-LD Person schema.
 
 ## 12. Running & shipping
 

@@ -25,7 +25,7 @@ export const confris: CaseFile = {
     },
     {
       title: "Componentized pages",
-      body: "Submission summaries, detail headers and author tables were split into shared components — including a reusable table header adopted across the author views — so the author, editor and owner dashboards stay visually and behaviourally consistent.",
+      body: "Submission summaries, detail headers and author tables were split into shared components — including a reusable table header adopted across the author views — so the author, editor and owner dashboards stay visually and behaviorally consistent.",
     },
   ],
   results: [

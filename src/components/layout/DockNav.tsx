@@ -62,6 +62,13 @@ function NavIcon({ icon }: { icon: NavItem["icon"] }) {
  * blur once scrolling starts. One ink pill glides behind the active page;
  * items magnify near the pointer on desktop.
  */
+/** A nav item owns its route and everything nested under it (e.g. case files under /projects). */
+function ownsRoute(href: string, pathname: string) {
+  if (href === "/") return pathname === "/";
+
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function DockNav() {
   const pathname = usePathname();
   const [stuck, setStuck] = useState(false);
@@ -81,7 +88,7 @@ export function DockNav() {
     const move = () => {
       const pill = pillRef.current;
       if (!pill) return;
-      const idx = navItems.findIndex((n) => n.href === pathname);
+      const idx = navItems.findIndex((n) => ownsRoute(n.href, pathname));
       const target = idx >= 0 ? itemRefs.current[idx] : null;
       if (!target) {
         pill.style.opacity = "0";
@@ -176,7 +183,7 @@ export function DockNav() {
         />
 
         {navItems.map((item, i) => {
-          const active = pathname === item.href;
+          const active = ownsRoute(item.href, pathname);
           return (
             <Link
               key={item.href}
@@ -192,7 +199,8 @@ export function DockNav() {
               )}
             >
               <NavIcon icon={item.icon} />
-              <span className="hidden text-sm font-bold tracking-wide md:block">{item.label}</span>
+              {/* icon-only on small screens, but the name is always announced */}
+              <span className="sr-only text-sm font-bold tracking-wide md:not-sr-only">{item.label}</span>
             </Link>
           );
         })}

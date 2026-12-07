@@ -6,7 +6,8 @@ export const site = {
   role: "Frontend / Fullstack Engineer",
   location: "Lagos, Nigeria",
   email: "dannyobito05@gmail.com",
-  tagline: "I build interfaces the way shinobi fight — precise, fast, and a little dramatic.",
+  /** Short hero sub-line; `description` stays the longer meta description. */
+  tagline: "Access control, money movement and interfaces that feel alive. Lagos · working worldwide.",
   description:
     "Frontend and fullstack engineer with 3+ years shipping fintech and national government platforms, multi-tenant SaaS, data-heavy dashboards and enterprise admin systems with React, TypeScript, Next.js and NestJS.",
   url: "https://dev.dannyobito.com",

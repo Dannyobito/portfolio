@@ -4,11 +4,12 @@ import { KanjiBackdrop } from "@/components/effects/KanjiBackdrop";
 import { Reveal } from "@/components/effects/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
+/* The page-load stat counts *down* from 14 s like a shot clock. */
 const boxScore = [
-  { value: 3, suffix: "+", label: "years in the field", stat: "MIN" },
-  { value: 75, suffix: "%", label: "p50 latency cut on aggregate endpoints", stat: "PTS" },
-  { value: 11, suffix: "", label: "developers led across three squads", stat: "AST" },
-  { value: 604, suffix: "", label: "tests behind the AI sales bot", stat: "REB" },
+  { value: 3, from: 0, prefix: "", suffix: "+", label: "years in the field", stat: "MIN" },
+  { value: 1, from: 14, prefix: "<", suffix: " s", label: "page loads, down from 14 s", stat: "PTS" },
+  { value: 75, from: 0, prefix: "", suffix: "%", label: "lower p50 on ledger analytics", stat: "REB" },
+  { value: 11, from: 0, prefix: "", suffix: "", label: "developers led across three squads", stat: "AST" },
 ];
 
 /**
@@ -48,7 +49,7 @@ export function Currently() {
                   <div key={s.label} className="group/stat px-4 py-5 transition-colors duration-300 hover:bg-bg-deep">
                     <p className="font-mono text-[10px] tracking-[0.25em] text-ember">{s.stat}</p>
                     <p className="mt-1 text-4xl font-black tabular-nums tracking-tight">
-                      <CountUp value={s.value} suffix={s.suffix} />
+                      <CountUp value={s.value} from={s.from} prefix={s.prefix} suffix={s.suffix} />
                     </p>
                     <p className="mt-1 text-xs leading-snug text-faint">{s.label}</p>
                   </div>
@@ -75,6 +76,7 @@ export function Currently() {
                 cmd: "ps aux | grep ledger",
                 out: ["acantpay   two-leg ledger   balanced   RUNNING"],
               },
+              { cmd: "ls ~/side-quests", out: ["tessraos/   event-ops platform   BUILDING"] },
               { cmd: "mpc current", out: ["▶ deep-focus.flac  ▁▃▅▇▅▃  128 BPM · on loop"] },
               { cmd: "sudo hire obito", out: ["[sudo] permission granted. → /contact"] },
             ]}

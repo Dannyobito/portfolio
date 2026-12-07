@@ -56,7 +56,7 @@ export function InterestsStrip() {
           </span>
         ))}
       </Marquee>
-      <Marquee reverse className="mt-4 opacity-70">
+      <Marquee reverse className="mt-4 opacity-80">
         {toolbelt.map((tool) => (
           <span key={tool} className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
             {tool}

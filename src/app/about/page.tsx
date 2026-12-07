@@ -19,7 +19,7 @@ export default function AboutPage() {
         chapter="第二章"
         eyebrow="chapter 02 — origin story"
         title="Every shinobi has an origin."
-        lead="Oluwatobi Abayomi — Obito to the village — is a frontend and fullstack engineer from Lagos who builds the parts of a system where being wrong is expensive: access control, money movement, and the line between deterministic code and model output. He'd rather the system make the wrong thing impossible than document that it's discouraged. This is how the training arc went."
+        lead="I'm Oluwatobi Abayomi — Obito to the village — a frontend and fullstack engineer from Lagos who builds the parts of a system where being wrong is expensive: access control, money movement, and the line between deterministic code and model output. I'd rather the system make the wrong thing impossible than document that it's discouraged. This is how the training arc went."
         motif="bg-seigaiha"
       />
       <OriginTimeline />

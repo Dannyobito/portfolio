@@ -111,7 +111,7 @@ export function MissionCard({ project }: { project: Project }) {
                 <Link
                   href={fileHref}
                   tabIndex={flipped ? 0 : -1}
-                  className="group/baika inline-flex items-center gap-2 rounded-full bg-crimson px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#f6f1e6] transition-transform duration-300 hover:scale-105"
+                  className="group/baika inline-flex items-center gap-2 rounded-full bg-crimson px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#f6f1e6] dark:text-bg-deep transition-transform duration-300 hover:scale-105"
                 >
                   <span className="kanji text-xs normal-case tracking-normal" aria-hidden="true">
                     倍化

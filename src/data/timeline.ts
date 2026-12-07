@@ -54,8 +54,8 @@ export const timeline: TimelineEpisode[] = [
     period: "Sep 2024 — Dec 2024",
     location: "Remote",
     summary:
-      "Led four developers to a real-estate marketplace MVP. Standardized Git workflow, reviews as ritual — merge conflicts down 70%.",
-    highlights: ["Led a 4-dev team", "Merge conflicts −70%"],
+      "Led four developers to a real-estate marketplace MVP. Standardized the Git workflow and made reviews a ritual — then reviewed and merged more than half the team's pull requests myself.",
+    highlights: ["Led a 4-dev team", "62 of 119 PRs merged"],
   },
   {
     episode: 6,
@@ -65,8 +65,8 @@ export const timeline: TimelineEpisode[] = [
     period: "Jan 2025 — Mar 2025",
     location: "Harlow, England (remote)",
     summary:
-      "Two production apps on an agile team: built Confris's abstract and manuscript submission-and-review workflow end to end, and shipped OTwiseAI's triage assessment and specialist assign/reassign flows for UK local authorities.",
-    highlights: ["Confris review workflow", "OTwiseAI triage flow", "TanStack Query server state"],
+      "Two production apps on an agile team. On Confris, a multi-tenant conference platform, I owned the author experience — submissions, resubmissions and a document uploader that previews PDFs off the main thread. On OTwiseAI I was the top committer, building the triage system and role dashboards for UK local authorities.",
+    highlights: ["Confris author experience", "OTwiseAI top committer", "TanStack Query & Table"],
   },
   {
     episode: 7,
@@ -76,8 +76,8 @@ export const timeline: TimelineEpisode[] = [
     period: "Mar 2025 — Jul 2026",
     location: "Lagos, Nigeria",
     summary:
-      "Back at the dojo that trained me, this time on Nigeria's national revenue infrastructure: built the JTB Fleet Management platform full-stack, led a 5-dev team on the taxpayer-management admin portal, shipped the Tax Refund module, and refactored the TIN Verification Portal used by thousands.",
-    highlights: ["TIN portal at national scale", "Fleet platform full-stack", "Led a 5-dev squad"],
+      "Back at the dojo that trained me, this time on Nigeria's national revenue infrastructure. I built a fleet-management SaaS full-stack and led its delivery, led a five-developer team on the revenue service's admin portal, bootstrapped the Joint Revenue Board's admin portal, built an election-monitoring back office, and wrote the TIN Verification Portal used by thousands.",
+    highlights: ["TIN portal, sole author", "Race-safe fleet approvals", "Led a 5-dev squad"],
   },
   {
     episode: 8,
@@ -87,8 +87,8 @@ export const timeline: TimelineEpisode[] = [
     period: "Oct 2025 — Mar 2026",
     location: "Remote, India",
     summary:
-      "Two dashboards of a marketing analytics suite (email and SEO) end to end: 11 pages, ~160 components and 35 visualisations on a four-layer component architecture.",
-    highlights: ["35 visualisations", "Four-layer component architecture"],
+      "Built the Email and SEO dashboards of a marketing analytics suite end to end from Figma — faithful down to every interaction state — on a custom chart library of my own: a TopoJSON world map, an engagement heatmap and paged trend charts.",
+    highlights: ["Custom chart library", "Figma-faithful to every state"],
   },
   {
     episode: 9,
@@ -109,8 +109,8 @@ export const timeline: TimelineEpisode[] = [
     period: "Jul 2026 — present",
     location: "Remote, Nigeria",
     summary:
-      "Sole backend engineer on Project Nexus, a multi-tenant real-estate operations platform, and on AcantPay, a crypto/fiat wallet — while leading two frontend engineers. Shipped an AI WhatsApp lead-qualification bot along the way.",
-    highlights: ["Sole backend, two platforms", "p50 latency −75%", "AI sales bot"],
+      "Sole backend engineer on Project Nexus, a multi-tenant real-estate operations platform, and backend engineer on AcantPay, a crypto/fiat wallet — while leading two frontend engineers and building an AI WhatsApp sales assistant. Off the clock, I'm building TessraOS, my own event-operations platform.",
+    highlights: ["Sole backend on Nexus", "p50 latency −75%", "AI sales assistant", "Side quest: TessraOS"],
     current: true,
   },
 ];

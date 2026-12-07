@@ -56,14 +56,14 @@ export function Hero() {
         </p>
 
         <h1 className={entrance("mt-4 max-w-2xl text-center text-2xl font-black leading-tight tracking-tight sm:text-3xl delay-200")}>
-          {site.role} crafting interfaces with{" "}
+          {site.role} building the parts of a product where being wrong is expensive — with{" "}
           <span className="text-crimson">precision</span>,{" "}
           <span className="text-cyan">speed</span> &amp; a little{" "}
           <span className="text-ember">drama</span>.
         </h1>
 
         <p className={entrance("mt-4 max-w-xl text-center text-sm leading-relaxed text-faint sm:text-base delay-300")}>
-          {site.description}
+          {site.tagline}
         </p>
 
         <div className={entrance("mt-8 flex flex-wrap items-center justify-center gap-4 delay-500")}>

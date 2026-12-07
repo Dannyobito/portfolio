@@ -24,14 +24,14 @@ const personJsonLd = {
   sameAs: socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
 };
 
+/* Only the weights the UI uses (body 400, font-bold 700, font-black 900), as
+   WOFF2 subsets of the OTF sources (Latin, punctuation, arrows) — ~21 KB each
+   instead of ~65 KB, and next/font preloads every one. */
 const nexa = localFont({
   src: [
-    { path: "../../public/fonts/nexa/NexaLight.otf", weight: "300", style: "normal" },
-    { path: "../../public/fonts/nexa/NexaBook.otf", weight: "400", style: "normal" },
-    { path: "../../public/fonts/nexa/NexaRegular.otf", weight: "500", style: "normal" },
-    { path: "../../public/fonts/nexa/NexaBold.otf", weight: "700", style: "normal" },
-    { path: "../../public/fonts/nexa/NexaHeavy.otf", weight: "800", style: "normal" },
-    { path: "../../public/fonts/nexa/NexaBlack.otf", weight: "900", style: "normal" },
+    { path: "../../public/fonts/nexa/NexaBook.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/nexa/NexaBold.woff2", weight: "700", style: "normal" },
+    { path: "../../public/fonts/nexa/NexaBlack.woff2", weight: "900", style: "normal" },
   ],
   variable: "--font-nexa",
   display: "swap",

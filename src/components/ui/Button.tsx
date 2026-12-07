@@ -15,7 +15,7 @@ interface ButtonProps {
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-crimson text-[#f6f1e6] border border-transparent hover:shadow-lg hover:shadow-crimson/25 hover:-translate-y-0.5",
+    "bg-crimson text-[#f6f1e6] dark:text-bg-deep border border-transparent hover:shadow-lg hover:shadow-crimson/25 hover:-translate-y-0.5",
   outline:
     "border border-line-strong text-ink hover:border-crimson hover:text-crimson hover:-translate-y-0.5",
   ghost: "border border-transparent text-faint hover:text-ink hover:bg-surface",

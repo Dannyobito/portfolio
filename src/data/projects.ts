@@ -241,7 +241,7 @@ const board: Omit<Project, "caseFile">[] = [
     role: "Designer & engineer (solo)",
     client: "Personal",
     period: "2026",
-    bounty: "Lighthouse-audited, fully usable with motion off",
+    bounty: "Lighthouse 100 for accessibility, best practices and SEO",
     status: "deployed",
     links: { live: "https://dev.dannyobito.com" },
   },
@@ -291,7 +291,7 @@ const board: Omit<Project, "caseFile">[] = [
       "An election-monitoring system — live results, result-sheet verification and geotagged incidents — that needed a back office to run it.",
     report: [
       "Built the 21-page admin console: elections, candidates, agents, polling units, wards",
-      "Bulk imports, an audit log and an admin-controlled MFA enrolment policy",
+      "Bulk imports, an audit log and an admin-controlled MFA enrollment policy",
       "The foundation the team wired to the live API",
     ],
     stack: ["React", "TypeScript", "TanStack Query", "TanStack Table"],

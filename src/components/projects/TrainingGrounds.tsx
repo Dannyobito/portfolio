@@ -23,7 +23,7 @@ export function TrainingGrounds() {
                 <span className="font-mono text-base font-bold text-faint">({sideProjects.length})</span>
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-faint">
-                Where the jutsu were practised before the missions — personal builds, experiments and the
+                Where the jutsu were practiced before the missions — personal builds, experiments and the
                 early arcs.
               </p>
             </div>

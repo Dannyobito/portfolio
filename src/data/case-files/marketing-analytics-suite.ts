@@ -2,7 +2,7 @@ import type { CaseFile } from "@/types";
 
 export const marketingAnalyticsSuite: CaseFile = {
   brief: [
-    "A marketing analytics suite that turns email-campaign and SEO data into decisions: when to send, which segments engage, where readers are, how search traffic and rankings move. The designs, from Figma, called for visualisations that off-the-shelf chart libraries simply don't ship.",
+    "A marketing analytics suite that turns email-campaign and SEO data into decisions: when to send, which segments engage, where readers are, how search traffic and rankings move. The designs, from Figma, called for visualizations that off-the-shelf chart libraries simply don't ship.",
     "I built the Email and SEO dashboards end to end, and the custom chart library behind them.",
   ],
   techniques: [
@@ -12,7 +12,7 @@ export const marketingAnalyticsSuite: CaseFile = {
     },
     {
       title: "A library of custom chart primitives",
-      body: "Where the charting library fell short, I built the pieces: a send-time × engagement heatmap whose colour intensity and text contrast are injected functions, grouped and horizontal bars with custom axis ticks and tooltips, line and curved-line trends, radial meters and shared chart navigation.",
+      body: "Where the charting library fell short, I built the pieces: a send-time × engagement heatmap whose color intensity and text contrast are injected functions, grouped and horizontal bars with custom axis ticks and tooltips, line and curved-line trends, radial meters and shared chart navigation.",
       points: [
         "Each primitive is data-agnostic and reused across metrics and dashboards",
         "Tooltips adapt their placement for the last bars in a series",
@@ -51,7 +51,7 @@ export const marketingAnalyticsSuite: CaseFile = {
   ],
   arsenal: {
     Frontend: ["React 19", "TypeScript", "Refine", "Vite", "Tailwind v4"],
-    Visualisation: ["d3-geo", "TopoJSON", "react-simple-maps", "Recharts"],
+    Visualization: ["d3-geo", "TopoJSON", "react-simple-maps", "Recharts"],
     UI: ["Radix / shadcn", "Typed design tokens"],
   },
   squad: {

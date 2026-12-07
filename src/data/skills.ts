@@ -53,7 +53,7 @@ export const skillArchetypes: SkillArchetype[] = [
     skills: ["NestJS", "Node.js", "Express", "TypeORM", "Prisma", "BullMQ", "OpenAI API", "Twilio", "Python"],
     evidence: ["project-nexus", "ai-sales-manager", "acantpay", "tessraos", "fleet-management-saas", "mypraxishub"],
     rationale:
-      "Does the heavy, thankless work in the background so everything the user sees stays peaceful. Sole backend engineer on two platforms — ledgers, RBAC, queues and an AI bot nobody should ever have to think about.",
+      "Does the heavy, thankless work in the background so everything the user sees stays peaceful. Sole backend engineer on a multi-tenant platform and backend on a crypto wallet — ledgers, access control, queues and an AI assistant nobody should ever have to think about.",
     quote: "The work nobody sees is the work that holds it together.",
     accent: "crimson",
   },

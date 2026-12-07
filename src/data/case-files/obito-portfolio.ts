@@ -28,10 +28,25 @@ export const obitoPortfolio: CaseFile = {
     },
     {
       title: "Accessible by construction",
-      body: "Every animation honours reduced motion, all content is readable without JavaScript, the custom cursor never replaces the native one, and every page is statically rendered.",
+      body: "Every animation honors reduced motion, all content is readable without JavaScript, the custom cursor never replaces the native one, and every page is statically rendered.",
     },
   ],
   results: [
+    {
+      value: "100 · 100 · 100",
+      label: "Lighthouse accessibility, best practices and SEO on every audited page, desktop and mobile",
+      source: "Lighthouse 12 against the production build (home, mission board, case file)",
+    },
+    {
+      value: "≤1.0 s",
+      label: "desktop LCP on the home page, mission board and case files",
+      source: "Lighthouse 12 desktop preset, production build",
+    },
+    {
+      value: "443 → 103 KB",
+      label: "font payload after shipping only the weights in use, subset to WOFF2",
+      source: "Lighthouse network audit before and after",
+    },
     {
       value: "100%",
       label: "of pages statically prerendered",

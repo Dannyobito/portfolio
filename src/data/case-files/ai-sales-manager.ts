@@ -8,20 +8,20 @@ export const aiSalesManager: CaseFile = {
   techniques: [
     {
       title: "Code owns the conversation",
-      body: "The model sits behind a two-method port: classify-and-extract, and answer a catalogue question. It never does arithmetic, never sees a tenant ID and never decides a lead's score. The conversation flow, slot-filling and scoring are deterministic code.",
+      body: "The model sits behind a two-method port: classify-and-extract, and answer a catalog question. It never does arithmetic, never sees a tenant ID and never decides a lead's score. The conversation flow, slot-filling and scoring are deterministic code.",
     },
     {
       title: "Money is parsed, not predicted",
-      body: "Before building on the model I benchmarked it — and at one setting it read “my budget no pass 20m” as twenty naira, a factor of a million on the one field where being wrong is unbounded. Money, location and property type now go through a deterministic normaliser built from a real extraction corpus.",
+      body: "Before building on the model I benchmarked it — and at one setting it read “my budget no pass 20m” as twenty naira, a factor of a million on the one field where being wrong is unbounded. Money, location and property type now go through a deterministic normalizer built from a real extraction corpus.",
       points: [
-        "167 normalisation tests, including guards against reading a phone number or “block 5m” as money",
+        "167 normalization tests, including guards against reading a phone number or “block 5m” as money",
         "Probing found 23 phrasings the corpus missed — each one is now a test",
         "Model choice measured, not guessed: accuracy and latency compared across models and settings",
       ],
     },
     {
       title: "Least-privilege data access, enforced by the database",
-      body: "The bot connects as its own MySQL user with column-level grants on a sanitised snapshot. Identity and credit fields aren't filtered out — they're unreachable, and a one-command verifier proves each forbidden read is refused.",
+      body: "The bot connects as its own MySQL user with column-level grants on a sanitized snapshot. Identity and credit fields aren't filtered out — they're unreachable, and a one-command verifier proves each forbidden read is refused.",
       snippet: "SELECT nin FROM clients;\n-- ERROR 1143: SELECT command denied for column 'nin'",
     },
     {
@@ -61,7 +61,7 @@ export const aiSalesManager: CaseFile = {
   squad: {
     role: "Backend engineer · system design",
     team: "Solo, inside the Nexus backend",
-    contribution: "Architecture, model evaluation, normalisers, data isolation, messaging pipeline, tests",
+    contribution: "Architecture, model evaluation, normalizers, data isolation, messaging pipeline, tests",
     dates: "2026",
   },
   fieldNotes: [

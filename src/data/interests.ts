@@ -27,7 +27,7 @@ export const interests: Interest[] = [
     title: "Cybersecurity",
     kanji: "影",
     tagline: "Operating from the shadows, ethically.",
-    body: "An enthusiast's obsession with how things break: auth flows, threat models, hostile inputs. Every form I build assumes someone out there is having a mischievous day.",
+    body: "An obsession with how things break: auth flows, threat models, hostile inputs — which is how I ended up closing an account-takeover path in a wallet backend and a path-traversal hole in a government upload service. Every form I build assumes someone out there is having a mischievous day.",
   },
 ];
 

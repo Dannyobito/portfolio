@@ -3,14 +3,20 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-/** A number that counts up from zero when scrolled into view. */
+/**
+ * A number that counts to its value when scrolled into view — up from zero
+ * by default, or down from `from` (a shot clock running out). The prefix
+ * only appears once the count lands, so "<1 s" never reads as "<0 s".
+ */
 export function CountUp({
   value,
+  from = 0,
   prefix = "",
   suffix = "",
   className,
 }: {
   value: number;
+  from?: number;
   prefix?: string;
   suffix?: string;
   className?: string;
@@ -22,14 +28,16 @@ export function CountUp({
       const el = ref.current;
       if (!el) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const counter = { n: 0 };
+
+      const counter = { n: from };
       gsap.to(counter, {
         n: value,
         duration: 1.6,
         ease: "power2.out",
         snap: { n: 1 },
         onUpdate: () => {
-          el.textContent = `${prefix}${counter.n}${suffix}`;
+          const landed = counter.n === value;
+          el.textContent = `${landed ? prefix : ""}${counter.n}${suffix}`;
         },
         scrollTrigger: { trigger: el, start: "top 88%" },
       });

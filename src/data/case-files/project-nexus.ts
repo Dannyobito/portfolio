@@ -15,7 +15,7 @@ export const projectNexus: CaseFile = {
         "Payments ledger with typed categories, approval routing and forced-settlement records",
         "Amount paid and completion derived only from approved entries; client lifecycle, aging and credit score derived from allocations and the ledger",
         "History survives deletions: names snapshotted at write time and an append-only audit log with no foreign keys to cascade",
-        "Approval queues modelled separately from notifications; staff offboarding as one transaction that reassigns clients and revokes access",
+        "Approval queues modeled separately from notifications; staff offboarding as one transaction that reassigns clients and revokes access",
       ],
     },
     {

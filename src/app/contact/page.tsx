@@ -20,7 +20,7 @@ export default function ContactPage() {
         chapter="第五章"
         eyebrow="chapter 05 — the final chapter"
         title="Send a summon."
-        lead="Hiring, collaborating, or contesting the best Naruto arc — every scroll gets read. Currently open to frontend and fullstack missions."
+        lead="Hiring, collaborating, or contesting the best Naruto arc — every scroll gets read, and answered within a day. Currently open to frontend, fullstack and lead missions."
         motif="bg-seigaiha"
       />
 

@@ -163,7 +163,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.fullName} — “{site.name}”
           </p>
-          <p className="opacity-70">No shadow clones were harmed in the making of this site.</p>
+          <p className="opacity-85">No shadow clones were harmed in the making of this site.</p>
         </div>
       </div>
 

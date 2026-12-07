@@ -31,7 +31,7 @@
   --line-strong: rgba(241, 237, 227, 0.22);
   --ink: #f1ede3;
   --faint: #97a0b5;
-  --crimson: #e0453f;
+  --crimson: #e8544e; /* lifted from #e0453f so small crimson text passes AA on dark panels */
   --cyan: #5ee1e6;
   --ember: #e8772e;
   --gold: #ffd9a0;

@@ -2,7 +2,7 @@ import type { CaseFile } from "@/types";
 
 export const tessraos: CaseFile = {
   brief: [
-    "TessraOS is event-operations software: public event pages, free and paid ticketing, team roles and an on-site check-in app. It is built for organizers whose attendees are on unreliable mobile networks — where requests time out, phones retry, and the last ten seats get hammered the moment registration opens.",
+    "TessraOS is event-operations software: public event pages, ticketing with paid checkout on the way, team roles and an on-site check-in app. It is built for organizers whose attendees are on unreliable mobile networks — where requests time out, phones retry, and the last ten seats get hammered the moment registration opens.",
     "Ticketing is unforgiving. Two people racing for the last seat, a retry that books twice, a check-in phone that loses signal at the gate — each of those is a visible failure in front of a crowd. I am building it solo, from the database up, with correctness treated as the feature rather than an afterthought.",
   ],
   techniques: [
