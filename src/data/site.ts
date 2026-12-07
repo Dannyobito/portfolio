@@ -9,7 +9,7 @@ export const site = {
   tagline: "I build interfaces the way shinobi fight — precise, fast, and a little dramatic.",
   description:
     "Frontend and fullstack engineer with 3+ years shipping fintech and national government platforms, multi-tenant SaaS, data-heavy dashboards and enterprise admin systems with React, TypeScript, Next.js and NestJS.",
-  url: "https://dannyobito.com",
+  url: "https://dev.dannyobito.com",
 } as const;
 
 export const navItems: NavItem[] = [

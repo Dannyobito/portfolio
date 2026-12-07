@@ -395,7 +395,7 @@ should offer one clear exit, not a sitemap; the dock remains as the tether.
 
 All copy that changes over time lives in `src/data/` — no page edits needed:
 
-- `site.ts` — name, role, email, tagline, **`url`** (`https://dannyobito.com`; feeds metadata, sitemap and robots), nav items, socials.
+- `site.ts` — name, role, email, tagline, **`url`** (`https://dev.dannyobito.com`; feeds metadata, sitemap and robots), nav items, socials.
 - `projects.ts` — mission dossiers (rank, briefing, report bullets, stack, bounty, status).
 - `timeline.ts` — episode guide entries (arc, org, period, highlights, `current` flag).
 - `skills.ts` — the ten archetypes (character, jutsu name, skills, mastery %, quote, accent)
@@ -440,7 +440,9 @@ npm run start    # serve the production build
 Pre-deploy checklist:
 1. Confirm `site.url` in `src/data/site.ts` matches the deployed domain.
 2. `npm run build` must be green (it is at time of writing).
-3. Deploy (Vercel: zero config). 4. Confirm Nexa's license covers web embedding.
+3. Deploy (Vercel: zero config). The portfolio lives on `dev.dannyobito.com`; the apex
+   `dannyobito.com` (and `www`) 307-redirects there until the apex hosts its own site.
+4. Confirm Nexa's license covers web embedding.
 5. Optional: real form backend (Resend/Formspree) to replace mailto.
 
 ## 13. Process history & hard-won lessons
@@ -499,5 +501,4 @@ A faithful log of what happened, including the debugging sagas:
 
 ---
 
-*Built by Claude (Anthropic) pair-programming with Emmanuel for Oluwatobi "Obito" Abayomi,
-July 2026. No shadow clones were harmed.*
+*Built by Oluwatobi "Obito" Abayomi, 2026. No shadow clones were harmed.*
