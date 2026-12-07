@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  experimental: {
+    // Case files expand out of their dossier card ("Baika no Jutsu").
+    viewTransition: true,
+  },
 };
 
 export default nextConfig;

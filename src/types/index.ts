@@ -13,21 +13,81 @@ export interface NavItem {
   hint: string;
 }
 
+/** `building` = in development / pre-launch; `classified` = confidential client work. */
+export type ProjectStatus = "deployed" | "building" | "classified" | "archived";
+
+export interface ProjectLinks {
+  repo?: string;
+  live?: string;
+}
+
+/** One step of the approach, in full — the "Action" of the case file. */
+export interface CaseFileTechnique {
+  title: string;
+  body: string;
+  points?: string[];
+  /** Short code or query excerpt, shown in a terminal-style block. */
+  snippet?: string;
+}
+
+/** A result tile. `value` is shown as-is unless `countTo` animates it. */
+export interface CaseFileResult {
+  value: string;
+  countTo?: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  /** Where the number comes from, shown as a footnote. */
+  source: string;
+}
+
+/** The expanded dossier behind a mission card. */
+export interface CaseFile {
+  /** What the product is, who it serves, and why the work was hard. */
+  brief: string[];
+  techniques: CaseFileTechnique[];
+  results: CaseFileResult[];
+  /** Outcomes that are real but have no single number. */
+  outcomes?: string[];
+  /** Stack grouped by layer, e.g. { Backend: ["NestJS", …] }. */
+  arsenal: Record<string, string[]>;
+  squad: {
+    role: string;
+    team: string;
+    contribution?: string;
+    dates: string;
+  };
+  /** Design decisions, trade-offs and what's next. */
+  fieldNotes: string[];
+}
+
 export interface Project {
   slug: string;
   title: string;
   rank: MissionRank;
-  /** One-line mission briefing. */
+  /** Project context and challenge, in a sentence or two. */
   briefing: string;
-  /** Fuller description bullets, straight from the field report. */
+  /** Contribution highlights — up to three, high-level. */
   report: string[];
   stack: string[];
   role: string;
   client: string;
   period: string;
-  /** The measurable impact — the "bounty" on the mission board. */
+  /** The outcome — the "bounty" on the mission board. */
   bounty: string;
-  status: "deployed" | "classified" | "archived";
+  status: ProjectStatus;
+  links?: ProjectLinks;
+  caseFile?: CaseFile;
+}
+
+/** Personal and early work, shown compactly on the training-grounds shelf. */
+export interface SideProject {
+  slug: string;
+  title: string;
+  year: string;
+  blurb: string;
+  stack: string[];
+  links?: ProjectLinks;
 }
 
 export interface TimelineEpisode {
@@ -52,8 +112,8 @@ export interface SkillArchetype {
   jutsu: string;
   discipline: string;
   skills: string[];
-  /** 0–100 mastery; rendered as a Mob-style percentage counter. */
-  mastery: number;
+  /** Slugs of the missions this discipline was deployed on — the meter counts them. */
+  evidence: string[];
   /** Why this character maps to this discipline. */
   rationale: string;
   quote: string;

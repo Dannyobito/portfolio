@@ -6,10 +6,12 @@ import { gsap, useGSAP } from "@/lib/gsap";
 /** A number that counts up from zero when scrolled into view. */
 export function CountUp({
   value,
+  prefix = "",
   suffix = "",
   className,
 }: {
   value: number;
+  prefix?: string;
   suffix?: string;
   className?: string;
 }) {
@@ -27,7 +29,7 @@ export function CountUp({
         ease: "power2.out",
         snap: { n: 1 },
         onUpdate: () => {
-          el.textContent = `${counter.n}${suffix}`;
+          el.textContent = `${prefix}${counter.n}${suffix}`;
         },
         scrollTrigger: { trigger: el, start: "top 88%" },
       });
@@ -37,6 +39,7 @@ export function CountUp({
 
   return (
     <span ref={ref} className={className}>
+      {prefix}
       {value}
       {suffix}
     </span>

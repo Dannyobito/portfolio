@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { skillArchetypes } from "@/data/skills";
+import { getProject } from "@/data/projects";
 import { Reveal } from "@/components/effects/Reveal";
 import { MobMeter } from "./MobMeter";
 import { cn } from "@/lib/utils";
@@ -19,8 +21,15 @@ const accent: Record<string, { text: string; panel: string; spine: string }> = {
   gold: { text: "text-gold", panel: "[--panel-accent:var(--gold)]", spine: "group-hover:text-gold" },
 };
 
+const strongestRecord = Math.max(...skillArchetypes.map((a) => a.evidence.length));
+
 function ArchetypeCard({ a, index }: { a: SkillArchetype; index: number }) {
   const ac = accent[a.accent];
+  const missions = a.evidence.flatMap((slug) => {
+    const project = getProject(slug);
+
+    return project ? [project] : [];
+  });
   return (
     <article
       className={cn(
@@ -66,8 +75,30 @@ function ArchetypeCard({ a, index }: { a: SkillArchetype; index: number }) {
         <p className={cn("mt-0.5 text-sm font-bold", ac.text)}>{a.discipline}</p>
 
         <div className="mt-4">
-          <MobMeter value={a.mastery} accent={a.accent} />
+          <MobMeter value={missions.length} max={strongestRecord} accent={a.accent} />
         </div>
+
+        {/* the field record — which missions this jutsu was used on */}
+        <p
+          className={cn(
+            "max-h-0 overflow-hidden font-mono text-[11px] leading-relaxed text-faint opacity-0",
+            "transition-all duration-500 group-hover:mt-2 group-hover:max-h-40 group-hover:opacity-100",
+            "group-focus-within:mt-2 group-focus-within:max-h-40 group-focus-within:opacity-100"
+          )}
+        >
+          <span className={ac.text}>field record:</span>{" "}
+          {missions.map((m, i) => (
+            <span key={m.slug}>
+              <Link
+                href={m.caseFile ? `/projects/${m.slug}` : "/projects"}
+                className="underline decoration-line underline-offset-2 transition-colors hover:text-ink"
+              >
+                {m.title}
+              </Link>
+              {i < missions.length - 1 && <span aria-hidden="true"> · </span>}
+            </span>
+          ))}
+        </p>
 
         {/* skill tokens — a jutsu list, not a chip salad */}
         <p className="mt-4 font-mono text-xs leading-relaxed text-faint">

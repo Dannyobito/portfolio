@@ -288,6 +288,35 @@ body:has([data-genjutsu]) [role="scrollbar"] {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Baika no Jutsu — a dossier card expands into its case file (and     */
+/*  shrinks back). React <ViewTransition share="baika"> names the pair; */
+/*  the group overshoots like Chōji's expansion, with a chakra flash.   */
+/* ------------------------------------------------------------------ */
+::view-transition-group(.baika) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+::view-transition-image-pair(.baika) {
+  animation: baika-chakra 560ms ease-out;
+}
+
+@keyframes baika-chakra {
+  35% {
+    filter: drop-shadow(0 0 14px var(--crimson)) brightness(1.08) blur(1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /*  Keyframes                                                         */
 /* ------------------------------------------------------------------ */
 @keyframes marquee {
