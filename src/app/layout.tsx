@@ -79,7 +79,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="flex min-h-full flex-col">
+      {/* Extensions (Grammarly etc.) stamp attributes on <body> before hydration. */}
+      <body suppressHydrationWarning className="flex min-h-full flex-col">
         <ThemeProvider>
           <Preloader />
           <DockNav />
