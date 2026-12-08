@@ -123,7 +123,14 @@ export function Chapters() {
         const track = trackRef.current;
         const section = sectionRef.current;
         if (!track || !section) return;
-        const distance = () => track.scrollWidth - section.clientWidth + 96;
+
+        // Travel until the last card lands flush with the content column's right
+        // edge. Measured against the track's own column, not the full-width
+        // section — on wide screens the section is wider than the column, and
+        // that difference used to make the travel negative (cards slid backwards).
+        const distance = () => Math.max(0, track.scrollWidth - track.clientWidth);
+        if (distance() === 0) return; // everything already fits: no pin needed
+
         gsap.to(track, {
           x: () => -distance(),
           ease: "none",
