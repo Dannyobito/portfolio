@@ -349,10 +349,12 @@ Port of the supplied `obito-logo (3).html`, restructured and upgraded:
 ### 8.2 Home — The Awakening
 `Hero` (logo intro; the copy cascades in after the letters land via `onLanded`; `const engineer
 = "Oluwatobi Abayomi";` code line; magnetic CTAs; scroll cue) → `Chapters` (the nvg8-style
-moment: on desktop the section pins and four chapter cards scrub horizontally with scroll,
-progress line filling underneath — the track travels `scrollWidth − clientWidth` of its own
-content column, so the last card lands flush at every width, and there's no pin if everything
-fits; stacks vertically on mobile/reduced-motion) →
+moment: the section pins and four chapter cards scrub horizontally with scroll, progress line
+filling underneath — on desktop the pin starts at the section's top, on phones once the cards
+are centred. The track travels `scrollWidth − clientWidth` of its own content column, so the
+last card lands flush at every width. The row layout only exists while the pin runs
+(`data-scrub` on the section); with reduced motion or no JavaScript the cards stack, so none is
+cut off) →
 `InterestsStrip` (two counter-flowing marquees: interests with live icons / the toolbelt) →
 `Currently` (status report: **career box score** — MIN/PTS/AST/REB stat tiles with count-ups
 and a 24 shot-clock chip — beside a typed terminal ending in `sudo hire obito`) →
@@ -541,7 +543,9 @@ How to reproduce (both need `npm run build && npm run start -- -p 3005`; pass
   over the DevTools protocol (no dependencies). Per viewport (1920×1080, 1440×900), median of 3:
   idle main-thread time and `requestAnimationFrame` callbacks over 5 s with the pointer parked;
   a real scroll gesture top → bottom with frame timestamps; and the Chapters pin geometry at
-  1280/1440/1920/2560. Writes `perf-results/<label>.json` (git-ignored).
+  390 (touch)/1280/1440/1920/2560, plus a reduced-motion pass that expects no pin and no card
+  outside the column. `--viewports none` runs only the Chapters checks. Writes
+  `perf-results/<label>.json` (git-ignored).
 - `npm run perf:lighthouse -- --label <name>` — `npx lighthouse@12`, `/`, `/projects`,
   `/projects/tessraos`, mobile + desktop, median of 3.
 

@@ -6,7 +6,8 @@
 // Measures, per desktop viewport (median of N runs):
 //   - idle main-thread time over 5 s with the pointer parked (perpetual loops)
 //   - scroll smoothness top → bottom with a real scroll gesture (frame-time percentiles)
-//   - Chapters pin geometry at several widths (does the last card land flush?)
+//   - Chapters pin geometry from phone to ultrawide (does the last card land flush?),
+//     and with reduced motion (no pin, no card cut off)
 // Results go to perf-results/<label>.json. Headless Edge on one machine:
 // compare before/after runs, not absolute numbers across devices.
 
@@ -25,8 +26,9 @@ const args = Object.fromEntries(
 const BASE = args.url ?? "http://localhost:3005";
 const LABEL = args.label ?? "run";
 const RUNS = Number(args.runs ?? 3);
-const VIEWPORTS = (args.viewports ?? "1920x1080,1440x900").split(",");
-const EDGE_WIDTHS = (args["edge-widths"] ?? "1280,1440,1920,2560").split(",").map(Number);
+// `--viewports none` skips the idle/scroll runs and only checks Chapters geometry.
+const VIEWPORTS = (args.viewports ?? "1920x1080,1440x900").split(",").filter((v) => v.includes("x"));
+const EDGE_WIDTHS = (args["edge-widths"] ?? "390,1280,1440,1920,2560").split(",").map(Number);
 const SETTLE_MS = 9000; // the logo intro runs ~7 s before settling into its idle state
 const IDLE_MS = 5000;
 
@@ -165,41 +167,69 @@ const CHAPTERS_PROBE = (phase) => `(() => {
       height: spacer ? spacer.offsetHeight : null,
     };
   }
+  const contentLeft = colRect.left + parseFloat(style.paddingLeft);
+  const contentRight = colRect.right - parseFloat(style.paddingRight);
+  const cards = [...track.querySelectorAll("a")].map((a) => a.getBoundingClientRect());
+
   return {
     travelPx: Math.round(-new DOMMatrix(getComputedStyle(track).transform).m41),
     firstLeft: Math.round(first.getBoundingClientRect().left),
     lastRight: Math.round(last.getBoundingClientRect().right),
-    contentLeft: Math.round(colRect.left + parseFloat(style.paddingLeft)),
-    contentRight: Math.round(colRect.right - parseFloat(style.paddingRight)),
+    contentLeft: Math.round(contentLeft),
+    contentRight: Math.round(contentRight),
+    cardsOutsideColumn: cards.filter((r) => r.left < contentLeft - 2 || r.right > contentRight + 2).length,
     viewport: innerWidth,
   };
 })()`;
 
-async function measureChapters(width) {
-  const { page, close } = await launch({ width, height: 1000 });
+/* Phones get a touch viewport; everything else the desktop default. */
+const chaptersViewport = (width) => (width < 768 ? { height: 844, mobile: true } : { height: 1000, mobile: false });
+
+/* Motion on: is there a pin, and does the last card land flush at the end of it?
+   Reduced motion: no pin, and every card must sit inside the content column. */
+async function measureChapters(width, { reducedMotion = false } = {}) {
+  const { height, mobile } = chaptersViewport(width);
+  const { page, close } = await launch({ width, height });
 
   try {
+    if (mobile) {
+      await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: true });
+      await page.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+    }
+
+    if (reducedMotion) {
+      await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+    }
+
     await page.send("Page.addScriptToEvaluateOnNewDocument", { source: INSTRUMENT });
     await goto(page, `${BASE}/`);
     await sleep(2500);
 
     const where = await page.evaluate(CHAPTERS_PROBE("locate"));
 
-    if (where.error) return { width, ...where };
-    if (!where.pinned) return { width, pinned: false, ...(await page.evaluate(CHAPTERS_PROBE("measure"))) };
+    if (where.error) return { width, reducedMotion, ...where };
 
-    await page.evaluate(`window.scrollTo({ top: ${where.top}, behavior: "instant" })`);
+    if (!where.pinned) {
+      const { cardsOutsideColumn } = await page.evaluate(CHAPTERS_PROBE("measure"));
+
+      return { width, reducedMotion, pinned: false, cardsOutsideColumn };
+    }
+
+    // Before the pin starts the track sits at rest. The pin may start below the
+    // section's top (phones centre the cards), so measure from a viewport above it.
+    await page.evaluate(`window.scrollTo({ top: ${where.top - height}, behavior: "instant" })`);
     await sleep(1800);
     const start = await page.evaluate(CHAPTERS_PROBE("measure"));
 
-    await page.evaluate(`window.scrollTo({ top: ${where.top + where.height - 1000}, behavior: "instant" })`);
+    // Past the end of the pin the track keeps its final offset.
+    await page.evaluate(`window.scrollTo({ top: ${where.top + where.height}, behavior: "instant" })`);
     await sleep(2200);
     const end = await page.evaluate(CHAPTERS_PROBE("measure"));
 
     return {
       width,
+      reducedMotion,
       pinned: true,
-      pinScrollPx: where.height - 1000,
       travelPx: end.travelPx,
       firstCardStartsAtContentEdge: Math.abs(start.firstLeft - start.contentLeft) <= 2,
       lastCardEndOffsetPx: end.lastRight - end.contentRight,
@@ -279,13 +309,15 @@ for (const viewport of VIEWPORTS) {
 
 for (const width of EDGE_WIDTHS) {
   results.chapters.push(await measureChapters(width));
+  results.chapters.push(await measureChapters(width, { reducedMotion: true }));
 }
 
 mkdirSync("perf-results", { recursive: true });
 writeFileSync(`perf-results/${LABEL}.json`, JSON.stringify(results, null, 2));
 
 console.log(`\n${LABEL} — median of ${RUNS} (headless Edge)\n`);
-console.table(
+
+if (results.viewports.length) console.table(
   results.viewports.map((v) => ({
     viewport: v.viewport,
     "idle task ms/5s": round(v.idle.taskMs),

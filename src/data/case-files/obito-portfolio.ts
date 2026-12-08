@@ -78,6 +78,6 @@ export const obitoPortfolio: CaseFile = {
     "Entrance animations were rebuilt on IntersectionObserver and CSS after an animation runtime stranded content mid-stagger — the fix was choosing a mechanism that cannot fail closed.",
     "Every flourish has an off switch: motion, JavaScript and the custom cursor are all optional for the reader.",
     "Performance is measured, not guessed: a dependency-free benchmark drives the browser over the DevTools protocol, and every change is logged with its before/after numbers — including the ones that didn't move.",
-    "The horizontal chapters pin was measuring its travel against the wrong box; on wide screens it slid backwards. The benchmark now checks that the last card lands flush at four desktop widths.",
+    "The horizontal chapters pin was measuring its travel against the wrong box; on wide screens it slid backwards. The benchmark now checks that the last card lands flush from phone to ultrawide, and that reduced motion stacks every card in view.",
   ],
 };
