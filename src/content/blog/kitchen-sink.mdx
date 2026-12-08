@@ -1,0 +1,51 @@
+export const post = {
+  title: "Kitchen sink",
+  summary: "Every Shadow Wisdom element on one page, for visual QA. Never published.",
+  type: "field-note",
+  published: "2026-01-01",
+  tags: ["qa"],
+  epigraph: "Every element, accounted for.",
+  draft: true,
+};
+
+A paragraph with **bold**, *italic*, an [internal link](/projects), an [external link](https://example.com) and `inline code`.
+
+## A second-level heading
+
+### A third-level heading
+
+- An unordered list item
+- Another, with `code`
+
+1. An ordered item
+2. Another
+
+> A plain blockquote, for when someone else said it better.
+
+```ts title="highlight.ts" {2}
+const seats = 10;
+const held = seats - 1; // highlighted line
+export { held };
+```
+
+```bash
+npm run build
+```
+
+| Column | Another |
+| --- | --- |
+| a cell | another cell |
+
+<Callout type="intel">An intel callout.</Callout>
+
+<Callout type="warning" title="Careful">A warning callout with a title.</Callout>
+
+<Callout type="note">A note callout.</Callout>
+
+<Demo title="static frame">
+  Demo content goes here: a client component imported by the post.
+</Demo>
+
+---
+
+The end.

@@ -50,7 +50,7 @@ function TechniqueScroll({ technique, index }: { technique: CaseFileTechnique; i
 /** The approach, in full — each step a numbered scroll. */
 export function Techniques({ techniques }: { techniques: CaseFileTechnique[] }) {
   return (
-    <section className="bg-dots relative overflow-hidden py-20 sm:py-24">
+    <section className="bg-dots relative overflow-hidden py-16 sm:py-24">
       <KanjiBackdrop kanji="術" className="-left-10 top-10" drift={-12} />
       <div className="relative mx-auto max-w-6xl px-6">
         <SectionHeading

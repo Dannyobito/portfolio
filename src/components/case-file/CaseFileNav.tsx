@@ -17,7 +17,7 @@ function NeighbourLink({ project, direction }: { project: Project; direction: "p
       )}
       <RankSeal rank={project.rank} />
       <span className="min-w-0 flex-1">
-        <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-faint">
+        <span className="block eyebrow">
           {isNext ? "next file" : "previous file"}
         </span>
         <span className="mt-1 block truncate font-black tracking-tight group-hover:text-crimson">{project.title}</span>

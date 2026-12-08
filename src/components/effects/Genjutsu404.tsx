@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { lostIroh } from "@/data/iroh";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -166,6 +167,14 @@ export function Genjutsu404() {
               or inspect the mission board
             </Link>
           </div>
+
+          {/* a voice from another world entirely — you're lost, keep moving */}
+          <figure className="mx-auto mt-12 max-w-md border-t border-[#7a3a34]/60 pt-5">
+            <blockquote className="text-pretty text-sm italic leading-relaxed text-[#d8b8b2]">“{lostIroh.line}”</blockquote>
+            <figcaption className="mt-2 font-mono text-xs text-[#e8938c]">
+              — Iroh, <cite className="not-italic">“{lostIroh.episode}”</cite>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

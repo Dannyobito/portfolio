@@ -15,7 +15,11 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["tessraos", "mypraxishub", "marketing-analytics-suite", "confris", "otwiseai", "jrb-admin-portal", "tin-verification-portal", "fleet-management-saas", "nrs-admin-portal", "obito-portfolio", "real-estate-marketplace", "fishdey-marketplace"],
     rationale:
       "One well-made component, cloned across an entire product. Loud, energetic interfaces that never give up on the user.",
-    quote: "I'm not gonna run away, I never go back on my word!",
+    line: {
+      kind: "canon",
+      text: "I'm not gonna run away, I never go back on my word!",
+      source: "Chūnin Exam arc",
+    },
     accent: "ember",
   },
   {
@@ -28,7 +32,7 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["project-nexus", "confris", "otwiseai", "jrb-admin-portal", "fleet-management-saas", "tin-verification-portal", "real-estate-marketplace", "fishdey-marketplace"],
     rationale:
       "Mob's entire arc is managing state under pressure. Server state, client state, derived state — kept calm until it needs to hit 100%.",
-    quote: "Progress toward explosion: ???%",
+    line: { kind: "canon", text: "Progress toward explosion: ???%", source: "the on-screen meter" },
     accent: "cyan",
   },
   {
@@ -41,7 +45,7 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["obito-portfolio", "marketing-analytics-suite", "tessraos", "tin-verification-portal", "shippex-tracking", "whisper-support-chat", "fishdey-marketplace"],
     rationale:
       "Lee can't use ninjutsu, so he mastered the fundamentals until they beat magic. No framework? No problem.",
-    quote: "A dropout will beat a genius through hard work.",
+    line: { kind: "canon", text: "A dropout will beat a genius through hard work.", source: "Lee vs Neji" },
     accent: "gold",
   },
   {
@@ -54,7 +58,7 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["project-nexus", "ai-sales-manager", "acantpay", "tessraos", "fleet-management-saas", "mypraxishub"],
     rationale:
       "Does the heavy, thankless work in the background so everything the user sees stays peaceful. Sole backend engineer on a multi-tenant platform and backend on a crypto wallet — ledgers, access control, queues and an AI assistant nobody should ever have to think about.",
-    quote: "The work nobody sees is the work that holds it together.",
+    line: { kind: "quip", text: "The work nobody sees is the work that holds it together." },
     accent: "crimson",
   },
   {
@@ -67,7 +71,7 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["project-nexus", "tessraos", "acantpay", "marketing-analytics-suite", "fleet-management-saas", "mypraxishub", "nrs-admin-portal"],
     rationale:
       "Navigation is data modeling: read the currents, chart the schema, keep money in integers, push the rollups into SQL — and draw the map yourself when no library has one.",
-    quote: "A navigator who can't read the data gets the whole crew lost.",
+    line: { kind: "quip", text: "A navigator who can't read the data gets the whole crew lost." },
     accent: "cyan",
   },
   {
@@ -80,7 +84,7 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["tessraos", "mypraxishub", "project-nexus", "ai-sales-manager", "otwiseai", "confris", "fleet-management-saas", "real-estate-marketplace"],
     rationale:
       "The Copy Ninja literally version-controls jutsu. Branch discipline, reviews as ritual, and deploys that ship on time — fashionably late is for arrivals only.",
-    quote: "Sorry I'm late — the pipeline was green though.",
+    line: { kind: "quip", text: "Sorry I'm late — the pipeline was green though." },
     accent: "gold",
   },
   {
@@ -93,7 +97,7 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["mypraxishub", "project-nexus", "tessraos", "confris", "tin-verification-portal", "marketing-analytics-suite"],
     rationale:
       "The Yellow Flash arrives before the request finishes. Page loads from 5–14 s to under one second, analytics p50 from 749 ms to 179 ms — measured, committed, reproducible.",
-    quote: "Fast enough that the loading state never spawns.",
+    line: { kind: "quip", text: "Fast enough that the loading state never spawns." },
     accent: "ember",
   },
   {
@@ -106,7 +110,7 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["nrs-admin-portal", "project-nexus", "real-estate-marketplace", "fleet-management-saas", "mypraxishub", "whisper-support-chat"],
     rationale:
       "Led 5-, 4- and 2-dev crews to shipped products. A captain doesn't out-code the crew — he makes the crew unstoppable.",
-    quote: "I can't do it alone. That's exactly why we're strong.",
+    line: { kind: "quip", text: "I can't out-code my whole crew. That's exactly why we win." },
     accent: "crimson",
   },
   {
@@ -126,7 +130,7 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["acantpay", "ai-sales-manager", "project-nexus", "fleet-management-saas", "tessraos", "jrb-admin-portal"],
     rationale:
       "Operate from the shadows, think like the attacker. Closed an account-takeover path in a wallet backend and a path-traversal hole in an upload service, and gave an AI bot a database user that can't even see what it shouldn't.",
-    quote: "All according to plan. (There was no plan — there was a checklist.)",
+    line: { kind: "quip", text: "All according to plan. (There was no plan — there was a checklist.)" },
     accent: "cyan",
   },
   {
@@ -139,7 +143,7 @@ export const skillArchetypes: SkillArchetype[] = [
     evidence: ["marketing-analytics-suite", "obito-portfolio", "shippex-tracking", "tin-verification-portal", "confris", "otwiseai"],
     rationale:
       "The Sharingan sees every detail and copies it exactly. A 1px drift from the design doesn't survive review.",
-    quote: "My eyes see everything — including your 17px that should be 16.",
+    line: { kind: "quip", text: "My eyes see everything — including your 17px that should be 16." },
     accent: "crimson",
   },
 ];

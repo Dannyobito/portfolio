@@ -26,18 +26,18 @@ export function Currently() {
             chapter="現況"
             eyebrow="status report"
             title="Currently deployed."
-            lead="Live from the Hidden Leaf of Lagos — owning a real-estate platform's API and a crypto wallet's ledger, while leading the frontend crew."
+            lead="Live from Lagos — owning a real-estate platform's API and a crypto wallet's ledger, while leading the frontend crew."
           />
 
           {/* the box score */}
           <Reveal className="mt-10">
             <div className="panel overflow-hidden [--panel-accent:var(--ember)]">
               <div className="flex items-center justify-between border-b border-line bg-bg-deep px-4 py-2">
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
+                <p className="eyebrow">
                   career box score
                 </p>
                 {/* shot clock — always crunch time */}
-                <p className="flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-faint">
+                <p className="flex items-center gap-1.5 font-mono text-[11px] tracking-widest text-faint">
                   <span className="grid h-5 w-7 place-items-center border border-ember/60 font-black text-ember">
                     24
                   </span>
@@ -47,7 +47,7 @@ export function Currently() {
               <div className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
                 {boxScore.map((s) => (
                   <div key={s.label} className="group/stat px-4 py-5 transition-colors duration-300 hover:bg-bg-deep">
-                    <p className="font-mono text-[10px] tracking-[0.25em] text-ember">{s.stat}</p>
+                    <p className="font-mono text-[11px] tracking-[0.25em] text-ember">{s.stat}</p>
                     <p className="mt-1 text-4xl font-black tabular-nums tracking-tight">
                       <CountUp value={s.value} from={s.from} prefix={s.prefix} suffix={s.suffix} />
                     </p>

@@ -17,7 +17,7 @@ export function FeaturedMissions() {
             chapter="精鋭"
             eyebrow="s-rank missions"
             title="The elite assignments."
-            lead="Access control, money movement, and the line between code and model output — where being wrong is expensive. The rest of the board is waiting in the archive."
+            lead="Access control, money movement, and the line between code and model output. The rest of the board is waiting in the archive."
           />
           <Reveal delay={0.2}>
             <Link
@@ -51,7 +51,7 @@ export function FeaturedMissions() {
                     {p.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-faint transition-colors duration-300 group-hover:border-line-strong"
+                        className="rounded-full border border-line px-3 py-1 font-mono text-xs text-faint transition-colors duration-300 group-hover:border-line-strong"
                       >
                         {tech}
                       </span>

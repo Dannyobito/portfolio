@@ -8,7 +8,11 @@ export interface NavItem {
   label: string;
   href: string;
   /** Icon key resolved by the DockNav icon map. */
-  icon: "torii" | "scroll" | "shuriken" | "missions" | "summon";
+  icon: "torii" | "scroll" | "shuriken" | "missions" | "shadow" | "summon";
+  /** Chapter seal shown in the footer's episode guide. */
+  kanji: string;
+  /** Episode number in the main story; side stories (外伝) have none. */
+  episode?: number;
   /** Short flavor line shown in the dock tooltip. */
   hint: string;
 }
@@ -139,6 +143,22 @@ export interface Resume {
   education: { degree: string; school: string; dates: string };
 }
 
+/**
+ * Something a character says. `canon` lines are what the character actually
+ * says in the series (with where); `quip` lines are ours, written in their
+ * voice, and are always presented as such.
+ */
+export type CharacterLine =
+  | { kind: "canon"; text: string; source: string }
+  | { kind: "quip"; text: string };
+
+export interface CreedQuote {
+  value: string;
+  character: string;
+  anime: string;
+  line: Extract<CharacterLine, { kind: "canon" }>;
+}
+
 export interface SkillArchetype {
   id: string;
   /** The anime character this discipline channels. */
@@ -152,7 +172,7 @@ export interface SkillArchetype {
   evidence: string[];
   /** Why this character maps to this discipline. */
   rationale: string;
-  quote: string;
+  line: CharacterLine;
   accent: "crimson" | "cyan" | "ember" | "gold";
 }
 
@@ -168,4 +188,47 @@ export interface SocialLink {
   label: string;
   href: string;
   handle: string;
+}
+
+/* ------------------------------------------------------------ blog */
+
+/** Shadow Wisdom post kinds: long deep dives, short TILs, measured logs. */
+export type PostType = "intel-report" | "field-note" | "engineering-log";
+
+/** What a post declares in its `export const post = { … }` block, validated. */
+export interface PostFrontmatter {
+  title: string;
+  summary: string;
+  type: PostType;
+  /** YYYY-MM-DD */
+  published: string;
+  updated?: string;
+  tags: string[];
+  /** Engineering-log ids (E-046…) this post writes up; case files link to it. */
+  logIds: string[];
+  /** Optional one-line epigraph in Shadow's voice, shown above the post. */
+  epigraph?: string;
+  /** Opt in to the violet "atomic" treatment (see ATOMIC_MODE). */
+  atomic: boolean;
+  draft: boolean;
+  /** Pin a specific Iroh sign-off by index; otherwise one is picked by slug. */
+  iroh?: number;
+}
+
+/** Everything about a post except its body — safe to hand to client components. */
+export interface PostSummary extends PostFrontmatter {
+  slug: string;
+  words: number;
+  readingMinutes: number;
+}
+
+/* ------------------------------------------------------ command palette */
+
+/** A navigable entry in the ⌘K palette. Titles and links only — no content. */
+export interface PaletteEntry {
+  group: "Pages" | "Projects" | "Posts";
+  label: string;
+  /** Short secondary text: a rank, a post type, a page's flavor line. */
+  hint?: string;
+  href: string;
 }

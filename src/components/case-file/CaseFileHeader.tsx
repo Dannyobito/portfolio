@@ -41,7 +41,7 @@ export function CaseFileHeader({ project }: { project: Project }) {
             {/* the stamp — this file is open now */}
             <p
               aria-hidden="true"
-              className="absolute right-5 top-5 hidden -rotate-6 border-2 border-crimson/60 px-3 py-1 font-mono text-[10px] font-black uppercase tracking-[0.3em] text-crimson sm:block"
+              className="absolute right-5 top-5 hidden -rotate-6 border-2 border-crimson/60 px-3 py-1 font-mono text-[11px] font-black uppercase tracking-[0.3em] text-crimson sm:block"
             >
               full file — declassified
             </p>

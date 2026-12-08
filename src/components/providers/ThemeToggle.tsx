@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * Day/night toggle — a rising sun for Washi mode, a crescent for Night Ops.
- * The two icons rotate through each other like a day passing.
+ * The two icons rotate through each other like a day passing. Which icon
+ * shows is decided by CSS from <html data-theme>, not React state, so the
+ * right one is painted before hydration (no flip on load).
  */
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, toggleTheme } = useTheme();
@@ -29,7 +31,8 @@ export function ThemeToggle({ className }: { className?: string }) {
         aria-hidden="true"
         className={cn(
           "absolute size-5 transition-all duration-500 ease-out",
-          isDark ? "translate-y-6 rotate-90 opacity-0" : "translate-y-0 rotate-0 opacity-100"
+          "translate-y-0 rotate-0 opacity-100",
+          "dark:translate-y-6 dark:rotate-90 dark:opacity-0"
         )}
       >
         <circle cx="12" cy="12" r="5" fill="var(--crimson)" />
@@ -43,7 +46,8 @@ export function ThemeToggle({ className }: { className?: string }) {
         aria-hidden="true"
         className={cn(
           "absolute size-5 transition-all duration-500 ease-out",
-          isDark ? "translate-y-0 rotate-0 opacity-100" : "-translate-y-6 -rotate-90 opacity-0"
+          "-translate-y-6 -rotate-90 opacity-0",
+          "dark:translate-y-0 dark:rotate-0 dark:opacity-100"
         )}
       >
         <path

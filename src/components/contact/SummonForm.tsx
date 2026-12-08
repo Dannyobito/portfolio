@@ -6,8 +6,8 @@ import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 const inputClasses = cn(
-  "w-full rounded-lg border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-faint/60",
-  "transition-colors duration-300 hover:border-line-strong focus:border-cyan focus:outline-none"
+  "w-full rounded-lg border border-line-field bg-bg px-4 py-3 text-sm text-ink placeholder:italic placeholder:text-faint",
+  "transition-colors duration-300 hover:border-ink focus:border-cyan"
 );
 
 /**
@@ -67,7 +67,7 @@ export function SummonForm() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
-        <Button type="submit">Perform summoning jutsu</Button>
+        <Button type="submit">Send message</Button>
         <p
           aria-live="polite"
           className={cn(
@@ -79,7 +79,7 @@ export function SummonForm() {
         </p>
       </div>
 
-      <p className="mt-5 border-t border-line pt-4 font-mono text-[11px] leading-relaxed text-faint">
+      <p className="mt-5 border-t border-line pt-4 font-mono text-xs leading-relaxed text-faint">
         This scroll opens your own mail app with everything pre-written — nothing is stored here.
         Every input is treated as hostile until proven otherwise (the cybersecurity kanji made me say it).
       </p>

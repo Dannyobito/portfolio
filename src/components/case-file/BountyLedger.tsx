@@ -1,7 +1,8 @@
 import { CountUp } from "@/components/effects/CountUp";
 import { Reveal } from "@/components/effects/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { CaseFileResult } from "@/types";
+import Link from "next/link";
+import type { CaseFileResult, PostSummary } from "@/types";
 
 function ResultTile({ result }: { result: CaseFileResult }) {
   return (
@@ -18,10 +19,22 @@ function ResultTile({ result }: { result: CaseFileResult }) {
   );
 }
 
-/** The results a mission delivered, with any qualitative outcomes underneath. */
-export function BountyLedger({ results, outcomes }: { results: CaseFileResult[]; outcomes?: string[] }) {
+/**
+ * The results a mission delivered, with any qualitative outcomes underneath,
+ * and — when Shadow Wisdom has written up one of these results — a link to
+ * that engineering log.
+ */
+export function BountyLedger({
+  results,
+  outcomes,
+  log,
+}: {
+  results: CaseFileResult[];
+  outcomes?: string[];
+  log?: PostSummary | null;
+}) {
   return (
-    <section className="bg-scanlines relative border-y border-line py-20 sm:py-24">
+    <section className="bg-scanlines relative border-y border-line py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading chapter="懸賞" eyebrow="bounty ledger" title="What it delivered." />
 
@@ -43,6 +56,21 @@ export function BountyLedger({ results, outcomes }: { results: CaseFileResult[];
                 </li>
               ))}
             </ul>
+          </Reveal>
+        )}
+
+        {log && (
+          <Reveal delay={0.15}>
+            <Link
+              href={`/blog/${log.slug}`}
+              className="group mt-10 inline-flex items-baseline gap-2 font-mono text-xs text-faint transition-colors hover:text-ink"
+            >
+              <span className="font-bold uppercase tracking-[0.2em] text-ember">engineering log</span>
+              <span className="underline decoration-line underline-offset-4 group-hover:decoration-ember">{log.title}</span>
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
           </Reveal>
         )}
       </div>

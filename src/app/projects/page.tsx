@@ -18,7 +18,7 @@ export default function ProjectsPage() {
         chapter="第四章"
         eyebrow="chapter 04 — mission board"
         title="Missions, ranked and filed."
-        lead="Every dossier is a real engagement — products where being wrong is expensive: money, access, national-scale traffic. Filter by rank, declassify a card, then open the full file for the whole story."
+        lead="Every dossier is a real engagement: money, access, national-scale traffic. Filter by rank, declassify a card, then open the full file for the whole story."
         motif="bg-scanlines"
       />
       <MissionBoard missions={projects.map(toMissionSummary)} />

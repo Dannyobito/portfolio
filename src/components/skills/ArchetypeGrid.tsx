@@ -4,7 +4,7 @@ import { getProject } from "@/data/projects";
 import { Reveal } from "@/components/effects/Reveal";
 import { MobMeter } from "./MobMeter";
 import { cn } from "@/lib/utils";
-import type { SkillArchetype } from "@/types";
+import type { CharacterLine, SkillArchetype } from "@/types";
 
 const accent: Record<string, { text: string; panel: string; spine: string }> = {
   crimson: {
@@ -20,6 +20,48 @@ const accent: Record<string, { text: string; panel: string; spine: string }> = {
   },
   gold: { text: "text-gold", panel: "[--panel-accent:var(--gold)]", spine: "group-hover:text-gold" },
 };
+
+/**
+ * A canon line is quoted in 「」 with where it's from; a quip is ours, so it
+ * reads as an aside in the character's voice — never passed off as canon.
+ */
+function CharacterSays({
+  line,
+  character,
+  accentText,
+}: {
+  line: CharacterLine;
+  character: string;
+  accentText: string;
+}) {
+  const firstName = character.split(" ")[0];
+
+  if (line.kind === "quip") {
+    return (
+      <figure className="mt-4 border-t border-line pt-3">
+        <blockquote className="text-sm italic leading-snug text-ink">“{line.text}”</blockquote>
+        <figcaption className="mt-1 font-mono text-xs text-faint">— {firstName}, probably</figcaption>
+      </figure>
+    );
+  }
+
+  return (
+    <figure className="mt-4 border-t border-line pt-3">
+      <blockquote className="text-sm font-bold leading-snug">
+        <span className={cn("kanji", accentText)} aria-hidden="true">
+          「
+        </span>
+        {line.text}
+        <span className={cn("kanji", accentText)} aria-hidden="true">
+          」
+        </span>
+      </blockquote>
+      <figcaption className="mt-1 font-mono text-xs text-faint">
+        — {firstName}, <cite className="not-italic">{line.source}</cite>
+      </figcaption>
+    </figure>
+  );
+}
 
 const strongestRecord = Math.max(...skillArchetypes.map((a) => a.evidence.length));
 
@@ -42,7 +84,7 @@ function ArchetypeCard({ a, index }: { a: SkillArchetype; index: number }) {
       <div className="flex w-10 shrink-0 flex-col items-center justify-between border-r border-line py-4">
         <span
           className={cn(
-            "v-text font-mono text-[10px] uppercase tracking-[0.3em] text-faint transition-colors duration-500",
+            "v-text eyebrow transition-colors duration-500",
             ac.spine
           )}
         >
@@ -70,7 +112,7 @@ function ArchetypeCard({ a, index }: { a: SkillArchetype; index: number }) {
           {String(index + 1).padStart(2, "0")}
         </span>
 
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-faint">{a.anime}</p>
+        <p className="eyebrow">{a.anime}</p>
         <h3 className="mt-2 pr-12 text-xl font-black leading-tight tracking-tight">{a.jutsu}</h3>
         <p className={cn("mt-0.5 text-sm font-bold", ac.text)}>{a.discipline}</p>
 
@@ -79,13 +121,7 @@ function ArchetypeCard({ a, index }: { a: SkillArchetype; index: number }) {
         </div>
 
         {/* the field record — which missions this jutsu was used on */}
-        <p
-          className={cn(
-            "max-h-0 overflow-hidden font-mono text-[11px] leading-relaxed text-faint opacity-0",
-            "transition-all duration-500 group-hover:mt-2 group-hover:max-h-40 group-hover:opacity-100",
-            "group-focus-within:mt-2 group-focus-within:max-h-40 group-focus-within:opacity-100"
-          )}
-        >
+        <p className="mt-2 font-mono text-xs leading-relaxed text-faint">
           <span className={ac.text}>field record:</span>{" "}
           {missions.map((m, i) => (
             <span key={m.slug}>
@@ -112,21 +148,8 @@ function ArchetypeCard({ a, index }: { a: SkillArchetype; index: number }) {
 
         <p className="mt-4 flex-1 text-sm leading-relaxed text-faint">{a.rationale}</p>
 
-        {/* the character gets the last word, on hover */}
-        <p
-          className={cn(
-            "mt-3 max-h-0 overflow-hidden border-t border-transparent text-sm font-bold leading-snug opacity-0",
-            "transition-all duration-500 group-hover:max-h-24 group-hover:border-line group-hover:pt-3 group-hover:opacity-100"
-          )}
-        >
-          <span className={cn("kanji", ac.text)} aria-hidden="true">
-            「
-          </span>
-          {a.quote}
-          <span className={cn("kanji", ac.text)} aria-hidden="true">
-            」
-          </span>
-        </p>
+        {/* the character gets the last word */}
+        <CharacterSays line={a.line} character={a.character} accentText={ac.text} />
       </div>
     </article>
   );
@@ -135,7 +158,7 @@ function ArchetypeCard({ a, index }: { a: SkillArchetype; index: number }) {
 /** The full jutsu library, one character file per discipline. */
 export function ArchetypeGrid() {
   return (
-    <section className="bg-dots relative py-20 sm:py-28">
+    <section className="bg-dots relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
           {skillArchetypes.map((a, i) => (

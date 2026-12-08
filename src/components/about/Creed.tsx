@@ -23,7 +23,7 @@ export function Creed() {
             >
               {/* top rod */}
               <div className="flex items-center justify-between border-b border-line bg-bg-deep px-4 py-2.5">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-crimson">
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-crimson">
                   {String(i + 1).padStart(2, "0")} · {q.value}
                 </span>
                 <span
@@ -40,11 +40,11 @@ export function Creed() {
                 >
                   「
                 </span>
-                <p className="pl-4 text-base font-bold leading-snug tracking-tight">{q.line}</p>
+                <p className="pl-4 text-base font-bold leading-snug tracking-tight">{q.line.text}</p>
               </blockquote>
 
-              <figcaption className="border-t border-dashed border-line px-5 py-3 font-mono text-[11px] text-faint">
-                {q.character} · <cite className="not-italic opacity-70">{q.anime}</cite>
+              <figcaption className="border-t border-dashed border-line px-5 py-3 font-mono text-xs text-faint">
+                {q.character} · <cite className="not-italic">{q.anime}, {q.line.source}</cite>
               </figcaption>
 
               {/* bottom rod */}

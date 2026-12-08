@@ -32,7 +32,7 @@ export function Channels() {
             <p className="mt-2 truncate text-sm font-bold transition-colors group-hover:text-cyan">
               {site.email}
             </p>
-            <p aria-live="polite" className="mt-1 font-mono text-[11px] text-cyan">
+            <p aria-live="polite" className="mt-1 font-mono text-xs text-cyan">
               {copied ? "✓ sealed to clipboard" : "click to copy"}
             </p>
           </button>
@@ -48,7 +48,7 @@ export function Channels() {
             <p className="mt-2 truncate text-sm font-bold transition-colors group-hover:text-crimson">
               @{s.handle}
             </p>
-            <p className="mt-1 font-mono text-[11px] text-faint transition-transform duration-300 group-hover:translate-x-1">
+            <p className="mt-1 font-mono text-xs text-faint transition-transform duration-300 group-hover:translate-x-1">
               open channel →
             </p>
           </a>
@@ -61,7 +61,7 @@ export function Channels() {
         <p className="mt-2 truncate text-sm font-bold transition-colors group-hover:text-ember">
           the full dossier
         </p>
-        <p className="mt-1 font-mono text-[11px] text-faint transition-transform duration-300 group-hover:translate-x-1">
+        <p className="mt-1 font-mono text-xs text-faint transition-transform duration-300 group-hover:translate-x-1">
           read it here →
         </p>
       </Link>

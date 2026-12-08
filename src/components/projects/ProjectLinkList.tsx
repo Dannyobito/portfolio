@@ -4,11 +4,9 @@ import type { ProjectLinks } from "@/types";
 /** Outbound repo / live links for a mission or side project. */
 export function ProjectLinkList({
   links,
-  focusable = true,
   className,
 }: {
   links: ProjectLinks;
-  focusable?: boolean;
   className?: string;
 }) {
   const entries = [
@@ -19,14 +17,13 @@ export function ProjectLinkList({
   if (entries.length === 0) return null;
 
   return (
-    <p className={cn("flex flex-wrap gap-3 font-mono text-[11px]", className)}>
+    <p className={cn("flex flex-wrap gap-3 font-mono text-xs", className)}>
       {entries.map((entry) => (
         <a
           key={entry.label}
           href={entry.href}
           target="_blank"
           rel="noreferrer noopener"
-          tabIndex={focusable ? 0 : -1}
           className="text-cyan underline decoration-cyan/40 underline-offset-4 transition-colors hover:decoration-cyan"
         >
           {entry.label} ↗

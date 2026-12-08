@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { navItems, site } from "@/data/site";
 import { projects } from "@/data/projects";
+import { getPosts } from "@/lib/blog";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = navItems.map((item) => ({
     url: `${site.url}${item.href === "/" ? "" : item.href}`,
     lastModified: new Date(),
@@ -28,5 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...pages, ...resumePage, ...caseFiles];
+  const posts: MetadataRoute.Sitemap = (await getPosts()).map((post) => ({
+    url: `${site.url}/blog/${post.slug}`,
+    lastModified: new Date(`${post.updated ?? post.published}T00:00:00Z`),
+    changeFrequency: "yearly",
+    priority: 0.6,
+  }));
+
+  return [...pages, ...resumePage, ...caseFiles, ...posts];
 }

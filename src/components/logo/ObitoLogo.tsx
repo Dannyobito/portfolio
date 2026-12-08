@@ -2,6 +2,7 @@
 
 import { useId, useLayoutEffect, useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { onGateOpen } from "@/lib/gate";
 import { cn } from "@/lib/utils";
 import { SharinganEngine } from "./sharingan-engine";
 
@@ -14,6 +15,24 @@ interface ObitoLogoProps {
 }
 
 const rand = (min: number, max: number) => Math.random() * (max - min) + min;
+
+const INTRO_KEY = "obito-logo-played";
+
+function introAlreadyPlayed(): boolean {
+  try {
+    return sessionStorage.getItem(INTRO_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function markIntroPlayed() {
+  try {
+    sessionStorage.setItem(INTRO_KEY, "1");
+  } catch {
+    /* private mode — the show just plays again next time */
+  }
+}
 
 /**
  * The animated <Obito/> wordmark.
@@ -268,33 +287,43 @@ export function ObitoLogo({ className, autoPlay = true, onLanded }: ObitoLogoPro
   };
 
   /* --------------------------------------------------- main intro */
+  // The full show plays on the first home visit of a session, once the
+  // preloader gate (if any) has opened. Later visits land on the final frame
+  // with the eye idling; every glyph still replays on hover.
   useGSAP(
-    () => {
+    (_context, contextSafe) => {
       const q = gsap.utils.selector(scope);
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const repeatVisit = autoPlay && !reduced && introAlreadyPlayed();
 
-      if (reduced || !autoPlay) {
+      if (reduced || !autoPlay || repeatVisit) {
         gsap.set(q(".glyph-animated"), { opacity: 1 });
         gsap.set(q(".t-stroke"), { opacity: 1, strokeDasharray: "none", strokeDashoffset: 0 });
-        engine.current?.showFinal();
+        engine.current?.showFinal({ idle: repeatVisit });
         if (!reduced && autoPlay === false) engine.current?.playIntro();
         onLanded?.();
         return;
       }
 
-      // hide animated glyphs pre-paint, then choreograph
+      // hide animated glyphs pre-paint, then choreograph (~2.6 s)
       gsap.set(q(".glyph-animated"), { opacity: 0 });
-      const master = gsap.timeline();
-      master
-        .call(() => playFade(".el-lt"), undefined, 0)
-        .call(() => engine.current?.playIntro(), undefined, 0.3)
-        .call(() => playB(), undefined, 1.4)
-        .call(() => playI(), undefined, 2.2)
-        .call(() => playT(), undefined, 3.0)
-        .call(() => playBall(), undefined, 3.5)
-        .call(() => playKatana(), undefined, 4.4)
-        .call(() => playSnap(".el-gt", 175), undefined, 4.55)
-        .call(() => onLanded?.(), undefined, 5.2);
+
+      const play = contextSafe!(() => {
+        markIntroPlayed();
+        gsap
+          .timeline()
+          .call(() => playFade(".el-lt"), undefined, 0)
+          .call(() => engine.current?.playIntro(), undefined, 0.15)
+          .call(() => playB(), undefined, 0.7)
+          .call(() => playI(), undefined, 1.1)
+          .call(() => playT(), undefined, 1.5)
+          .call(() => playBall(), undefined, 1.75)
+          .call(() => playKatana(), undefined, 2.2)
+          .call(() => playSnap(".el-gt", 175), undefined, 2.3)
+          .call(() => onLanded?.(), undefined, 2.6);
+      });
+
+      return onGateOpen(play);
     },
     { scope, dependencies: [autoPlay] }
   );

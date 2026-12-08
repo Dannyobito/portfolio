@@ -18,7 +18,7 @@ export default function SkillsPage() {
         chapter="第三章"
         eyebrow="chapter 03 — the arsenal"
         title="Ten disciplines. Ten masters."
-        lead="Every skill here was trained on production work — then filed under the character whose whole story is that skill. Hover a card to hear them say it themselves."
+        lead="Every skill here was trained on production work — then filed under the character whose whole story is that skill. Each file lists the missions that prove it, and ends with the character's own words — or ours, in their voice."
         motif="bg-grid"
       />
       <ArchetypeGrid />

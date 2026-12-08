@@ -1,0 +1,56 @@
+export const post = {
+  title: "50 buyers, 10 seats",
+  summary:
+    "How TessraOS makes overselling impossible at the database: one conditional write per hold, idempotent retries, and holds that always come back.",
+  type: "engineering-log",
+  published: "2026-12-20",
+  tags: ["postgres", "concurrency", "idempotency", "tessraos"],
+  logIds: ["E-046", "E-047"],
+  epigraph: "The weak check capacity, then write. Those who stand in the shadows… simply cannot oversell.",
+  atomic: true,
+  draft: true,
+};
+
+Ticketing is unforgiving. Two people racing for the last seat, a retry that books twice, a phone at the gate that loses signal: each of those is a visible failure in front of a crowd. TessraOS is built for organizers whose attendees are on unreliable mobile networks, so requests time out, phones retry, and the last ten seats get hammered the moment registration opens.
+
+This log covers the two guarantees the ticketing path is built on, and the tests that hold them to account.
+
+## One write decides the hold
+
+The tempting version reads capacity, checks it in application code, then writes the hold. Under load, two requests read the same "one seat left" and both write. So the check and the write are the same statement:
+
+```sql title="hold.sql" {4}
+UPDATE ticket_types
+   SET held = held + $3
+ WHERE id = $1 AND event_id = $2
+   AND sold + held + $3 <= capacity
+RETURNING id;
+```
+
+If the row comes back, the hold exists. If it doesn't, the event is sold out for that quantity, and the buyer gets a clean sold-out reply. A `CHECK` constraint on the table sits underneath as a second line of defence, so even a future code path that forgets the condition can't push a ticket type over capacity.
+
+<Callout type="note" title="Multi-ticket holds">
+  When a buyer holds several ticket types at once, the rows are locked in a fixed order. Two concurrent buyers can't each grab one row and wait on the other's, so they can't deadlock.
+</Callout>
+
+## Retries that are safe by construction
+
+Every write that matters takes an idempotency key. The server claims the key atomically and stores a hash of the request alongside it. A retried request with the same key replays the original answer instead of acting twice, and a reused key with a *different* body is rejected rather than silently doing something else.
+
+## Holds that always come back
+
+An unpaid hold has to expire, and it can't depend on a single moving part. There are two independent paths:
+
+- a delayed BullMQ job per hold, and
+- a periodic sweep every 30 seconds that uses `SKIP LOCKED`, so it never fights another worker for the same rows.
+
+Side effects such as emails go through a transactional outbox, so nothing is lost if the queue has a bad moment.
+
+## The evidence
+
+| Log | Test | Result |
+| --- | --- | --- |
+| E-046 | 50 concurrent buyers for 10 seats (lab concurrency test) | exactly 10 holds, 40 clean sold-out replies |
+| E-047 | 10 identical concurrent retries of one hold request | exactly 1 hold |
+
+Neither number depends on timing luck. The database decides each hold, and the idempotency key decides each retry.

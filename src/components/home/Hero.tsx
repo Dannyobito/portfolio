@@ -10,18 +10,13 @@ import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Chapter one: The Awakening. The logo performs its full sequence, then the
- * introduction fades in beneath it.
+ * Chapter one: The Awakening. The logo performs its sequence while the
+ * introduction is already readable beneath it. Only decoration (the chapter
+ * eyebrow and scroll cue) waits for the letters to land; the pitch is in the
+ * server HTML from first paint and rises in with CSS when JS is present.
  */
 export function Hero() {
   const [landed, setLanded] = useState(false);
-
-  const entrance = (extra: string) =>
-    cn(
-      "transition-all duration-700 ease-out",
-      landed ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
-      extra
-    );
 
   return (
     <section className="bg-grid relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6">
@@ -50,32 +45,32 @@ export function Hero() {
 
         <ObitoLogo onLanded={() => setLanded(true)} />
 
-        <p className={entrance("mt-10 max-w-full text-center font-mono text-xs text-faint delay-100 sm:text-sm")}>
+        <p className="hero-rise mt-10 max-w-full text-center font-mono text-xs text-faint sm:text-sm">
           <span className="text-cyan">const</span> engineer ={" "}
           <span className="text-crimson">&quot;{site.fullName}&quot;</span>;
         </p>
 
-        <h1 className={entrance("mt-4 max-w-2xl text-center text-2xl font-black leading-tight tracking-tight sm:text-3xl delay-200")}>
+        <h1 className="hero-rise mt-4 max-w-2xl text-center text-2xl font-black leading-tight tracking-tight [animation-delay:80ms] sm:text-3xl">
           {site.role} building the parts of a product where being wrong is expensive — with{" "}
           <span className="text-crimson">precision</span>,{" "}
           <span className="text-cyan">speed</span> &amp; a little{" "}
           <span className="text-ember">drama</span>.
         </h1>
 
-        <p className={entrance("mt-4 max-w-xl text-center text-sm leading-relaxed text-faint sm:text-base delay-300")}>
+        <p className="hero-rise mt-4 max-w-xl text-center text-sm leading-relaxed text-faint [animation-delay:160ms] sm:text-base">
           {site.tagline}
         </p>
 
-        <div className={entrance("mt-8 flex flex-wrap items-center justify-center gap-4 delay-500")}>
+        <div className="hero-rise mt-8 flex flex-wrap items-center justify-center gap-4 [animation-delay:240ms]">
           <Magnetic>
             <Button href="/projects">
-              View missions
+              View projects
               <span aria-hidden="true" className="transition-transform duration-300 group-hover/btn:translate-x-1">→</span>
             </Button>
           </Magnetic>
           <Magnetic>
             <Button href="/contact" variant="outline">
-              Send a summon
+              Get in touch
             </Button>
           </Magnetic>
         </div>
@@ -88,7 +83,7 @@ export function Hero() {
           landed ? "opacity-100" : "opacity-0"
         )}
       >
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em]">scroll to begin</span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.3em]">scroll to begin</span>
         <span className="h-8 w-px overflow-hidden bg-line" aria-hidden="true">
           <span className="block h-3 w-px animate-[scroll-cue_1.6s_ease-in-out_infinite] bg-crimson motion-reduce:animate-none" />
         </span>

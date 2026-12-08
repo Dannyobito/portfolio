@@ -57,22 +57,23 @@ export function NinjaScrollbar() {
     };
   }, []);
 
-  /* Rail acts as a real scrollbar: click to jump, drag to scrub. */
+  /* Pointer scrollbar: click to jump, drag to scrub. Keyboard and assistive
+     tech keep native page scrolling, so the rail itself is hidden from them.
+     "instant" (not "auto") because `html` has smooth scrolling, which "auto"
+     would inherit and make every drag step lag behind the pointer. */
   const scrollToPointer = (clientY: number) => {
     const rail = railRef.current;
     if (!rail) return;
     const rect = rail.getBoundingClientRect();
     const ratio = clamp((clientY - rect.top - NINJA_H / 2) / (rect.height - NINJA_H), 0, 1);
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: ratio * max, behavior: "auto" });
+    window.scrollTo({ top: ratio * max, behavior: "instant" });
   };
 
   return (
     <div
-      role="scrollbar"
-      aria-controls="content"
-      aria-orientation="vertical"
-      aria-valuenow={Math.round(progress * 100)}
+      aria-hidden="true"
+      data-ninja-rail=""
       className={cn(
         "fixed inset-y-0 right-0 z-40 hidden w-10 select-none lg:block",
         dragging ? "cursor-grabbing" : "cursor-grab"
@@ -148,7 +149,7 @@ export function NinjaScrollbar() {
           <span
             className={cn(
               "absolute right-8 top-1/2 -translate-y-1/2 whitespace-nowrap rounded border border-line bg-surface px-1.5 py-0.5",
-              "font-mono text-[10px] text-faint transition-opacity duration-200",
+              "font-mono text-[11px] text-faint transition-opacity duration-200",
               dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100"
             )}
           >

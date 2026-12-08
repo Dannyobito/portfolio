@@ -12,15 +12,23 @@
   --surface: #fdfaf2;
   --line: rgba(25, 28, 37, 0.12);
   --line-strong: rgba(25, 28, 37, 0.28);
+  --line-field: #8a8475; /* form-control borders: >= 3:1 on bg and surface */
   --ink: #191c25;
   --faint: #5c6270;
+  /* accents darkened so small text clears 4.5:1 even on bg-deep */
   --crimson: #b02a24;
-  --cyan: #0c7d86;
-  --ember: #c25f17;
-  --gold: #8a6a2f;
+  --cyan: #0a6d75;
+  --ember: #a34d0f;
+  --gold: #7a5c25;
+  --on-accent: #f6f1e6; /* text on crimson fills */
   --glow-crimson: rgba(176, 42, 36, 0.08);
-  --glow-cyan: rgba(12, 125, 134, 0.08);
-  --scrollbar-track: #d9d0ba;
+  --glow-cyan: rgba(10, 109, 117, 0.08);
+  /* Shadow Wisdom's "atomic" violet — only ever used inside .atomic */
+  --atomic: #7b5cff;
+  --atomic-ink: #5a3fc8;
+  --atomic-core: #2a1670;
+  --glow-atomic: rgba(90, 63, 200, 0.12);
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
@@ -29,15 +37,21 @@
   --surface: #151823;
   --line: rgba(241, 237, 227, 0.09);
   --line-strong: rgba(241, 237, 227, 0.22);
+  --line-field: #646a7e;
   --ink: #f1ede3;
   --faint: #97a0b5;
   --crimson: #e8544e; /* lifted from #e0453f so small crimson text passes AA on dark panels */
   --cyan: #5ee1e6;
   --ember: #e8772e;
   --gold: #ffd9a0;
+  --on-accent: #12141d;
   --glow-crimson: rgba(224, 69, 63, 0.07);
   --glow-cyan: rgba(94, 225, 230, 0.06);
-  --scrollbar-track: #1a1d29;
+  --atomic: #8f74ff;
+  --atomic-ink: #b8a6ff;
+  --atomic-core: #f4f0ff;
+  --glow-atomic: rgba(143, 116, 255, 0.2);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -46,12 +60,14 @@
   --color-surface: var(--surface);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-line-field: var(--line-field);
   --color-ink: var(--ink);
   --color-faint: var(--faint);
   --color-crimson: var(--crimson);
   --color-cyan: var(--cyan);
   --color-ember: var(--ember);
   --color-gold: var(--gold);
+  --color-on-accent: var(--on-accent);
   --font-display: var(--font-nexa), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
   --font-kanji: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
@@ -60,21 +76,46 @@
 /* ------------------------------------------------------------------ */
 /*  Base                                                              */
 /* ------------------------------------------------------------------ */
-html {
-  scroll-behavior: smooth;
-  /* native scrollbar hidden — the bamboo ninja rail replaces it */
-  scrollbar-width: none;
-}
-html::-webkit-scrollbar {
-  display: none;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-display);
+    overflow-x: clip;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+
+  ::selection {
+    background: var(--crimson);
+    color: var(--on-accent);
+  }
+
+  /* No border-radius here: outlines follow each element's own radius, so
+     pills stay pills and inputs stay rounded while focused. */
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-display);
-  overflow-x: clip;
-  transition: background-color 0.45s ease, color 0.45s ease;
+/* The native scrollbar is hidden only where the bamboo rail replaces it. */
+@media (min-width: 1024px) {
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* film grain — a static fractal-noise tile over everything for depth.
@@ -124,39 +165,24 @@ html[data-preloading]::before {
   }
 }
 
-::selection {
-  background: var(--crimson);
-  color: #f1ede3;
-}
-
-:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 /* ------------------------------------------------------------------ */
-/*  Section background motifs — each section gets its own texture     */
+/*  Section background motifs — each section gets its own texture.    */
+/*  Registered as utilities so they cascade with Tailwind and layer   */
+/*  over a .panel's background colour instead of being reset by it.   */
 /* ------------------------------------------------------------------ */
-.bg-grid {
+@utility bg-grid {
   background-image: linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 34px 34px;
 }
 
-.bg-dots {
+@utility bg-dots {
   background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px);
   background-size: 26px 26px;
 }
 
 /* seigaiha — traditional japanese wave pattern, drawn with radial rings */
-.bg-seigaiha {
+@utility bg-seigaiha {
   background-image: radial-gradient(
       circle at 50% 110%,
       transparent 28%,
@@ -173,7 +199,7 @@ html[data-preloading]::before {
 }
 
 /* terminal scanlines for the cyber sections */
-.bg-scanlines {
+@utility bg-scanlines {
   background-image: repeating-linear-gradient(
     180deg,
     transparent 0px,
@@ -184,7 +210,7 @@ html[data-preloading]::before {
 }
 
 /* diagonal hardwood court lines for basketball moments */
-.bg-court {
+@utility bg-court {
   background-image: repeating-linear-gradient(
     -55deg,
     transparent 0px,
@@ -212,61 +238,461 @@ html[data-preloading]::before {
   }
 }
 
+/* Hero copy: visible in the server HTML, a short rise when JS is present.
+   Transform only, never opacity — an animation stuck "pending" (§13.9 of
+   the docs) must leave the pitch readable, just 18px low. */
+.js .hero-rise {
+  animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-rise {
+    animation: none;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /*  Panel — the house card language: sharp frame, corner ticks,       */
 /*  vertical spines. Distinct from the rounded-card default.          */
 /* ------------------------------------------------------------------ */
-.panel {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 4px;
+@layer components {
+  .panel {
+    position: relative;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  /* corner ticks: top-left + bottom-right L-marks that sharpen on hover */
+  .panel::before,
+  .panel::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--line-strong);
+    transition: border-color 0.4s ease, width 0.4s ease, height 0.4s ease;
+    pointer-events: none;
+  }
+  .panel::before {
+    top: -1.5px;
+    left: -1.5px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .panel::after {
+    bottom: -1.5px;
+    right: -1.5px;
+    border-left: none;
+    border-top: none;
+  }
+  .panel:hover::before,
+  .panel:hover::after {
+    width: 22px;
+    height: 22px;
+    border-color: var(--panel-accent, var(--crimson));
+  }
+
+  /* vertical spine text for panels */
+  .v-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* segmented chakra gauge track */
+  .gauge-ticks {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 8px,
+      var(--bg) 8px,
+      var(--bg) 10px
+    );
+  }
 }
-/* corner ticks: top-left + bottom-right L-marks that sharpen on hover */
-.panel::before,
-.panel::after {
-  content: "";
+
+/* ------------------------------------------------------------------ */
+/*  Shadow Wisdom post body. Prose elements are styled here; custom    */
+/*  MDX components live in src/components/blog. --post-accent is      */
+/*  crimson, or the atomic violet inside .atomic.                      */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .post-body {
+    --post-accent: var(--crimson);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+  .atomic,
+  .atomic .post-body {
+    --post-accent: var(--atomic-ink);
+  }
+  /* the epigraph: a soft violet glow at night, a violet ink underline on paper */
+  .atomic .post-epigraph {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--atomic);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  [data-theme="dark"] .atomic .post-epigraph {
+    text-decoration: none;
+    text-shadow: 0 0 18px var(--glow-atomic), 0 0 2px var(--glow-atomic);
+  }
+  .post-body > * + * {
+    margin-top: 1.25em;
+  }
+  .post-body h2,
+  .post-body h3 {
+    position: relative;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    scroll-margin-top: 6rem;
+  }
+  .post-body h2 {
+    margin-top: 2.4em;
+    padding-left: 1rem;
+    font-size: 1.6rem;
+  }
+  /* the house tick: a short accent bar on the heading's left edge */
+  .post-body h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    bottom: 0.2em;
+    width: 3px;
+    background: var(--post-accent);
+  }
+  .post-body h3 {
+    margin-top: 1.8em;
+    font-size: 1.25rem;
+  }
+  /* rehype-autolink-headings wraps headings in a link to themselves */
+  .post-body :is(h2, h3) > a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .post-body :is(h2, h3) > a:hover::after {
+    content: " #";
+    color: var(--faint);
+  }
+  .post-body p,
+  .post-body li {
+    color: var(--ink);
+  }
+  .post-body a:not(:is(h2, h3) > a) {
+    text-decoration: underline;
+    text-decoration-color: var(--post-accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+  }
+  .post-body a:not(:is(h2, h3) > a):hover {
+    color: var(--post-accent);
+  }
+  .post-body ul,
+  .post-body ol {
+    padding-left: 1.4em;
+  }
+  .post-body ul {
+    list-style: square;
+  }
+  .post-body ol {
+    list-style: decimal;
+  }
+  .post-body li + li {
+    margin-top: 0.4em;
+  }
+  .post-body li::marker {
+    color: var(--post-accent);
+  }
+  .post-body strong {
+    font-weight: 700;
+  }
+  .post-body hr {
+    border: none;
+    border-top: 1px dashed var(--line-strong);
+    margin-block: 2.5em;
+  }
+  .post-body blockquote:not(figure blockquote) {
+    border-left: 3px solid var(--line-strong);
+    padding-left: 1.1rem;
+    color: var(--faint);
+    font-style: italic;
+  }
+  .post-body :not(pre) > code {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-deep);
+    padding: 0.1em 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+  }
+  .post-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .post-body th,
+  .post-body td {
+    border-bottom: 1px solid var(--line);
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+  }
+  .post-body td:first-child {
+    white-space: nowrap;
+  }
+  .post-body th {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  /* Code blocks (rehype-pretty-code). Tokens carry both theme colours as
+     custom properties; the active theme picks one. */
+  .post-body pre {
+    overflow-x: auto;
+    padding: 1rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  .post-body pre code {
+    display: grid;
+    min-width: max-content;
+  }
+  .post-body pre [data-line] {
+    padding-inline: 1.25rem;
+    border-left: 3px solid transparent;
+  }
+  .post-body pre [data-highlighted-line] {
+    border-left-color: var(--post-accent);
+    background: color-mix(in srgb, var(--post-accent) 9%, transparent);
+  }
+  .post-body pre span {
+    color: var(--shiki-light);
+  }
+  [data-theme="dark"] .post-body pre span {
+    color: var(--shiki-dark);
+  }
+  /* the code block's title sits in its window bar, after the lights */
+  .code-figure > [data-rehype-pretty-code-title] {
+    position: absolute;
+    top: 0;
+    left: 4.75rem;
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  The atomic end mark (AtomicEndMark.tsx). Final frame by default;   */
+/*  the pre-bloom state exists only under .js until it fires.          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .atomic-mark {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: end;
+    height: 26rem;
+    padding-bottom: 1.5rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* the bloom sits in the upper part of the frame; the words land below it */
+  .atomic-mark__core,
+  .atomic-mark__ring,
+  .atomic-mark__rays {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    border-radius: 50%;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .atomic-mark__core {
+    z-index: -1;
+    width: 15rem;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle,
+      var(--atomic-core) 0 7%,
+      var(--atomic) 18%,
+      var(--glow-atomic) 42%,
+      transparent 68%
+    );
+    transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .atomic-mark__rays {
+    z-index: -2;
+    width: 34rem;
+    aspect-ratio: 1;
+    background: repeating-conic-gradient(var(--atomic) 0deg 1.1deg, transparent 1.1deg 30deg);
+    mask: radial-gradient(circle, transparent 16%, #000 30%, transparent 66%);
+    opacity: 0.5;
+    transition: opacity 1.2s ease 0.25s, rotate 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: spin-slow 40s linear infinite;
+  }
+  .atomic-mark[data-visible="false"] .atomic-mark__rays {
+    animation-play-state: paused;
+  }
+  .atomic-mark__ring {
+    z-index: -1;
+    width: 15rem;
+    aspect-ratio: 1;
+    border: 1.5px solid var(--atomic);
+    opacity: 0;
+  }
+  .atomic-mark[data-fired] .atomic-mark__ring {
+    animation: atomic-shock 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .atomic-mark__words {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+  .atomic-mark__seal {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1.5px solid var(--atomic-ink);
+    color: var(--atomic-ink);
+    font-size: 1.1rem;
+    transition: scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s;
+  }
+  .atomic-mark__line {
+    font-weight: 900;
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-shadow: 0 0 28px var(--glow-atomic);
+    transition: letter-spacing 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, opacity 0.6s ease 0.35s;
+  }
+
+  /* pre-bloom (JS only, until the observer fires) */
+  .js .atomic-mark:not([data-fired]) .atomic-mark__core {
+    scale: 0;
+  }
+  .js .atomic-mark:not([data-fired]) .atomic-mark__rays {
+    opacity: 0;
+    rotate: -40deg;
+  }
+  .js .atomic-mark:not([data-fired]) .atomic-mark__seal {
+    scale: 0;
+  }
+  .js .atomic-mark:not([data-fired]) .atomic-mark__line {
+    letter-spacing: 0.6em;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .atomic-mark *,
+    .js .atomic-mark:not([data-fired]) * {
+      transition: none;
+      animation: none;
+      scale: 1;
+      rotate: 0deg;
+    }
+    .js .atomic-mark:not([data-fired]) .atomic-mark__rays {
+      opacity: 0.5;
+    }
+    .js .atomic-mark:not([data-fired]) .atomic-mark__line {
+      letter-spacing: -0.02em;
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes atomic-shock {
+  from {
+    scale: 0.2;
+    opacity: 0.85;
+  }
+  to {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Jutsu overlays — shadow clones and the sky bison (components/jutsu) */
+/* ------------------------------------------------------------------ */
+.shadow-clone {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  border: 1.5px solid var(--line-strong);
-  transition: border-color 0.4s ease, width 0.4s ease, height 0.4s ease;
-  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  animation: clone-fan 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.panel::before {
-  top: -1.5px;
-  left: -1.5px;
-  border-right: none;
-  border-bottom: none;
+.clone-1 { --clone-x: -34vw; --clone-y: -22vh; }
+.clone-2 { --clone-x: 30vw; --clone-y: -26vh; }
+.clone-3 { --clone-x: -26vw; --clone-y: 24vh; }
+.clone-4 { --clone-x: 32vw; --clone-y: 20vh; }
+.clone-5 { --clone-x: 0vw; --clone-y: 0vh; }
+.shadow-clone__body {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
 }
-.panel::after {
-  bottom: -1.5px;
-  right: -1.5px;
-  border-left: none;
-  border-top: none;
+.shadow-clone__puff {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--line-strong) 0 30%, var(--line) 45%, transparent 68%);
+  animation: clone-puff-in 1.9s ease-out both;
 }
-.panel:hover::before,
-.panel:hover::after {
-  width: 22px;
-  height: 22px;
-  border-color: var(--panel-accent, var(--crimson));
+.shadow-clone__puff--out {
+  animation-name: clone-puff-out;
+}
+@keyframes clone-fan {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  12% { opacity: 1; }
+  30%, 78% { transform: translate(var(--clone-x), var(--clone-y)) scale(1); opacity: 1; }
+  86%, 100% { transform: translate(var(--clone-x), var(--clone-y)) scale(1.08); opacity: 0; }
+}
+@keyframes clone-puff-in {
+  0% { scale: 0.2; opacity: 0.9; }
+  25%, 100% { scale: 1.5; opacity: 0; }
+}
+@keyframes clone-puff-out {
+  0%, 74% { scale: 0.4; opacity: 0; }
+  80% { opacity: 0.9; }
+  100% { scale: 1.6; opacity: 0; }
 }
 
-/* vertical spine text for panels */
-.v-text {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
+.sky-bison {
+  animation: bison-flight 1.7s cubic-bezier(0.45, 0.05, 0.4, 1) both;
 }
-
-/* segmented chakra gauge track */
-.gauge-ticks {
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0px,
-    transparent 8px,
-    var(--bg) 8px,
-    var(--bg) 10px
-  );
+.sky-bison__bob {
+  animation: bison-bob 0.85s ease-in-out infinite alternate;
+}
+@keyframes bison-flight {
+  from { transform: translateX(105vw); }
+  to { transform: translateX(-30vw); }
+}
+@keyframes bison-bob {
+  from { transform: translateY(-6px) rotate(-2deg); }
+  to { transform: translateY(6px) rotate(2deg); }
 }
 
 /* ------------------------------------------------------------------ */
@@ -276,21 +702,34 @@ html[data-preloading]::before {
 main:has([data-genjutsu]) ~ footer {
   display: none;
 }
-body:has([data-genjutsu]) [role="scrollbar"] {
+body:has([data-genjutsu]) [data-ninja-rail] {
   display: none;
 }
 
 /* ------------------------------------------------------------------ */
 /*  Type helpers                                                      */
 /* ------------------------------------------------------------------ */
-.text-outline {
-  -webkit-text-stroke: 1px var(--line-strong);
-  color: transparent;
+@layer components {
+  .text-outline {
+    -webkit-text-stroke: 1px var(--line-strong);
+    color: transparent;
+  }
+
+  .kanji {
+    font-family: var(--font-kanji);
+    font-weight: 600;
+  }
 }
 
-.kanji {
-  font-family: var(--font-kanji);
-  font-weight: 600;
+/* Mono uppercase label above headings and inside panels — one size, one
+   tracking, everywhere. 11px is the floor for these decorative labels. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--faint);
 }
 
 /* ------------------------------------------------------------------ */

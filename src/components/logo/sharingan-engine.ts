@@ -11,6 +11,8 @@ const easeOut = (t: number) => 1 - (1 - t) ** 3;
 const easeIn = (t: number) => t ** 3;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+const INTRO_SPEED = 2;
+
 const norm = (n: number, s: number, e: number) => clamp((n - s) / (e - s), 0, 1);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -159,7 +161,9 @@ export class SharinganEngine {
   private introFrame = (ts: number) => {
     if (this.destroyed) return;
     if (this.t0 === null) this.t0 = ts;
-    const t = ts - this.t0;
+    // The phase table below is authored on a 7.2 s clock; it plays at
+    // INTRO_SPEED so the whole awakening lands in about 3.6 s.
+    const t = (ts - this.t0) * INTRO_SPEED;
     const { ctx } = this;
     ctx.clearRect(0, 0, 300, 300);
 
@@ -250,13 +254,21 @@ export class SharinganEngine {
     this.raf = requestAnimationFrame(this.introFrame);
   }
 
-  /** Skip straight to the final state with the ambient spin (reduced motion). */
-  showFinal() {
+  /**
+   * Skip straight to the final Mangekyō. With `idle`, the ambient spin runs
+   * afterwards (repeat visits); without it the eye stays still (reduced motion).
+   */
+  showFinal({ idle = false }: { idle?: boolean } = {}) {
     this.stop();
     this.ctx.clearRect(0, 0, 300, 300);
     this.drawIris(1);
     this.drawMangekyo(0, 1);
     this.drawCenter(1, true);
+
+    if (idle) {
+      this.ambientRot = 0;
+      this.startAmbient();
+    }
   }
 
   private stop() {

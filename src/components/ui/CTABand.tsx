@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 export function CTABand({
   title,
   lead,
-  ctaLabel = "Send a summon",
+  ctaLabel = "Get in touch",
   ctaHref = "/contact",
 }: {
   title: string;

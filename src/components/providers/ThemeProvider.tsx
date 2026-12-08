@@ -14,7 +14,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
  * Runs before hydration (inlined in <head>) so the correct theme paints
  * on first frame. Kept here so provider + script stay in sync.
  */
-export const themeInitScript = `(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("obito-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}try{if(!sessionStorage.getItem("obito-preloaded")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.preloading="1"}}catch(e){}})()`;
+export const themeInitScript = `(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("obito-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t;try{if(!sessionStorage.getItem("obito-preloaded")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.preloading="1"}}catch(e){}})()`;
 
 /* The <html data-theme> attribute is the single source of truth. */
 function subscribe(onChange: () => void) {
@@ -24,9 +24,10 @@ function subscribe(onChange: () => void) {
 }
 
 const getSnapshot = (): Theme =>
-  document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 
-const getServerSnapshot = (): Theme => "dark";
+/* Washi (light) is the CSS default, so the server agrees with it. */
+const getServerSnapshot = (): Theme => "light";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);

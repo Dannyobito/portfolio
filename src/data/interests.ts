@@ -1,4 +1,4 @@
-import type { Interest } from "@/types";
+import type { CreedQuote, Interest } from "@/types";
 
 export const interests: Interest[] = [
   {
@@ -31,30 +31,49 @@ export const interests: Interest[] = [
   },
 ];
 
-/** Character quotes that double as engineering values — used on the About page. */
-export const creedQuotes = [
+/**
+ * Lines the characters actually say (wording follows the common English
+ * translations), each doubling as an engineering value on the About page.
+ */
+export const creedQuotes: CreedQuote[] = [
   {
     value: "Outwork the genius",
     character: "Rock Lee",
     anime: "Naruto",
-    line: "A dropout will beat a genius through hard work.",
+    line: {
+      kind: "canon",
+      text: "A dropout will beat a genius through hard work.",
+      source: "Lee vs Neji",
+    },
   },
   {
-    value: "See ten moves ahead",
+    value: "Question the defaults",
     character: "Itachi Uchiha",
     anime: "Naruto",
-    line: "People live their lives bound by what they accept as correct. Question it.",
+    line: {
+      kind: "canon",
+      text: "People live their lives bound by what they accept as correct and true.",
+      source: "to Sasuke",
+    },
   },
   {
     value: "Stay level at 99%",
-    character: "Shigeo Kageyama",
+    character: "Reigen Arataka",
     anime: "Mob Psycho 100",
-    line: "When everyone is telling you you're special, it's important to stay ordinary.",
+    line: {
+      kind: "canon",
+      text: "We were born with special powers, but we mustn't let it get to our heads and think we're special.",
+      source: "to Mob",
+    },
   },
   {
     value: "Bring the crew along",
     character: "Monkey D. Luffy",
     anime: "One Piece",
-    line: "I don't want to conquer anything. The one with the most freedom wins.",
+    line: {
+      kind: "canon",
+      text: "I don't want to conquer anything. The one with the most freedom on the sea is the Pirate King.",
+      source: "Sabaody Archipelago",
+    },
   },
 ];

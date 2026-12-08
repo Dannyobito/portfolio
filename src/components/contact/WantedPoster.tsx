@@ -1,12 +1,22 @@
 import Image from "next/image";
 import { site } from "@/data/site";
+import { projects } from "@/data/projects";
+import { getPosts } from "@/lib/blog";
 
 /** A One Piece style wanted poster — the recruiter-bait version. */
-export function WantedPoster() {
+export async function WantedPoster() {
+  const posts = await getPosts();
+  const record = [
+    { label: "missions", value: projects.length },
+    { label: "s-rank", value: projects.filter((p) => p.rank === "S").length },
+    { label: "deployed", value: projects.filter((p) => p.status === "deployed").length },
+    { label: "intel", value: posts.length },
+  ];
+
   return (
     <article className="bg-dots group relative overflow-hidden rounded-lg border-4 border-double border-line-strong bg-surface p-8 text-center transition-transform duration-500 hover:-rotate-1">
       <p className="font-mono text-3xl font-black tracking-[0.3em]">WANTED</p>
-      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.35em] text-faint">
+      <p className="mt-1 eyebrow">
         for excessive attention to detail
       </p>
 
@@ -45,9 +55,19 @@ export function WantedPoster() {
         </p>
         <p className="mt-2 flex items-center justify-center gap-2 font-mono text-xs text-cyan">
           <span className="size-1.5 animate-pulse rounded-full bg-cyan" aria-hidden="true" />
-          last seen: {site.location} — open to new missions
+          last seen: {site.location} — {site.availability}
         </p>
       </div>
+
+      {/* the rap sheet — counted from the data, so it never goes stale */}
+      <dl className="mt-5 grid grid-cols-4 gap-2 border-t border-dashed border-line-strong pt-4 font-mono">
+        {record.map((entry) => (
+          <div key={entry.label} className="flex flex-col-reverse">
+            <dt className="text-[11px] uppercase tracking-wider text-faint">{entry.label}</dt>
+            <dd className="text-lg font-black tabular-nums">{entry.value}</dd>
+          </div>
+        ))}
+      </dl>
     </article>
   );
 }

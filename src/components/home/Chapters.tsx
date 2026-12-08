@@ -63,7 +63,7 @@ const chapters: Chapter[] = [
     story:
       "The summoning scroll is open. Recruiting for your squad, plotting a product, or just want to argue about the best Naruto arc — the seal answers.",
     href: "/contact",
-    cta: "Perform the summon",
+    cta: "Get in touch",
     motif: "bg-court",
     accent: "text-gold",
     panelAccent: "[--panel-accent:var(--gold)]",

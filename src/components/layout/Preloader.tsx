@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { announceGateOpen, markGateClosed } from "@/lib/gate";
 import { cn } from "@/lib/utils";
 
 type Phase = "hidden" | "weaving" | "kai" | "opening";
@@ -16,7 +17,11 @@ const SIGNS = [
   { kanji: "酉", name: "tori — bird" },
 ];
 
-const SIGN_MS = 320;
+/* Timings: ~0.9 s of seals, a beat on 開, then the doors part — about 1.75 s
+   in all, so the gate is a flourish rather than a wait. */
+const SIGN_MS = 180;
+const KAI_MS = 250;
+const OPEN_MS = 600;
 
 const noSubscription = () => () => {};
 /** Eligible = first visit this session, and the visitor is okay with motion. */
@@ -57,7 +62,7 @@ function GateDoor({ side, open }: { side: "left" | "right"; open: boolean }) {
   return (
     <div
       className={cn(
-        "absolute inset-y-0 w-1/2 bg-bg-deep transition-transform duration-800 ease-[cubic-bezier(0.7,0,0.3,1)]",
+        "absolute inset-y-0 w-1/2 bg-bg-deep transition-transform duration-600 ease-[cubic-bezier(0.7,0,0.3,1)]",
         "bg-[repeating-linear-gradient(90deg,transparent_0px,transparent_30px,var(--line)_30px,var(--line)_33px)]",
         side === "left"
           ? "left-0 border-r border-line-strong"
@@ -89,37 +94,32 @@ export function Preloader() {
      after the gate has painted (eligible) — or immediately when there's
      nothing to show — so the cover never outlives the component. */
   useEffect(() => {
-    try {
-      delete document.documentElement.dataset.preloading;
-    } catch {
-      /* fine */
-    }
+    if (readEligibility()) markGateClosed();
+    delete document.documentElement.dataset.preloading;
   }, []);
 
-  /* weave the signs, one stamp at a time */
+  /* weave the signs, one stamp at a time; the last one holds for a beat */
   useEffect(() => {
     if (phase !== "weaving") return;
-    const timer = setInterval(() => {
-      setSign((s) => {
-        if (s + 1 >= SIGNS.length) {
-          clearInterval(timer);
-          setTimeout(() => setOverride("kai"), SIGN_MS);
-          return s;
-        }
-        return s + 1;
-      });
+
+    const lastSign = sign === SIGNS.length - 1;
+    const t = setTimeout(() => {
+      if (lastSign) setOverride("kai");
+      else setSign(sign + 1);
     }, SIGN_MS);
-    return () => clearInterval(timer);
-  }, [phase]);
+
+    return () => clearTimeout(t);
+  }, [phase, sign]);
 
   useEffect(() => {
     if (phase !== "kai") return;
-    const t = setTimeout(() => setOverride("opening"), 420);
+    const t = setTimeout(() => setOverride("opening"), KAI_MS);
     return () => clearTimeout(t);
   }, [phase]);
 
   useEffect(() => {
     if (phase !== "opening") return;
+    announceGateOpen();
     const t = setTimeout(() => {
       setOverride("hidden");
       try {
@@ -127,7 +127,7 @@ export function Preloader() {
       } catch {
         /* fine */
       }
-    }, 850);
+    }, OPEN_MS);
     return () => clearTimeout(t);
   }, [phase]);
 
@@ -151,20 +151,20 @@ export function Preloader() {
           {phase === "kai" ? (
             <div
               key="kai"
-              className="grid size-24 animate-[stamp_0.28s_ease-out] place-items-center border-2 border-crimson bg-surface sm:size-28"
+              className="grid size-24 animate-[stamp_0.22s_ease-out] place-items-center border-2 border-crimson bg-surface sm:size-28"
             >
               <span className="kanji text-6xl font-bold text-crimson">開</span>
             </div>
           ) : (
             <div
               key={sign}
-              className="grid size-24 animate-[stamp_0.26s_ease-out] place-items-center border-2 border-line-strong bg-surface sm:size-28"
+              className="grid size-24 animate-[stamp_0.18s_ease-out] place-items-center border-2 border-line-strong bg-surface sm:size-28"
             >
               <span className="kanji text-6xl font-bold text-ink">{SIGNS[sign].kanji}</span>
             </div>
           )}
 
-          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-faint">
+          <p className="eyebrow">
             {phase === "kai" ? "kai — release!" : SIGNS[sign].name}
           </p>
 

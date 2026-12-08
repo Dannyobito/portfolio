@@ -8,7 +8,7 @@ import { ProjectLinkList } from "./ProjectLinkList";
  */
 export function TrainingGrounds() {
   return (
-    <section className="bg-court relative border-t border-line py-16 sm:py-20">
+    <section className="bg-court relative border-t border-line py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <details className="group/shelf">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
@@ -40,10 +40,10 @@ export function TrainingGrounds() {
               <article key={p.slug} className="panel flex h-full flex-col p-5 [--panel-accent:var(--gold)]">
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-base font-black tracking-tight">{p.title}</h3>
-                  <span className="font-mono text-[11px] text-faint">{p.year}</span>
+                  <span className="font-mono text-xs text-faint">{p.year}</span>
                 </div>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-faint">{p.blurb}</p>
-                <p className="mt-3 font-mono text-[11px] text-faint">{p.stack.join(" ⁄ ")}</p>
+                <p className="mt-3 font-mono text-xs text-faint">{p.stack.join(" ⁄ ")}</p>
                 {p.links && <ProjectLinkList links={p.links} className="mt-3" />}
               </article>
             ))}

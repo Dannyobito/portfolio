@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
 import { ThemeProvider, themeInitScript } from "@/components/providers/ThemeProvider";
@@ -8,6 +8,10 @@ import { NinjaScrollbar } from "@/components/layout/NinjaScrollbar";
 import { Preloader } from "@/components/layout/Preloader";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { CursorRing } from "@/components/effects/CursorRing";
+import { CommandPaletteHost } from "@/components/palette/CommandPaletteHost";
+import { ShadowClones } from "@/components/jutsu/ShadowClones";
+import { SkyBison } from "@/components/jutsu/SkyBison";
+import { buildPaletteIndex } from "@/lib/palette-index";
 import { site, socials } from "@/data/site";
 import "./globals.css";
 
@@ -74,13 +78,31 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+/* Browser chrome (mobile address bar) follows the OS scheme; the two values
+   are the themes' --bg tokens. */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4efe4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0b10" },
+  ],
+};
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const paletteIndex = await buildPaletteIndex();
+
   return (
-    <html lang="en" suppressHydrationWarning className={`${nexa.variable} ${jetbrainsMono.variable} h-full antialiased`}>
+    // data-scroll-behavior: Next 16 only makes route changes jump instantly to
+    // the top (instead of smooth-scrolling up the whole page) when asked to.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${nexa.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
@@ -98,6 +120,9 @@ export default function RootLayout({
           <Footer />
           <ScrollToTop />
           <CursorRing />
+          <CommandPaletteHost entries={paletteIndex} />
+          <ShadowClones />
+          <SkyBison />
         </ThemeProvider>
       </body>
     </html>

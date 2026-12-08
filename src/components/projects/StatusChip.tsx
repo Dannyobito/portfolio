@@ -16,7 +16,7 @@ export function StatusChip({ status, className }: { status: ProjectStatus; class
   return (
     <span
       className={cn(
-        "flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider",
+        "flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-xs uppercase tracking-wider",
         live ? "text-cyan" : building ? "text-ember" : "text-faint",
         className
       )}

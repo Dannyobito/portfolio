@@ -3,14 +3,6 @@ import { navItems, site, socials } from "@/data/site";
 import { SharinganMark } from "@/components/logo/SharinganMark";
 import { InkSplash } from "@/components/effects/InkSplash";
 
-const episodeKanji: Record<string, string> = {
-  "/": "覚醒",
-  "/about": "起源",
-  "/skills": "術",
-  "/projects": "任務",
-  "/contact": "召喚",
-};
-
 /** Tiny always-on equalizer for the credits roll. */
 function MiniEqualizer() {
   return (
@@ -60,20 +52,20 @@ export function Footer() {
       {/* next-episode strip */}
       <nav aria-label="Footer" className="bg-court border-b border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-6 py-4">
-          <span className="mr-4 font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
+          <span className="mr-4 eyebrow">
             episode guide
           </span>
-          {navItems.map((item, i) => (
+          {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className="group flex items-center gap-2 rounded-full px-3 py-1.5 transition-colors duration-300 hover:bg-surface"
             >
-              <span className="font-mono text-[10px] font-black tracking-widest text-faint transition-colors group-hover:text-crimson">
-                EP{String(i + 1).padStart(2, "0")}
+              <span className="font-mono text-[11px] font-black tracking-widest text-faint transition-colors group-hover:text-crimson">
+                {item.episode ? `EP${String(item.episode).padStart(2, "0")}` : "SIDE"}
               </span>
               <span className="kanji text-xs text-faint transition-colors group-hover:text-ink" aria-hidden="true">
-                {episodeKanji[item.href]}
+                {item.kanji}
               </span>
               <span className="text-xs font-bold text-faint transition-colors group-hover:text-ink">
                 {item.label}
@@ -102,7 +94,7 @@ export function Footer() {
 
         {/* credits roll */}
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-faint">cast &amp; crew</p>
+          <p className="eyebrow">cast &amp; crew</p>
           <dl className="mt-4 space-y-2.5">
             {credits.map((c) => (
               <div key={c.role} className="group flex items-baseline gap-3 text-xs">
@@ -120,7 +112,7 @@ export function Footer() {
 
         {/* channels */}
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-faint">open channels</p>
+          <p className="eyebrow">open channels</p>
           <div className="mt-4 flex flex-col gap-2.5">
             {socials.map((s) => (
               <a
@@ -149,9 +141,15 @@ export function Footer() {
               read &amp; download
             </span>
           </Link>
-          <p className="mt-5 flex items-center gap-2 font-mono text-[11px] text-cyan">
+          <p className="mt-5 flex items-center gap-2 font-mono text-xs text-cyan">
             <span className="size-1.5 animate-pulse rounded-full bg-cyan" aria-hidden="true" />
-            open to new missions
+            {site.availability}
+          </p>
+          {/* keyboard-only nicety, so it's only advertised where there's likely a keyboard */}
+          <p className="mt-3 hidden items-center gap-1.5 font-mono text-xs text-faint lg:flex">
+            <kbd className="rounded border border-line-strong px-1.5 py-0.5 text-ink">⌘K</kbd>/
+            <kbd className="rounded border border-line-strong px-1.5 py-0.5 text-ink">Ctrl K</kbd>
+            opens the jutsu scroll
           </p>
         </div>
       </div>
@@ -161,7 +159,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.fullName} — “{site.name}”
           </p>
-          <p className="opacity-85">No shadow clones were harmed in the making of this site.</p>
+          <p>No shadow clones were harmed in the making of this site.</p>
         </div>
       </div>
 

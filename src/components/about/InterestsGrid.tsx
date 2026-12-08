@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import gsapCore from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { interests } from "@/data/interests";
@@ -10,7 +9,9 @@ import { Reveal } from "@/components/effects/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
-gsapCore.registerPlugin(MotionPathPlugin);
+// Registered here rather than in @/lib/gsap: only the About court play uses
+// it, so other pages don't pay for the plugin.
+gsap.registerPlugin(MotionPathPlugin);
 
 const series = [
   { name: "Naruto", lesson: "outwork everyone, believe it" },
@@ -139,7 +140,7 @@ export function InterestsGrid() {
                   <span className="font-bold transition-colors duration-300 group-hover/row:text-crimson">
                     {s.name}
                   </span>
-                  <span className="font-mono text-xs text-faint opacity-70 transition-opacity duration-300 group-hover/row:opacity-100">
+                  <span className="font-mono text-xs text-faint transition-colors duration-300 group-hover/row:text-ink">
                     → {s.lesson}
                   </span>
                 </li>

@@ -13,7 +13,9 @@ export interface TerminalLine {
 
 /**
  * A terminal window that types its commands when scrolled into view.
- * The cybersecurity thread that runs through the whole site.
+ * The cybersecurity thread that runs through the whole site. Every line is
+ * laid out from the start and only hidden until it's typed, so the window
+ * never grows (and shifts its neighbours) while the session plays.
  */
 export function Terminal({
   lines,
@@ -89,20 +91,22 @@ export function Terminal({
         {lines.map((l, i) => {
           const isDone = i < progress.line;
           const isTyping = i === progress.line;
-          if (!isDone && !isTyping) return null;
+          const typedCmd = isDone ? l.cmd : isTyping ? l.cmd.slice(0, progress.chars) : "";
+          const pendingCmd = l.cmd.slice(typedCmd.length);
+
           return (
-            <div key={i}>
+            <div key={i} className={cn(!isDone && !isTyping && "invisible")}>
               <p className="text-ink">
                 <span className="mr-2 select-none text-crimson">❯</span>
-                {isDone ? l.cmd : l.cmd.slice(0, progress.chars)}
+                {typedCmd}
                 {isTyping && <span className="animate-caret ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-cyan" />}
+                {pendingCmd && <span className="invisible">{pendingCmd}</span>}
               </p>
-              {isDone &&
-                l.out?.map((o, j) => (
-                  <p key={j} className="pl-6 text-faint">
-                    {o}
-                  </p>
-                ))}
+              {l.out?.map((o, j) => (
+                <p key={j} className={cn("pl-6 text-faint", !isDone && "invisible")}>
+                  {o}
+                </p>
+              ))}
             </div>
           );
         })}

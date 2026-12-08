@@ -26,7 +26,7 @@ export function MissionBoard({ missions }: { missions: MissionSummary[] }) {
   const visible = filter === "ALL" ? missions : missions.filter((p) => p.rank === filter);
 
   return (
-    <section className="bg-scanlines relative py-20 sm:py-28" aria-labelledby="mission-board-heading">
+    <section className="bg-scanlines relative py-16 sm:py-24" aria-labelledby="mission-board-heading">
       <div className="mx-auto max-w-6xl px-6">
         <h2 id="mission-board-heading" className="sr-only">
           Mission board
@@ -41,7 +41,7 @@ export function MissionBoard({ missions }: { missions: MissionSummary[] }) {
               className={cn(
                 "rounded-full border px-4 py-2 font-mono text-xs font-bold tracking-widest transition-all duration-300",
                 filter === f
-                  ? "border-crimson bg-crimson text-[#f6f1e6] dark:text-bg-deep"
+                  ? "border-crimson bg-crimson text-on-accent"
                   : "border-line text-faint hover:border-line-strong hover:text-ink"
               )}
             >

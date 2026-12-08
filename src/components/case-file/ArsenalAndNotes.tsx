@@ -10,7 +10,7 @@ export function ArsenalAndNotes({
   fieldNotes: string[];
 }) {
   return (
-    <section className="bg-court relative py-20 sm:py-24">
+    <section className="bg-court relative py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-2">
         <div>
           <SectionHeading chapter="武器" eyebrow="arsenal" title="Tools of the mission." />

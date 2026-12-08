@@ -21,7 +21,7 @@ const args = Object.fromEntries(
 const BASE = args.url ?? "http://localhost:3005";
 const LABEL = args.label ?? "run";
 const RUNS = Number(args.runs ?? 3);
-const PAGES = (args.pages ?? "/,/projects,/projects/tessraos").split(",");
+const PAGES = (args.pages ?? "/,/projects,/projects/tessraos,/blog").split(",");
 const BROWSER =
   process.env.BROWSER_PATH ??
   (process.platform === "win32" ? "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" : undefined);

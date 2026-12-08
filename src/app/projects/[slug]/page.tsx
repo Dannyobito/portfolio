@@ -8,6 +8,9 @@ import { BountyLedger } from "@/components/case-file/BountyLedger";
 import { ArsenalAndNotes } from "@/components/case-file/ArsenalAndNotes";
 import { CaseFileNav } from "@/components/case-file/CaseFileNav";
 import { CTABand } from "@/components/ui/CTABand";
+import { postForLogIds } from "@/lib/blog";
+import { countWords } from "@/lib/blog-meta";
+import { LogPose } from "@/components/effects/LogPose";
 
 const filedProjects = projects.filter((p) => p.caseFile);
 
@@ -39,13 +42,32 @@ export default async function CaseFilePage({ params }: { params: Promise<{ slug:
   const { caseFile } = project;
   const index = filedProjects.findIndex((p) => p.slug === slug);
 
+  // Results cite engineering logs ("Engineering log E-046, …"); if a post
+  // writes one of them up, the ledger links to it.
+  const logIds = caseFile.results.flatMap((result) => result.source.match(/E-\d{3}/g) ?? []);
+  const log = await postForLogIds(logIds);
+
+  // what a reader actually reads, for the log pose's "min left"
+  const words = countWords(
+    [
+      ...caseFile.brief,
+      ...caseFile.techniques.flatMap((t) => [t.title, t.body, ...(t.points ?? [])]),
+      ...caseFile.results.map((r) => r.label),
+      ...(caseFile.outcomes ?? []),
+      ...caseFile.fieldNotes,
+    ].join("\n\n")
+  );
+
   return (
     <div id="content">
       <CaseFileHeader project={project} />
-      <MissionBrief caseFile={caseFile} />
-      <Techniques techniques={caseFile.techniques} />
-      <BountyLedger results={caseFile.results} outcomes={caseFile.outcomes} />
-      <ArsenalAndNotes arsenal={caseFile.arsenal} fieldNotes={caseFile.fieldNotes} />
+      <div id="case-file-body">
+        <MissionBrief caseFile={caseFile} />
+        <Techniques techniques={caseFile.techniques} />
+        <BountyLedger results={caseFile.results} outcomes={caseFile.outcomes} log={log} />
+        <ArsenalAndNotes arsenal={caseFile.arsenal} fieldNotes={caseFile.fieldNotes} />
+      </div>
+      <LogPose targetId="case-file-body" words={words} />
       <CaseFileNav previous={filedProjects[index - 1]} next={filedProjects[index + 1]} />
       <CTABand
         title="Want a mission like this on your board?"

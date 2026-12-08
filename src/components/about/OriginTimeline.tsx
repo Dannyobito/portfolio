@@ -34,11 +34,11 @@ function Episode({ ep, flip }: { ep: TimelineEpisode; flip: boolean }) {
           <span className="font-black tracking-widest text-crimson">
             EP {String(ep.episode).padStart(2, "0")}
           </span>
-          <span className="rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wider">
+          <span className="rounded-full border border-line px-2 py-0.5 text-[11px] uppercase tracking-wider">
             {ep.arc}
           </span>
           {ep.current && (
-            <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-cyan">
+            <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-cyan">
               <span className="size-1.5 animate-pulse rounded-full bg-cyan" aria-hidden="true" />
               now airing
             </span>
@@ -57,7 +57,7 @@ function Episode({ ep, flip }: { ep: TimelineEpisode; flip: boolean }) {
           {ep.highlights.map((h) => (
             <span
               key={h}
-              className="rounded-full bg-bg-deep px-3 py-1 font-mono text-[11px] text-faint transition-colors duration-300 hover:text-ink"
+              className="rounded-full bg-bg-deep px-3 py-1 font-mono text-xs text-faint transition-colors duration-300 hover:text-ink"
             >
               {h}
             </span>

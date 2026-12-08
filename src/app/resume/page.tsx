@@ -14,7 +14,7 @@ function DownloadButton({ className = "" }: { className?: string }) {
     <a
       href={resumePdf.href}
       download={resumePdf.downloadAs}
-      className={`group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-crimson px-5 py-2.5 text-sm font-bold text-[#f6f1e6] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-crimson/25 dark:text-bg-deep ${className}`}
+      className={`group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-crimson px-5 py-2.5 text-sm font-bold text-on-accent transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-crimson/25 ${className}`}
     >
       <span
         aria-hidden="true"

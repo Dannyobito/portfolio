@@ -46,6 +46,15 @@ function NavIcon({ icon }: { icon: NavItem["icon"] }) {
           <path d="M8 13.5h8M8 16.5h5" />
         </svg>
       );
+    case "shadow": // blog — a crescent moon over the shadows, three motes of light
+      return (
+        <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" {...common}>
+          <path d="M15.5 3.8a8.2 8.2 0 1 0 4.7 12.6A6.6 6.6 0 0 1 15.5 3.8Z" />
+          <circle cx="18.2" cy="5.2" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="20.6" cy="9.4" r="0.7" fill="currentColor" stroke="none" />
+          <circle cx="16" cy="10" r="0.6" fill="currentColor" stroke="none" />
+        </svg>
+      );
     case "summon": // contact — a summoning seal
       return (
         <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" {...common}>
@@ -57,11 +66,6 @@ function NavIcon({ icon }: { icon: NavItem["icon"] }) {
   }
 }
 
-/**
- * Mac-dock style navbar. Floats free of the edge at rest, snaps tight with
- * blur once scrolling starts. One ink pill glides behind the active page;
- * items magnify near the pointer on desktop.
- */
 /** A nav item owns its route and everything nested under it (e.g. case files under /projects). */
 function ownsRoute(href: string, pathname: string) {
   if (href === "/") return pathname === "/";
@@ -69,6 +73,12 @@ function ownsRoute(href: string, pathname: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/**
+ * Mac-dock style navbar. Floats free of the edge at rest, snaps tight with
+ * blur once scrolling starts. One ink pill glides behind the active page;
+ * items magnify near the pointer on desktop. Labels stay plain; each item's
+ * themed `hint` appears as a tooltip on hover or keyboard focus.
+ */
 export function DockNav() {
   const pathname = usePathname();
   const [stuck, setStuck] = useState(false);
@@ -161,7 +171,7 @@ export function DockNav() {
         ref={dockRef}
         aria-label="Primary"
         className={cn(
-          "pointer-events-auto relative flex items-center gap-0.5 rounded-full border px-2 py-1.5 transition-all duration-500 sm:px-2.5",
+          "pointer-events-auto relative flex items-center gap-0.5 rounded-full border px-1.5 py-1.5 transition-all duration-500 min-[380px]:px-2 sm:px-2.5",
           stuck
             ? "mt-2 border-line-strong bg-surface/85 shadow-lg shadow-black/10 backdrop-blur-xl dark:shadow-black/40"
             : "mt-4 border-line bg-surface/60 backdrop-blur-md sm:mt-6"
@@ -193,7 +203,8 @@ export function DockNav() {
               }}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative flex items-center gap-1.5 rounded-full px-2.5 py-2 sm:px-3",
+                // six items must fit a 320px phone: tighter padding on the narrowest screens
+                "group/item relative flex items-center gap-1.5 rounded-full px-1.5 py-2 min-[380px]:px-2.5 sm:px-3",
                 "origin-bottom transition-colors duration-300 will-change-transform",
                 active ? "text-crimson" : "text-faint hover:text-ink"
               )}
@@ -201,6 +212,19 @@ export function DockNav() {
               <NavIcon icon={item.icon} />
               {/* icon-only on small screens, but the name is always announced */}
               <span className="sr-only text-sm font-bold tracking-wide md:not-sr-only">{item.label}</span>
+              {/* themed flavor line — decoration, the label above is what's announced */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute left-1/2 top-full mt-2.5 hidden -translate-x-1/2 -translate-y-1 whitespace-nowrap md:block",
+                  "rounded border border-line bg-surface px-2 py-1 font-mono text-[11px] text-faint shadow-sm",
+                  "opacity-0 transition-all duration-200",
+                  "group-hover/item:translate-y-0 group-hover/item:opacity-100",
+                  "group-focus-visible/item:translate-y-0 group-focus-visible/item:opacity-100"
+                )}
+              >
+                {item.hint}
+              </span>
             </Link>
           );
         })}
