@@ -20,6 +20,7 @@ const personJsonLd = {
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   url: site.url,
+  image: `${site.url}/images/profile.jpg`,
   address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
   sameAs: socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
 };

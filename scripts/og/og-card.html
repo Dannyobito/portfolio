@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- The 1200×630 social card. Rendered to src/app/opengraph-image.png by
+     scripts/og/render.mjs (served from the repo root so font paths resolve). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: "Nexa";
+        src: url("/public/fonts/nexa/NexaBlack.woff2") format("woff2");
+        font-weight: 900;
+      }
+
+      @font-face {
+        font-family: "Nexa";
+        src: url("/public/fonts/nexa/NexaBook.woff2") format("woff2");
+        font-weight: 400;
+      }
+
+      :root {
+        --bg: #0a0b10;
+        --ink: #f1ede3;
+        --faint: #97a0b5;
+        --crimson: #e8544e;
+        --cyan: #5ee1e6;
+        --ember: #e8772e;
+        --line: rgba(241, 237, 227, 0.09);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Nexa", sans-serif;
+      }
+
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background-image: linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 34px 34px;
+      }
+
+      /* the night-sky Obito, fading into the card from the right */
+      .portrait {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 630px;
+        height: 630px;
+        background: url("/public/images/profile.jpg") center / cover no-repeat;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 28%, #000 58%);
+        mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 28%, #000 58%);
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 60% 70% at 18% 50%, rgba(10, 11, 16, 0.9), transparent 75%),
+          linear-gradient(0deg, rgba(10, 11, 16, 0.85), transparent 28%);
+      }
+
+      .kanji {
+        position: absolute;
+        left: 410px;
+        top: -40px;
+        font-family: "Yu Mincho", "MS Mincho", serif;
+        font-weight: 600;
+        font-size: 300px;
+        line-height: 1;
+        color: var(--ink);
+        opacity: 0.05;
+      }
+
+      .content {
+        position: absolute;
+        left: 80px;
+        top: 74px;
+        width: 640px;
+      }
+
+      .mark {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .mark svg {
+        width: 92px;
+        height: 92px;
+      }
+
+      .wordmark {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        font-size: 74px;
+        letter-spacing: -2px;
+      }
+
+      .wordmark .bracket {
+        color: var(--faint);
+      }
+
+      .wordmark .slash {
+        color: var(--crimson);
+      }
+
+      h1 {
+        margin-top: 34px;
+        font-weight: 900;
+        font-size: 52px;
+        line-height: 1.08;
+        letter-spacing: -1px;
+      }
+
+      .thesis {
+        margin-top: 14px;
+        font-weight: 900;
+        font-size: 30px;
+        line-height: 1.25;
+        color: var(--faint);
+      }
+
+      .crimson {
+        color: var(--crimson);
+      }
+
+      .cyan {
+        color: var(--cyan);
+      }
+
+      .ember {
+        color: var(--ember);
+      }
+
+      .code {
+        margin-top: 26px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 21px;
+        color: var(--faint);
+      }
+
+      .footer {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        bottom: 46px;
+        display: flex;
+        justify-content: space-between;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="portrait"></div>
+      <div class="vignette"></div>
+      <div class="kanji" aria-hidden="true">覚醒</div>
+
+      <div class="content">
+        <div class="mark">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#660000" />
+                <stop offset="60%" stop-color="#c30000" />
+                <stop offset="100%" stop-color="#a00000" />
+              </radialGradient>
+            </defs>
+            <circle cx="150" cy="150" r="145" fill="url(#iris)" stroke="#000" stroke-width="10" />
+            <g fill="#000">
+              <g>
+                <path d="M107.5,150 C110,100 130,20 150,0 C170,20 190,100 192.5,150 C168,150 132,150 107.5,150 Z" />
+                <path d="M250.2,181.2 C261.8,142 250.4,46.8 157.4,10 C154.9,31.7 161.1,51.3 178.8,67.3 C216.6,76 258.3,118.6 244.6,175.2 C224.9,193.2 242.3,203.3 250.2,181.2 Z" />
+              </g>
+              <g transform="rotate(120 150 150)">
+                <path d="M107.5,150 C110,100 130,20 150,0 C170,20 190,100 192.5,150 C168,150 132,150 107.5,150 Z" />
+                <path d="M250.2,181.2 C261.8,142 250.4,46.8 157.4,10 C154.9,31.7 161.1,51.3 178.8,67.3 C216.6,76 258.3,118.6 244.6,175.2 C224.9,193.2 242.3,203.3 250.2,181.2 Z" />
+              </g>
+              <g transform="rotate(240 150 150)">
+                <path d="M107.5,150 C110,100 130,20 150,0 C170,20 190,100 192.5,150 C168,150 132,150 107.5,150 Z" />
+                <path d="M250.2,181.2 C261.8,142 250.4,46.8 157.4,10 C154.9,31.7 161.1,51.3 178.8,67.3 C216.6,76 258.3,118.6 244.6,175.2 C224.9,193.2 242.3,203.3 250.2,181.2 Z" />
+              </g>
+            </g>
+            <circle cx="150" cy="150" r="28" fill="#a00000" stroke="#000" stroke-width="6" />
+          </svg>
+          <p class="wordmark"><span class="bracket">&lt;</span>Obito<span class="slash">/</span><span class="bracket">&gt;</span></p>
+        </div>
+
+        <h1>Frontend / Fullstack Engineer</h1>
+        <p class="thesis">
+          Building where being wrong is expensive — with <span class="crimson">precision</span>,
+          <span class="cyan">speed</span> &amp; a little <span class="ember">drama</span>.
+        </p>
+        <p class="code"><span class="cyan">const</span> engineer = <span class="crimson">"Oluwatobi Abayomi"</span>;</p>
+      </div>
+
+      <div class="footer">
+        <span>Lagos · working worldwide</span>
+        <span>参上 — open to missions</span>
+      </div>
+    </div>
+  </body>
+</html>
