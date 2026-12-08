@@ -37,7 +37,7 @@ export interface CaseFileResult {
   prefix?: string;
   suffix?: string;
   label: string;
-  /** Where the number comes from, shown as a footnote. */
+  /** Where the number comes from. Not displayed; kept so every claim stays traceable. */
   source: string;
 }
 
