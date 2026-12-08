@@ -129,7 +129,7 @@ export function InterestsGrid() {
           lead="The interests aren't decoration — they're where the engineering instincts come from."
         />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-6">
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-6">
           {/* anime — the shelf */}
           <Reveal className="md:col-span-4">
             <InterestShell id="anime" className="h-full">

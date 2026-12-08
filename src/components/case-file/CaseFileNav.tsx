@@ -35,7 +35,7 @@ function NeighbourLink({ project, direction }: { project: Project; direction: "p
 export function CaseFileNav({ previous, next }: { previous?: Project; next?: Project }) {
   return (
     <nav aria-label="Case files" className="mx-auto max-w-6xl px-6 py-16">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {previous ? <NeighbourLink project={previous} direction="previous" /> : <span />}
         {next && <NeighbourLink project={next} direction="next" />}
       </div>
