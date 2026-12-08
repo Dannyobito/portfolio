@@ -79,7 +79,8 @@ function CourtPlay() {
       gsap.set(route, { strokeDasharray: `${len}`, strokeDashoffset: len });
 
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: svg, start: "top 80%" },
+        // start when the court scrolls in; pause the endless loop whenever it's off-screen
+        scrollTrigger: { trigger: svg, start: "top 80%", end: "bottom top", toggleActions: "play pause resume pause" },
         repeat: -1,
         repeatDelay: 1.6,
       });

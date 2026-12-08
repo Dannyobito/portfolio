@@ -40,31 +40,54 @@ export function CursorRing() {
     let targetY = -100;
     let x = -100;
     let y = -100;
+    let lastMode: Mode = "idle";
+    let shown = false;
 
+    // the ring lags behind the pointer and stops animating once it catches up
     const loop = () => {
-      // ring lags behind the pointer; dot hugs it
       x += (targetX - x) * 0.18;
       y += (targetY - y) * 0.18;
       if (ringRef.current) ringRef.current.style.transform = `translate(${x}px, ${y}px)`;
-      if (dotRef.current) dotRef.current.style.transform = `translate(${targetX}px, ${targetY}px)`;
-      raf = requestAnimationFrame(loop);
+
+      const settled = Math.abs(targetX - x) < 0.1 && Math.abs(targetY - y) < 0.1;
+      raf = settled ? 0 : requestAnimationFrame(loop);
     };
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
+
       targetX = e.clientX;
       targetY = e.clientY;
-      setVisible(true);
+
+      // the dot hugs the pointer, so it moves with the event itself
+      if (dotRef.current) dotRef.current.style.transform = `translate(${targetX}px, ${targetY}px)`;
+      if (!raf) raf = requestAnimationFrame(loop);
+
+      // React state only changes when the look actually changes
+      if (!shown) {
+        shown = true;
+        setVisible(true);
+      }
+
       const el = e.target as Element | null;
-      if (el?.closest("input, textarea, select")) setMode("text");
-      else if (el?.closest("a, button, [role='button'], label, summary")) setMode("engaged");
-      else setMode("idle");
+      const next: Mode = el?.closest("input, textarea, select")
+        ? "text"
+        : el?.closest("a, button, [role='button'], label, summary")
+          ? "engaged"
+          : "idle";
+
+      if (next !== lastMode) {
+        lastMode = next;
+        setMode(next);
+      }
     };
     const onDown = () => setPressed(true);
     const onUp = () => setPressed(false);
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      shown = false;
+      setVisible(false);
+    };
 
-    raf = requestAnimationFrame(loop);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);

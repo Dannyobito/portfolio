@@ -37,9 +37,31 @@ export function ObitoLogo({ className, autoPlay = true, onLanded }: ObitoLogoPro
   // useLayoutEffect so the engine exists before useGSAP's layout effect
   // below asks it to draw the reduced-motion final frame.
   useLayoutEffect(() => {
-    if (!eyeCanvas.current) return;
-    engine.current = new SharinganEngine(eyeCanvas.current);
-    return () => engine.current?.destroy();
+    const canvas = eyeCanvas.current;
+    if (!canvas) return;
+
+    const eye = new SharinganEngine(canvas);
+    engine.current = eye;
+
+    // The ambient spin only runs while someone can see it.
+    let onScreen = true;
+    const sync = () => {
+      if (onScreen && !document.hidden) eye.resume();
+      else eye.pause();
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      sync();
+    });
+
+    io.observe(canvas);
+    document.addEventListener("visibilitychange", sync);
+
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      eye.destroy();
+    };
   }, []);
 
   /* ------------------------------------------------- b: materialize */

@@ -20,6 +20,10 @@ export class SharinganEngine {
   private t0: number | null = null;
   private ambientRot = 0;
   private destroyed = false;
+  /** In the endless ambient spin (after the intro or `showFinal`). */
+  private ambient = false;
+  /** Ambient spin suspended because the eye is off-screen or the tab is hidden. */
+  private paused = false;
 
   constructor(private canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext("2d");
@@ -204,9 +208,15 @@ export class SharinganEngine {
   };
 
   private startAmbient() {
+    this.ambient = true;
+    if (this.paused) return;
+
     let last: number | null = null;
     const frame = (ts: number) => {
-      if (this.destroyed) return;
+      if (this.destroyed || this.paused) {
+        this.raf = null;
+        return;
+      }
       if (last === null) last = ts;
       this.ambientRot += (ts - last) * 0.00035;
       last = ts;
@@ -219,9 +229,23 @@ export class SharinganEngine {
     this.raf = requestAnimationFrame(frame);
   }
 
+  /** Suspend the ambient spin (the eye scrolled away or the tab is hidden). */
+  pause() {
+    this.paused = true;
+    if (this.ambient) this.stop();
+  }
+
+  /** Resume the ambient spin where it left off. */
+  resume() {
+    if (!this.paused) return;
+    this.paused = false;
+    if (this.ambient && this.raf === null) this.startAmbient();
+  }
+
   /** Play the full awakening → Mangekyō sequence, then idle. */
   playIntro() {
     this.stop();
+    this.ambient = false;
     this.t0 = null;
     this.raf = requestAnimationFrame(this.introFrame);
   }
