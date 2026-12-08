@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site, socials } from "@/data/site";
+import { ResumeLink } from "@/components/resume/ResumeLink";
 
 /** Direct communication jutsu: socials plus a copy-email seal. */
 export function Channels() {
@@ -53,19 +54,15 @@ export function Channels() {
           </a>
         )
       )}
-      <a
-        href="/resume.pdf"
-        download="Oluwatobi_Abayomi_Resume.pdf"
-        className="panel group p-5 [--panel-accent:var(--ember)] transition-all duration-300 hover:-translate-y-1"
-      >
+      <ResumeLink className="panel group p-5 [--panel-accent:var(--ember)] transition-all duration-300 hover:-translate-y-1">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">Resume</p>
         <p className="mt-2 truncate text-sm font-bold transition-colors group-hover:text-ember">
           the full dossier
         </p>
         <p className="mt-1 font-mono text-[11px] text-faint transition-transform duration-300 group-hover:translate-x-1">
-          download pdf ↓
+          unroll the scroll →
         </p>
-      </a>
+      </ResumeLink>
     </div>
   );
 }

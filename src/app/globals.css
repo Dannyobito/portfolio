@@ -483,3 +483,40 @@ body:has([data-genjutsu]) [role="scrollbar"] {
     animation: none;
   }
 }
+
+/* ── Résumé viewer (ResumeLink) ────────────────────────────────────────────
+   A native <dialog> that unrolls like a scroll from its centre line. The page
+   behind it stops scrolling while it is open. */
+.resume-dialog[open] {
+  animation: scroll-unroll 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.resume-dialog::backdrop {
+  background: rgb(10 11 16 / 0.72);
+  backdrop-filter: blur(4px);
+  animation: backdrop-in 0.3s ease-out both;
+}
+html:has(.resume-dialog[open]) {
+  overflow: hidden;
+}
+@keyframes scroll-unroll {
+  from {
+    clip-path: inset(48% 0 48% 0);
+    opacity: 0.6;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-dialog[open],
+  .resume-dialog::backdrop {
+    animation: none;
+  }
+}

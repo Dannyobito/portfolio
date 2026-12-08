@@ -123,10 +123,10 @@ obito/
 ├─ public/
 │  ├─ fonts/nexa/                 # OTF sources + Book/Bold/Black .woff2 subsets (the ones loaded)
 │  ├─ images/profile.jpg          # profile portrait (Wanted poster, OG card, JSON-LD)
-│  └─ resume.pdf                  # downloadable resume (linked from Contact + footer)
+│  └─ resume.pdf                  # the résumé — opened in the viewer from Contact + footer
 ├─ scripts/
 │  ├─ perf/                       # cdp.mjs (DevTools driver), scroll-bench.mjs, lighthouse.mjs — §14
-│  └─ og/                         # og-card.html + render.mjs → src/app/opengraph-image.png
+│  └─ og/                         # og-card.html + render.mjs → share card, favicon.ico, apple-icon
 ├─ src/
 │  ├─ app/
 │  │  ├─ layout.tsx               # fonts, metadata, JSON-LD, theme script, global chrome
@@ -138,8 +138,8 @@ obito/
 │  │  ├─ contact/page.tsx         # Send a Summon
 │  │  ├─ not-found.tsx            # the Tsukuyomi 404
 │  │  ├─ globals.css              # tokens, themes, motifs, keyframes, panel language
-│  │  ├─ icon.svg                 # Mangekyō favicon
-│  │  ├─ opengraph-image.png(+alt)# social share card
+│  │  ├─ icon.svg                 # Mangekyō favicon (source for favicon.ico + apple-icon.png)
+│  │  ├─ opengraph-image.jpg(+alt)# social share card
 │  │  ├─ sitemap.ts / robots.ts   # SEO plumbing
 │  ├─ components/
 │  │  ├─ providers/  ThemeProvider, ThemeToggle
@@ -286,7 +286,7 @@ First visit per session (`sessionStorage`), skipped under reduced motion. Three 
 - **Cast & crew** credits roll: direction/code/stunts, soundtrack (with live equalizer bars),
   court vision (with a bouncing ball), security consultant ("Shadow Garden, allegedly"),
   filmed on location.
-- **Open channels**: GitHub / LinkedIn / email + resume download + "open to new missions" pulse.
+- **Open channels**: GitHub / LinkedIn / email + résumé viewer + "open to new missions" pulse.
 - Terminal sign-off `❯ ./arigato --for-scrolling`, sumi-e **InkSplash** decorations (two ink,
   one small crimson), the giant outlined **OBITO** watermark, and the shadow-clone disclaimer.
 
@@ -385,7 +385,8 @@ Below the board, `TrainingGrounds` is a collapsed `<details>` shelf of personal 
 
 **Case files** (`/projects/[slug]`): every mission with an entry in `data/case-files/` gets a
 statically generated page — header, mission brief + squad sheet, numbered techniques (optional code
-snippet), a bounty ledger whose numbers are footnoted to their sources, arsenal, field notes and
+snippet), a bounty ledger of results (each result's `source` stays in the data so every number is
+traceable, but isn't displayed), arsenal, field notes and
 prev/next navigation. Missions without a case file are card-only; unknown slugs 404
 (`dynamicParams = false`). The header panel and the dossier card share a React `<ViewTransition>`
 name (`dossier-<slug>`, `share="baika"`), so the card visibly expands into the file and shrinks back
@@ -406,7 +407,12 @@ not hover). Status chips: deployed pulses cyan, in development pulses ember.
 BOUNTY: NEGOTIABLE, last-seen pulse) · `SummonForm` (the summoning scroll 口寄せ: name +
 mission → composes a prefilled **mailto** in the visitor's own client — honest, storage-free,
 with a cybersecurity footnote) · `Channels` (GitHub / LinkedIn / copy-email with "sealed to
-clipboard" feedback / **resume download**).
+clipboard" feedback / **résumé**). Both this card and the footer's Resume link are `ResumeLink`s:
+a click unrolls `public/resume.pdf` in a native `<dialog>` (download, new tab, close; Esc and
+backdrop close it) instead of dropping a download. The PDF loads only when opened; browsers that
+can't show PDFs inline (`navigator.pdfViewerEnabled`, e.g. Android Chrome) get open/download
+buttons instead; without JavaScript it's a plain link to the PDF. To update the résumé, replace
+`public/resume.pdf` — the download is named `Oluwatobi_Abayomi_Resume.pdf`.
 
 ### 8.8 The Tsukuyomi 404 (`Genjutsu404`)
 Fixed blood-red world regardless of theme (an illusion overrides reality): red moon with
@@ -453,10 +459,13 @@ Types for all of it in `src/types/index.ts`.
 ## 11. SEO & sharing
 
 - Per-page `metadata` (title template `%s — Obito`), description, keywords.
-- **OG image** `src/app/opengraph-image.png` (1200×630) + alt text — the card chat apps and
-  feeds show when the URL is shared. Rendered from `scripts/og/og-card.html` (wordmark, role,
+- **OG image** `src/app/opengraph-image.jpg` (1200×630, ~105 KB) + alt text — the card chat apps
+  and feeds show when the URL is shared. JPEG because WhatsApp drops previews over ~300 KB (the
+  render script refuses to write one that large). Rendered from `scripts/og/og-card.html` (wordmark, role,
   thesis; the profile portrait fading in on the right) with `node scripts/og/render.mjs`, which
-  screenshots it in headless Edge. Twitter `summary_large_image` configured.
+  screenshots it in headless Edge; the same script renders `icon.svg` into `favicon.ico`
+  (16/32/48 — link previews fetch it directly) and `apple-icon.png`. Twitter
+  `summary_large_image` configured.
 - `icon.svg` Mangekyō favicon, `sitemap.ts` (pages + every case file), `robots.ts`, JSON-LD
   Person schema (with the profile image).
 
