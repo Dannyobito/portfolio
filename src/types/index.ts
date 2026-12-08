@@ -80,6 +80,12 @@ export interface Project {
   caseFile?: CaseFile;
 }
 
+/**
+ * What a mission card needs on the client: everything but the case-file text,
+ * which would otherwise ship in the board's JavaScript bundle.
+ */
+export type MissionSummary = Omit<Project, "caseFile"> & { hasCaseFile: boolean };
+
 /** Personal and early work, shown compactly on the training-grounds shelf. */
 export interface SideProject {
   slug: string;

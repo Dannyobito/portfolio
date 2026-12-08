@@ -3,7 +3,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { MissionBoard } from "@/components/projects/MissionBoard";
 import { TrainingGrounds } from "@/components/projects/TrainingGrounds";
 import { CTABand } from "@/components/ui/CTABand";
-import { projects } from "@/data/projects";
+import { projects, toMissionSummary } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects — Mission Board",
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
         lead="Every dossier is a real engagement — products where being wrong is expensive: money, access, national-scale traffic. Filter by rank, declassify a card, then open the full file for the whole story."
         motif="bg-scanlines"
       />
-      <MissionBoard />
+      <MissionBoard missions={projects.map(toMissionSummary)} />
       <TrainingGrounds />
       <CTABand
         title="Your project could be the next S-rank."

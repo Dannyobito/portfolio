@@ -6,15 +6,15 @@ import { RankSeal } from "./RankSeal";
 import { StatusChip } from "./StatusChip";
 import { ProjectLinkList } from "./ProjectLinkList";
 import { cn } from "@/lib/utils";
-import type { Project } from "@/types";
+import type { MissionSummary } from "@/types";
 
 /**
  * A mission dossier. The front is the stamped cover; DECLASSIFY flips it
  * over to the field report; Baika expands it into the full case file.
  */
-export function MissionCard({ project }: { project: Project }) {
+export function MissionCard({ project }: { project: MissionSummary }) {
   const [flipped, setFlipped] = useState(false);
-  const fileHref = project.caseFile ? `/projects/${project.slug}` : undefined;
+  const fileHref = project.hasCaseFile ? `/projects/${project.slug}` : undefined;
 
   return (
     <ViewTransition name={`dossier-${project.slug}`} share="baika">

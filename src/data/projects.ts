@@ -1,4 +1,4 @@
-import type { Project } from "@/types";
+import type { MissionSummary, Project } from "@/types";
 import { caseFiles } from "./case-files";
 
 /**
@@ -364,4 +364,9 @@ export const featuredProjects = projects.filter((p) => p.rank === "S").slice(0, 
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
+}
+
+/** Card-only view of a mission, safe to hand to client components. */
+export function toMissionSummary({ caseFile, ...mission }: Project): MissionSummary {
+  return { ...mission, hasCaseFile: Boolean(caseFile) };
 }

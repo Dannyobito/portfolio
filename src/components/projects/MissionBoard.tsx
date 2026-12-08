@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { projects } from "@/data/projects";
 import { MissionCard } from "./MissionCard";
 import { Reveal } from "@/components/effects/Reveal";
 import { cn } from "@/lib/utils";
-import type { MissionRank } from "@/types";
+import type { MissionRank, MissionSummary } from "@/types";
 
 type Filter = "ALL" | MissionRank;
 const filters: Filter[] = ["ALL", "S", "A", "B"];
@@ -17,10 +16,14 @@ const filterHints: Record<Filter, string> = {
   B: "field training missions",
 };
 
-/** The mission board: filter by rank, flip a dossier to declassify it. */
-export function MissionBoard() {
+/**
+ * The mission board: filter by rank, flip a dossier to declassify it.
+ * Takes card summaries from the server page so case-file text stays out of
+ * the client bundle.
+ */
+export function MissionBoard({ missions }: { missions: MissionSummary[] }) {
   const [filter, setFilter] = useState<Filter>("ALL");
-  const visible = filter === "ALL" ? projects : projects.filter((p) => p.rank === filter);
+  const visible = filter === "ALL" ? missions : missions.filter((p) => p.rank === filter);
 
   return (
     <section className="bg-scanlines relative py-20 sm:py-28" aria-labelledby="mission-board-heading">
