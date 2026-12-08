@@ -134,7 +134,6 @@ export interface Resume {
   availability: string;
   summary: string;
   roles: ResumeRole[];
-  earlier: { role: string; dates: string; note?: string }[];
   projects: (ResumeProject & { dates: string })[];
   skills: { label: string; items: string }[];
   education: { degree: string; school: string; dates: string };

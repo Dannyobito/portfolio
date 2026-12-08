@@ -145,19 +145,6 @@ export default function ResumePage() {
                   {role.bullets && <Bullets items={role.bullets} />}
                 </div>
               ))}
-
-              <div className="border-l-2 border-line pl-4 sm:pl-6">
-                <h3 className="text-lg font-black tracking-tight sm:text-xl">Earlier experience</h3>
-                <ul className="mt-3 space-y-2.5">
-                  {resume.earlier.map((e) => (
-                    <li key={e.role} className="text-[0.9375rem] leading-relaxed">
-                      <span className="font-bold">{e.role}</span>
-                      <span className="font-mono text-xs text-faint"> · {e.dates}</span>
-                      {e.note && <span className="block text-faint">{e.note}</span>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
           </section>
 

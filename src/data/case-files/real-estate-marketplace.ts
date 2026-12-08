@@ -8,7 +8,7 @@ export const realEstateMarketplace: CaseFile = {
   techniques: [
     {
       title: "Team workflow",
-      body: "Standardized the Git workflow and made code review a ritual, so four developers could ship in parallel without stepping on each other.",
+      body: "Standardized the Git workflow and made code review a ritual, so four developers could ship in parallel without stepping on each other — merge conflicts dropped drastically within the first two weeks.",
     },
     {
       title: "State architecture",

@@ -163,26 +163,57 @@ export const resume: Resume = {
           slug: "real-estate-marketplace",
           blurb: "Property marketplace and its admin dashboard (React, TypeScript).",
           bullets: [
-            "Led a four-developer frontend team to the MVP; standardized the Git workflow and review process, reviewing and merging 62 of 119 pull requests.",
+            "Led a four-developer frontend team to the MVP; standardized the Git workflow and review process, drastically reducing merge conflicts within the first two weeks, and reviewed and merged 62 of 119 pull requests.",
             "Designed the Redux Toolkit state architecture and protected-route layer, and built the companion admin dashboard in under two weeks.",
           ],
         },
       ],
     },
-  ],
-
-  earlier: [
     {
-      role: "Frontend Developer, Pysis Technologies",
+      title: "Frontend Developer",
+      company: "Pysis Technologies",
+      terms: "Freelance",
       dates: "Jan 2024 – Jun 2024",
-      note: "FishDey marketplace: weight-tiered delivery pricing and recurring orders.",
+      location: "Remote",
+      projects: [
+        {
+          name: "FishDey Marketplace",
+          blurb: "Aquaculture marketplace connecting fish farmers and buyers — from fingerlings to 50 kg feed bags.",
+          bullets: [
+            "Joined a three-developer team on an existing React codebase and shipped within days — Figma builds, REST integrations and Zustand state across ~20 responsive screens — authoring about a quarter of the final codebase.",
+            "Built the weight-tiered delivery-pricing engine across six product weight models, so checkout fees track what is actually shipped rather than a flat rate.",
+            "Delivered recurring orders end to end, the orders, reviews and notifications pages, and a token-expiry interceptor that ends stale sessions cleanly instead of failing requests.",
+          ],
+        },
+      ],
     },
     {
-      role: "Volunteer Frontend Developer, NACOSS & CISSA, University of Ilorin",
+      title: "Volunteer Frontend Developer",
+      company: "NACOSS & CISSA, University of Ilorin",
       dates: "Nov 2023 – Jan 2024",
-      note: "Whisper support chat.",
+      location: "Ilorin, Nigeria",
+      projects: [
+        {
+          name: "Whisper",
+          blurb: "Anonymous support chat connecting university students with welfare volunteers.",
+          bullets: [
+            "Led student developer teams with structured tasks and code reviews, cutting code size by 20%.",
+            "Designed the day-grouped message rendering — a single O(n) pass into date buckets (Today, Yesterday, weekday, full date) with a separator per day.",
+            "Built the chat, input and header components and the mobile layout (React, Vite, Tailwind).",
+          ],
+        },
+      ],
     },
-    { role: "Frontend Intern, Teksphere Global Services", dates: "Jul 2023" },
+    {
+      title: "Frontend Intern",
+      company: "Teksphere Global Services",
+      dates: "Jul 2023 – Dec 2023",
+      location: "Lagos, Nigeria",
+      bullets: [
+        "Built UI components for a logistics application and supported its testing.",
+        "Mentored fellow interns while still completing the internship — the start of leading teams.",
+      ],
+    },
   ],
 
   projects: [
