@@ -123,7 +123,7 @@ obito/
 ├─ public/
 │  ├─ fonts/nexa/                 # OTF sources + Book/Bold/Black .woff2 subsets (the ones loaded)
 │  ├─ images/profile.jpg          # profile portrait (Wanted poster, OG card, JSON-LD)
-│  └─ resume.pdf                  # the résumé — opened in the viewer from Contact + footer
+│  └─ resume.pdf                  # FlowCV export — the /resume page's download
 ├─ scripts/
 │  ├─ perf/                       # cdp.mjs (DevTools driver), scroll-bench.mjs, lighthouse.mjs — §14
 │  └─ og/                         # og-card.html + render.mjs → share card, favicon.ico, apple-icon
@@ -136,6 +136,7 @@ obito/
 │  │  ├─ skills/page.tsx          # The Arsenal
 │  │  ├─ projects/page.tsx        # Mission Board
 │  │  ├─ contact/page.tsx         # Send a Summon
+│  │  ├─ resume/page.tsx          # the résumé as a page (+ PDF download)
 │  │  ├─ not-found.tsx            # the Tsukuyomi 404
 │  │  ├─ globals.css              # tokens, themes, motifs, keyframes, panel language
 │  │  ├─ icon.svg                 # Mangekyō favicon (source for favicon.ico + apple-icon.png)
@@ -286,7 +287,7 @@ First visit per session (`sessionStorage`), skipped under reduced motion. Three 
 - **Cast & crew** credits roll: direction/code/stunts, soundtrack (with live equalizer bars),
   court vision (with a bouncing ball), security consultant ("Shadow Garden, allegedly"),
   filmed on location.
-- **Open channels**: GitHub / LinkedIn / email + résumé viewer + "open to new missions" pulse.
+- **Open channels**: GitHub / LinkedIn / email + résumé page + "open to new missions" pulse.
 - Terminal sign-off `❯ ./arigato --for-scrolling`, sumi-e **InkSplash** decorations (two ink,
   one small crimson), the giant outlined **OBITO** watermark, and the shadow-clone disclaimer.
 
@@ -407,12 +408,16 @@ not hover). Status chips: deployed pulses cyan, in development pulses ember.
 BOUNTY: NEGOTIABLE, last-seen pulse) · `SummonForm` (the summoning scroll 口寄せ: name +
 mission → composes a prefilled **mailto** in the visitor's own client — honest, storage-free,
 with a cybersecurity footnote) · `Channels` (GitHub / LinkedIn / copy-email with "sealed to
-clipboard" feedback / **résumé**). Both this card and the footer's Resume link are `ResumeLink`s:
-a click unrolls `public/resume.pdf` in a native `<dialog>` (download, new tab, close; Esc and
-backdrop close it) instead of dropping a download. The PDF loads only when opened; browsers that
-can't show PDFs inline (`navigator.pdfViewerEnabled`, e.g. Android Chrome) get open/download
-buttons instead; without JavaScript it's a plain link to the PDF. To update the résumé, replace
-`public/resume.pdf` — the download is named `Oluwatobi_Abayomi_Resume.pdf`.
+clipboard" feedback / **résumé** → `/resume`).
+
+### 8.7b Résumé (`/resume`)
+The résumé as a designed page, not an embedded PDF: a paper sheet on the seigaiha motif with a
+crimson rod along its top, kanji-sealed sections (Summary, Experience, Projects, Skills,
+Education), and every product name linking to its case file. Content lives in `data/resume.ts`
+(typed `Resume`); the phone number stays off the public page. Both themes, one column on phones.
+The **Download PDF** buttons (top and bottom) serve `public/resume.pdf` — the FlowCV export —
+saved as `Oluwatobi_Abayomi_Resume.pdf`. To update: replace the PDF, and mirror any wording
+changes in `data/resume.ts`. Linked from the Contact card and the footer; in the sitemap.
 
 ### 8.8 The Tsukuyomi 404 (`Genjutsu404`)
 Fixed blood-red world regardless of theme (an illusion overrides reality): red moon with

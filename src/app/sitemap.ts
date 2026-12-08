@@ -19,5 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: p.rank === "S" ? 0.7 : 0.6,
     }));
 
-  return [...pages, ...caseFiles];
+  const resumePage: MetadataRoute.Sitemap = [
+    {
+      url: `${site.url}/resume`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+
+  return [...pages, ...resumePage, ...caseFiles];
 }

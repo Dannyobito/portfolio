@@ -109,6 +109,37 @@ export interface TimelineEpisode {
   current?: boolean;
 }
 
+/** A product inside a résumé role; `slug` links it to its case file. */
+export interface ResumeProject {
+  name: string;
+  slug?: string;
+  blurb: string;
+  bullets: string[];
+}
+
+export interface ResumeRole {
+  title: string;
+  company: string;
+  /** Contract, Freelance… */
+  terms?: string;
+  dates: string;
+  location: string;
+  intro?: string;
+  projects?: ResumeProject[];
+  bullets?: string[];
+}
+
+export interface Resume {
+  headline: string;
+  availability: string;
+  summary: string;
+  roles: ResumeRole[];
+  earlier: { role: string; dates: string; note?: string }[];
+  projects: (ResumeProject & { dates: string })[];
+  skills: { label: string; items: string }[];
+  education: { degree: string; school: string; dates: string };
+}
+
 export interface SkillArchetype {
   id: string;
   /** The anime character this discipline channels. */

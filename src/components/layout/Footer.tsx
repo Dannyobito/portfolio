@@ -2,7 +2,6 @@ import Link from "next/link";
 import { navItems, site, socials } from "@/data/site";
 import { SharinganMark } from "@/components/logo/SharinganMark";
 import { InkSplash } from "@/components/effects/InkSplash";
-import { ResumeLink } from "@/components/resume/ResumeLink";
 
 const episodeKanji: Record<string, string> = {
   "/": "覚醒",
@@ -140,14 +139,16 @@ export function Footer() {
               </a>
             ))}
           </div>
-          <ResumeLink className="group mt-2.5 inline-flex items-baseline gap-2 text-xs text-faint transition-colors hover:text-ember">
+          <Link
+            href="/resume"
+            className="group mt-2.5 inline-flex items-baseline gap-2 text-xs text-faint transition-colors hover:text-ember">
             <span className="font-mono font-bold text-ink transition-colors group-hover:text-ember">
               Resume
             </span>
             <span className="font-mono underline decoration-line underline-offset-4 group-hover:decoration-ember">
-              view &amp; download
+              read &amp; download
             </span>
-          </ResumeLink>
+          </Link>
           <p className="mt-5 flex items-center gap-2 font-mono text-[11px] text-cyan">
             <span className="size-1.5 animate-pulse rounded-full bg-cyan" aria-hidden="true" />
             open to new missions
