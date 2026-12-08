@@ -122,7 +122,11 @@ dossiers, the hostile-input jokes on the contact form).
 obito/
 ├─ public/
 │  ├─ fonts/nexa/                 # OTF sources + Book/Bold/Black .woff2 subsets (the ones loaded)
+│  ├─ images/profile.jpg          # profile portrait (Wanted poster, OG card, JSON-LD)
 │  └─ resume.pdf                  # downloadable resume (linked from Contact + footer)
+├─ scripts/
+│  ├─ perf/                       # cdp.mjs (DevTools driver), scroll-bench.mjs, lighthouse.mjs — §14
+│  └─ og/                         # og-card.html + render.mjs → src/app/opengraph-image.png
 ├─ src/
 │  ├─ app/
 │  │  ├─ layout.tsx               # fonts, metadata, JSON-LD, theme script, global chrome
@@ -190,21 +194,25 @@ Every section gets a distinct background texture (brief: "no bland same-backgrou
 `.bg-court` (hardwood diagonals). All are pure CSS using theme tokens.
 
 On top of everything sits a **film-grain overlay** (`body::after`): a static SVG
-`feTurbulence` fractal-noise tile (data URI, 180px repeat) blended with
-`mix-blend-mode: overlay` at 5% opacity (6% in dark). It unifies the whole site with paper/film
-tooth. Static by design — animated grain burns CPU for no story — and it's a fixed,
-pointer-events-none layer at `z-80` (under the preloader and cursor ring).
+`feTurbulence` fractal-noise tile (data URI, 180px repeat) whose noise is baked into the tile's
+alpha — ink specks on washi, light specks at night — drawn with normal blending at 1.5%. (It used
+to be a grey tile with `mix-blend-mode: overlay`; a fixed full-screen blend layer makes the
+compositor re-blend the viewport every scroll frame. The opacity is calibrated to the old
+texture strength — see §14.) Static by design — animated grain burns CPU for no story — and it's
+a fixed, pointer-events-none layer at `z-80` (under the preloader and cursor ring).
 
 ### 5.3b Parallax inventory
 Two kinds of parallax are in play:
 
-- **Scroll-driven** (GSAP scrub): every section's `KanjiBackdrop` drifts at its own rate; the
-  home `Chapters` section pins and scrubs horizontally; the About chakra thread draws itself;
-  the ninja scrollbar mirrors scroll progress.
+- **Scroll-driven**: every section's `KanjiBackdrop` drifts at its own rate — as a CSS
+  scroll-driven animation (`.kanji-drift`, `animation-timeline: view()`) where supported, with a
+  GSAP scrub fallback elsewhere; the home `Chapters` section pins and scrubs horizontally; the
+  About chakra thread draws itself; the ninja scrollbar mirrors scroll progress.
 - **Pointer-driven** (`ParallaxDrift`): decor layers drift *against* the mouse on a lazy lerp.
   Used in the Home hero (glow at depth 22, kanji at depth 10) and every `PageHero` (18/8) —
   two different depths per scene is what sells the dimensionality. Fine pointers only; inert
-  on touch and under reduced motion.
+  on touch and under reduced motion. The frame loop only runs while the layer is catching up to
+  the pointer and is on screen.
 
 ### 5.4 The panel language (cards)
 After the "cards look typical" review, a house card style replaced generic rounded cards:
@@ -342,7 +350,9 @@ Port of the supplied `obito-logo (3).html`, restructured and upgraded:
 `Hero` (logo intro; the copy cascades in after the letters land via `onLanded`; `const engineer
 = "Oluwatobi Abayomi";` code line; magnetic CTAs; scroll cue) → `Chapters` (the nvg8-style
 moment: on desktop the section pins and four chapter cards scrub horizontally with scroll,
-progress line filling underneath; stacks vertically on mobile/reduced-motion) →
+progress line filling underneath — the track travels `scrollWidth − clientWidth` of its own
+content column, so the last card lands flush at every width, and there's no pin if everything
+fits; stacks vertically on mobile/reduced-motion) →
 `InterestsStrip` (two counter-flowing marquees: interests with live icons / the toolbelt) →
 `Currently` (status report: **career box score** — MIN/PTS/AST/REB stat tiles with count-ups
 and a 24 shot-clock chip — beside a typed terminal ending in `sudo hire obito`) →
@@ -389,7 +399,8 @@ role, mission bullets, links, "reseal dossier" and — when a case file exists �
 not hover). Status chips: deployed pulses cyan, in development pulses ember.
 
 ### 8.7 Contact — Send a Summon
-`WantedPoster` (One Piece-style: WANTED for excessive attention to detail, `<O/>` mugshot,
+`WantedPoster` (One Piece-style: WANTED for excessive attention to detail, the profile portrait
+`public/images/profile.jpg` framed with a vignette and the `<O/>` stamped on its corner as a hanko,
 BOUNTY: NEGOTIABLE, last-seen pulse) · `SummonForm` (the summoning scroll 口寄せ: name +
 mission → composes a prefilled **mailto** in the visitor's own client — honest, storage-free,
 with a cybersecurity footnote) · `Channels` (GitHub / LinkedIn / copy-email with "sealed to
@@ -440,10 +451,12 @@ Types for all of it in `src/types/index.ts`.
 ## 11. SEO & sharing
 
 - Per-page `metadata` (title template `%s — Obito`), description, keywords.
-- **OG image** `src/app/opengraph-image.png` (1200×630; rendered from a hand-built HTML
-  template via headless browser) + alt text — this is the card chat apps and feeds show when
-  the URL is shared. Twitter `summary_large_image` configured.
-- `icon.svg` Mangekyō favicon, `sitemap.ts` (pages + every case file), `robots.ts`, JSON-LD Person schema.
+- **OG image** `src/app/opengraph-image.png` (1200×630) + alt text — the card chat apps and
+  feeds show when the URL is shared. Rendered from `scripts/og/og-card.html` (wordmark, role,
+  thesis; the profile portrait fading in on the right) with `node scripts/og/render.mjs`, which
+  screenshots it in headless Edge. Twitter `summary_large_image` configured.
+- `icon.svg` Mangekyō favicon, `sitemap.ts` (pages + every case file), `robots.ts`, JSON-LD
+  Person schema (with the profile image).
 
 ## 12. Running & shipping
 
@@ -453,6 +466,8 @@ npm run dev      # dev server (usually on 3001 locally; 3000 hosts another app)
 npm run lint     # eslint (react-hooks rules are strict — see §13)
 npm run build    # production build — all routes prerender static
 npm run start    # serve the production build
+npm run perf             # idle CPU, scroll and Chapters geometry benchmark (see §14)
+npm run perf:lighthouse  # Lighthouse medians, mobile + desktop (see §14)
 ```
 
 Pre-deploy checklist:
@@ -516,6 +531,86 @@ A faithful log of what happened, including the debugging sagas:
     (after the gate has painted); a 6s CSS failsafe animation clears the cover if the bundle
     never boots. Verified by blocking all `*.js` to force the pre-hydration state — the cover
     fully hides the hero (screenshot: solid washi panel, no bleed-through).
+
+## 14. Performance log
+
+How to reproduce (both need `npm run build && npm run start -- -p 3005`; pass
+`--url http://localhost:<port>` to measure another build):
+
+- `npm run perf -- --label <name>` — `scripts/perf/scroll-bench.mjs`. Drives the installed Edge
+  over the DevTools protocol (no dependencies). Per viewport (1920×1080, 1440×900), median of 3:
+  idle main-thread time and `requestAnimationFrame` callbacks over 5 s with the pointer parked;
+  a real scroll gesture top → bottom with frame timestamps; and the Chapters pin geometry at
+  1280/1440/1920/2560. Writes `perf-results/<label>.json` (git-ignored).
+- `npm run perf:lighthouse -- --label <name>` — `npx lighthouse@12`, `/`, `/projects`,
+  `/projects/tessraos`, mobile + desktop, median of 3.
+
+Caveats: headless Edge, one Windows machine — compare before/after, not across devices.
+Headless Edge also throttles `requestAnimationFrame` to ~1 Hz during some synthetic scrolls
+(frames a second apart while the main thread idles); the harness detects and re-runs those, but
+scroll frame-time numbers stayed too noisy to quote. Scroll feel needs a real browser.
+
+Before = commit `7efa8ef`, after = this pass, measured in the same session.
+
+### P-01 Chapters pin broke on wide screens
+- **Problem:** travel was computed as `track.scrollWidth − section.clientWidth + 96`, mixing the
+  card track with the full-width section. At 1920 that is negative: the cards slid the wrong
+  way and the pin ended before it started.
+- **Change:** travel = `track.scrollWidth − track.clientWidth` (its own content column); no pin
+  when it's ≤ 0.
+- **Evidence (Chapters geometry):**
+
+  | Width | Travel before → after | Last card vs column edge before → after |
+  |---|---|---|
+  | 1280 | 512 → 592 px | +80 → 0 px |
+  | 1440 | 352 → 592 px | +240 (clipped) → 0 px |
+  | 1920 | −128 → 592 px | +720 (clipped) → 0 px |
+  | 2560 | −768 → 580 px | +1360 (clipped) → +12 px (scrub settling) |
+
+### P-02 Animation loops that never stopped
+- **Problem:** `ParallaxDrift` (two per hero) and `CursorRing` ran `requestAnimationFrame`
+  forever, even with the pointer still; the Sharingan canvas redrew every frame after its intro,
+  even scrolled out of view; the About court play looped off-screen.
+- **Change:** pointer loops stop once settled and restart on `pointermove`; parallax ignores the
+  pointer while off-screen; the Sharingan engine gained `pause()`/`resume()` driven by an
+  IntersectionObserver and tab visibility; the court play pauses off-screen; `CursorRing` only
+  sets React state when its look changes.
+- **Evidence:** idle `requestAnimationFrame` callbacks on the home page, pointer parked:
+  **305 → 124 per second (−59%)** at both 1920×1080 and 1440×900. The remainder is mostly the
+  Sharingan's ambient spin, which is on screen at the top of the page.
+
+### P-03 Case-file text shipped to the browser
+- **Problem:** `MissionBoard` (a client component) imported the projects data, which carries every
+  case file — ~63 KB of prose (~22 KB transferred) in the `/projects` bundle, also prefetched
+  from the home page. Lighthouse flagged it as fully unused.
+- **Change:** the server page hands the board card summaries (`toMissionSummary`, with a
+  `hasCaseFile` flag); case files only reach the server-rendered `/projects/[slug]` pages.
+- **Evidence:** no client chunk contains case-file text; Lighthouse mobile `/projects`
+  **61 → 80**, total blocking time **1,120 → 298 ms**.
+
+### P-04 Kanji drift on the main thread
+- **Change:** CSS scroll-driven animation where supported (no JavaScript per scroll event), GSAP
+  scrub as the fallback. Folded into the overall numbers; not measured on its own.
+
+### P-05 Full-screen blended grain
+- **Change:** see §5.3. Texture parity checked in both themes: full-viewport luminance spread
+  23.67 → 23.37 (dark) and 21.15 → 21.22 (light); background brightness within ~1 level. No
+  measurable scroll gain in headless Edge (software compositing) — kept because the blend cost
+  scales with screen size on real GPUs and the look is unchanged.
+
+### P-06 Fonts (previous pass)
+Only the Nexa weights in use (400/700/900), as WOFF2 subsets: fonts on the home page
+**443 → 103 KB**.
+
+### Lighthouse, before → after (median of 3)
+
+| Page | Mobile perf | Mobile TBT | Desktop perf | Desktop TBT |
+|---|---|---|---|---|
+| `/` | 80 → 78 (within noise) | 266 → 327 ms | 99 → 99 | 13 → 0 ms |
+| `/projects` | **61 → 80** | **1,120 → 298 ms** | 99 → 99 | 14 → 2 ms |
+| `/projects/tessraos` | **75 → 82** | **423 → 225 ms** | 99 → 99 | 0 → 0 ms |
+
+Accessibility, best practices and SEO: 100 on every page, before and after.
 
 ---
 

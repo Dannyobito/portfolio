@@ -43,14 +43,19 @@ export const obitoPortfolio: CaseFile = {
       source: "Lighthouse 12 desktop preset, production build",
     },
     {
+      value: "61 → 80",
+      label: "mobile Lighthouse on the mission board, with blocking time down 73% (1,120 → 298 ms)",
+      source: "Lighthouse 12 mobile, median of 3, before/after in one session (performance log P-03)",
+    },
+    {
+      value: "−59%",
+      label: "idle animation frames on the home page (305 → 124 per second) once loops stop when nothing moves",
+      source: "npm run perf, headless Edge, median of 3 (performance log P-02)",
+    },
+    {
       value: "443 → 103 KB",
       label: "font payload after shipping only the weights in use, subset to WOFF2",
       source: "Lighthouse network audit before and after",
-    },
-    {
-      value: "100%",
-      label: "of pages statically prerendered",
-      source: "Production build output",
     },
     {
       value: "0",
@@ -72,5 +77,7 @@ export const obitoPortfolio: CaseFile = {
   fieldNotes: [
     "Entrance animations were rebuilt on IntersectionObserver and CSS after an animation runtime stranded content mid-stagger — the fix was choosing a mechanism that cannot fail closed.",
     "Every flourish has an off switch: motion, JavaScript and the custom cursor are all optional for the reader.",
+    "Performance is measured, not guessed: a dependency-free benchmark drives the browser over the DevTools protocol, and every change is logged with its before/after numbers — including the ones that didn't move.",
+    "The horizontal chapters pin was measuring its travel against the wrong box; on wide screens it slid backwards. The benchmark now checks that the last card lands flush at four desktop widths.",
   ],
 };
