@@ -48,3 +48,6 @@ Oluwatobi_Abayomi_FlowCV_Resume_2026-10-06 (3).pdf
 
 # private working copy of the CV (contains contact details and interview notes)
 cv/
+
+# local performance benchmark output (summaries are logged in DOCUMENTATION.md)
+perf-results/
