@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
-import { ThemeProvider, themeInitScript } from "@/components/providers/ThemeProvider";
+import {
+  ThemeProvider,
+  themeInitScript,
+} from "@/components/providers/ThemeProvider";
 import { DockNav } from "@/components/layout/DockNav";
 import { Footer } from "@/components/layout/Footer";
 import { NinjaScrollbar } from "@/components/layout/NinjaScrollbar";
@@ -26,7 +30,11 @@ const personJsonLd = {
   email: `mailto:${site.email}`,
   url: site.url,
   image: `${site.url}/images/profile.jpg`,
-  address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lagos",
+    addressCountry: "NG",
+  },
   sameAs: socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
 };
 
@@ -35,9 +43,21 @@ const personJsonLd = {
    instead of ~65 KB, and next/font preloads every one. */
 const nexa = localFont({
   src: [
-    { path: "../../public/fonts/nexa/NexaBook.woff2", weight: "400", style: "normal" },
-    { path: "../../public/fonts/nexa/NexaBold.woff2", weight: "700", style: "normal" },
-    { path: "../../public/fonts/nexa/NexaBlack.woff2", weight: "900", style: "normal" },
+    {
+      path: "../../public/fonts/nexa/NexaBook.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/nexa/NexaBold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/nexa/NexaBlack.woff2",
+      weight: "900",
+      style: "normal",
+    },
   ],
   variable: "--font-nexa",
   display: "swap",
@@ -126,6 +146,7 @@ export default async function RootLayout({
           <ShadowClones />
           <FlyingRaijin />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
