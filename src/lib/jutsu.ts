@@ -3,13 +3,13 @@
  * and performed by overlays mounted once in the root layout.
  */
 export const SHADOW_CLONE_EVENT = "obito:kage-bunshin";
-export const YIP_YIP_EVENT = "obito:yip-yip";
+export const FLYING_RAIJIN_EVENT = "obito:flying-raijin";
 
 export function castShadowClones() {
   window.dispatchEvent(new Event(SHADOW_CLONE_EVENT));
 }
 
-/** Appa takes off: the sky bison crosses the top of the screen. */
-export function yipYip() {
-  window.dispatchEvent(new Event(YIP_YIP_EVENT));
+/** Minato throws a kunai: it streaks across the screen and the page flashes. */
+export function flyingRaijin() {
+  window.dispatchEvent(new Event(FLYING_RAIJIN_EVENT));
 }

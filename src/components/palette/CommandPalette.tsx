@@ -5,7 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { site } from "@/data/site";
 import { rankMatches } from "@/lib/fuzzy";
-import { castShadowClones, yipYip } from "@/lib/jutsu";
+import { castShadowClones, flyingRaijin } from "@/lib/jutsu";
 import { cn } from "@/lib/utils";
 import type { PaletteEntry } from "@/types";
 
@@ -50,11 +50,11 @@ export default function CommandPalette({ entries, onClose }: { entries: PaletteE
       {
         kind: "action",
         group: "Actions",
-        label: "Yip yip",
-        hint: "back to the top, by sky bison",
+        label: "Flying Raijin",
+        hint: "back to the top, kunai first",
         run: () => {
           window.scrollTo({ top: 0 });
-          yipYip();
+          flyingRaijin();
         },
       },
     ];

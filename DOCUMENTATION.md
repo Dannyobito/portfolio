@@ -157,7 +157,7 @@ obito/
 │  │  ├─ blog/       PostList, PostMeta, PostNav, CodeFigure, CopyCodeButton, Callout,
 │  │  │              Figure, Demo, IrohTeaBreak, AtomicEndMark
 │  │  ├─ palette/    CommandPaletteHost, CommandPalette (⌘K)
-│  │  ├─ jutsu/      ShadowClones, SkyBison
+│  │  ├─ jutsu/      ShadowClones, FlyingRaijin, MinatoKunai
 │  │  ├─ about/      OriginTimeline, InterestsGrid, Creed
 │  │  ├─ skills/     ArchetypeGrid, MobMeter
 │  │  ├─ projects/   MissionBoard, MissionCard, RankSeal, StatusChip, TrainingGrounds
@@ -257,7 +257,7 @@ Loads fonts, defines metadata (title template, OpenGraph, Twitter card, `metadat
 `site.url`), inlines two head scripts — the **theme init script** (reads
 `localStorage["obito-theme"]` or `prefers-color-scheme`, stamps `data-theme` *and* a `js` class
 on `<html>` before first paint) and **JSON-LD** (`schema.org/Person` with name, alias, role,
-Lagos address, social profiles). Renders: `Preloader → DockNav → NinjaScrollbar → main → Footer → ScrollToTop → CursorRing → CommandPaletteHost → ShadowClones → SkyBison` inside `ThemeProvider`; the layout builds the palette's index on the server. `<html data-scroll-behavior="smooth">` is set because Next 16 otherwise lets the global `scroll-behavior: smooth` animate every route change up the whole page. `viewport.themeColor` tints mobile browser chrome per OS scheme.
+Lagos address, social profiles). Renders: `Preloader → DockNav → NinjaScrollbar → main → Footer → ScrollToTop → CursorRing → CommandPaletteHost → ShadowClones → FlyingRaijin` inside `ThemeProvider`; the layout builds the palette's index on the server. `<html data-scroll-behavior="smooth">` is set because Next 16 otherwise lets the global `scroll-behavior: smooth` animate every route change up the whole page. `viewport.themeColor` tints mobile browser chrome per OS scheme.
 
 ### 6.2 Theme system
 `ThemeProvider` treats the `<html data-theme>` attribute as the single source of truth, read
@@ -303,7 +303,7 @@ hugs the pointer while a ring trails it on a lerp; over links/buttons the ring b
 on press it squeezes. Fine pointers only; reduced motion and touch never mount it.
 
 ### 6.8 ScrollToTop
-An **Air Nomad arrow** button fades in after ~900px of scroll, bottom-right, clear of the bamboo rail; it's `inert` while hidden. Its accessible name is "Back to top"; the hover tooltip says "yip yip". From deeper than three screens, the trip up comes with the **sky bison** (§7, `SkyBison`).
+A **kunai** button fades in after ~900px of scroll, bottom-right, clear of the bamboo rail; it's `inert` while hidden. Its accessible name is "Back to top"; the hover tooltip says "flying raijin". From deeper than three screens, the trip up comes with **Flying Raijin** (§7, `FlyingRaijin`).
 
 ### 6.9 Page transitions & 404
 `template.tsx` gives every navigation a 450ms rise-in (motion-reduce disabled). Unknown routes
@@ -323,7 +323,7 @@ render the **Tsukuyomi 404** (§8.8).
 | `CountUp` | Number counts up on scroll entry (GSAP snap tween). The server renders the final value; the start value is swapped in at mount, before it's on screen. |
 | `LogPose` | One Piece log pose: a compass needle that swings with reading progress through one article (case files, blog posts) and a "min left" chip. Shown only while the article is on screen; static needle + percentage under reduced motion. |
 | `ShadowClones` | Five `<Obito/>` clones burst from smoke and poof — cast from the palette or by typing the preloader's seals (`t s r m b`) outside form fields. Announced politely; a resting note under reduced motion. |
-| `SkyBison` | An original stylized sky bison glides across the top of the screen ("yip yip"). Off under reduced motion. |
+| `FlyingRaijin` | Minato's three-pronged kunai (`MinatoKunai`, redrawn from the Kunai_yondaime artwork) streaks across the top of the screen on a golden trail, then the page flashes. Off under reduced motion. |
 | `CommandPalette` | ⌘K / Ctrl+K "jutsu scroll": native modal `<dialog>` + ARIA combobox over pages, projects, posts and actions (theme, copy email, résumé, the two jutsu). Loaded on first open; the index is titles and links only. |
 | `Marquee` | Seamless infinite strip (duplicated content, −50% translate), edge-masked, pauses on hover, `reverse` prop. |
 | `Magnetic` | Children lean toward the pointer and spring back (CTAs). |
@@ -436,8 +436,8 @@ should offer one clear exit, not a sitemap; the dock remains as the tether. Unde
 The blog, from *The Eminence in Shadow*: a side story (外伝) to the five chapters, in the same chrome and tokens. Posts are plain technical writing; the drama stays in the margins (an optional one-line epigraph "— Shadow", the 外伝 / 叡智 seals, Iroh's sign-off).
 
 - **Writing a post.** Add `src/content/blog/<slug>.mdx` that starts with `export const post = { title, summary, type, published, tags, … }`. `type` is `intel-report` (deep dive), `field-note` (short TIL) or `engineering-log` (measured write-up). Optional: `updated`, `epigraph`, `logIds` (engineering-log ids like `E-046` — the matching case file links here), `atomic`, `iroh` (pin a sign-off), `draft`. The metadata is validated once when posts load (`lib/blog-meta.ts`); a bad field fails the build with the slug and field named.
-- **Drafts** render in `next dev` (with a DRAFT chip) and are excluded from production pages, the sitemap, the RSS feed, the home strip and the palette. `kitchen-sink.mdx` is a permanent draft that exercises every element for visual QA.
-- **In a post:** headings get anchor links; fenced code is highlighted at build time by `rehype-pretty-code` with two themes generated from the site tokens (`src/content/shiki/`), shown in terminal chrome with a copy button and an optional `title="…"`; `{2-4}` after the language highlights lines. `<Callout type="intel|warning|note" title="…">`, `<Figure src alt width height caption>` and `<Demo title="…">` (a frame for a client component the post imports) are available without imports. Prose styling is `.post-body` in `globals.css`.
+- **Drafts** render in `next dev` (with a DRAFT chip) and are excluded from production pages, the sitemap, the RSS feed, the home strip and the palette. `src/content/archive/blog/` holds retired posts (the kitchen-sink QA page and the TessraOS engineering log); nothing there is loaded. `example-write-up.mdx` is a published template post that shows every component; replace it with real posts.
+- **In a post:** headings get anchor links; fenced code is highlighted at build time by `rehype-pretty-code` with two themes generated from the site tokens (`src/content/shiki/`), shown in terminal chrome with a copy button and an optional `title="…"`; `{2-4}` after the language highlights lines. `<Callout type="intel|warning|note" title="…">`, `<Figure src alt width height caption>` (framed, self-numbering "Fig. N" caption via a CSS counter, click for full size) and `<Demo title="…">` (a frame for a client component the post imports) are available without imports. Prose styling is `.post-body` in `globals.css`.
 - **Plumbing:** `/blog` (filter by type), `/blog/[slug]` (static, `dynamicParams = false`, BlogPosting JSON-LD, article OpenGraph), a per-post share card (`opengraph-image.tsx`, Nexa from `public/fonts`, Latin only), `/blog/rss.xml` (force-static; advertised from every blog page), posts in the sitemap.
 - **MDX under Turbopack:** remark/rehype plugins are configured in `next.config.ts` by string name with JSON-only options — Turbopack can't take functions. `src/mdx-components.tsx` is required by `@next/mdx`.
 - **The violet "atomic" accent** — the one exception to the no-purple rule, on trial. `ATOMIC_MODE` in `src/data/blog.ts`: `"flagged"` (only posts with `atomic: true`), `"all"` or `"off"`. Inside `.atomic`, links, heading ticks, highlighted code lines and the epigraph go violet (`--atomic-ink`, ≥ 4.5:1 on every surface), and the post ends with `AtomicEndMark`: a core blooms, shock rings expand, rays fan out and "I am… atomic." collapses into place under a 影 seal, then the rays idle in a slow spin that pauses off screen. Dark mode glows; light mode inverts to violet ink on washi. The composed final frame is the no-JS and reduced-motion state.

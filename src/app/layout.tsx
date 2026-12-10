@@ -10,7 +10,7 @@ import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { CursorRing } from "@/components/effects/CursorRing";
 import { CommandPaletteHost } from "@/components/palette/CommandPaletteHost";
 import { ShadowClones } from "@/components/jutsu/ShadowClones";
-import { SkyBison } from "@/components/jutsu/SkyBison";
+import { FlyingRaijin } from "@/components/jutsu/FlyingRaijin";
 import { buildPaletteIndex } from "@/lib/palette-index";
 import { site, socials } from "@/data/site";
 import "./globals.css";
@@ -122,7 +122,7 @@ export default async function RootLayout({
           <CursorRing />
           <CommandPaletteHost entries={paletteIndex} />
           <ShadowClones />
-          <SkyBison />
+          <FlyingRaijin />
         </ThemeProvider>
       </body>
     </html>

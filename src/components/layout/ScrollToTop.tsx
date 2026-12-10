@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { yipYip } from "@/lib/jutsu";
+import { flyingRaijin } from "@/lib/jutsu";
 import { cn } from "@/lib/utils";
 
 /**
- * Back to top, Air Nomad style: the glyph is an air arrow pointing up, and
- * from deep in a page the sky bison flies the trip ("yip yip!"). Appears
- * after real scrolling; inert while hidden so it never catches focus.
+ * A kunai thrown back to the top. From deep in a page, Minato's kunai flies
+ * the trip (Flying Raijin). Appears after real scrolling; inert while hidden
+ * so it never catches focus.
  */
 export function ScrollToTop() {
   const [visible, setVisible] = useState(false);
@@ -21,7 +21,7 @@ export function ScrollToTop() {
 
   const backToTop = () => {
     // a long way up deserves a ride
-    if (window.scrollY > window.innerHeight * 3) yipYip();
+    if (window.scrollY > window.innerHeight * 3) flyingRaijin();
 
     // "auto" follows the page's CSS: smooth, or instant under reduced motion
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -36,13 +36,18 @@ export function ScrollToTop() {
       className={cn(
         "group fixed bottom-5 right-4 z-40 grid size-11 cursor-pointer place-items-center rounded-full",
         "border border-line bg-surface/90 shadow-lg shadow-black/10 backdrop-blur transition-all duration-500 dark:shadow-black/40",
-        "hover:-translate-y-1 hover:border-cyan/60 lg:right-12",
+        "hover:-translate-y-1 hover:border-crimson/50 lg:right-12",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
       )}
     >
-      {/* air arrow, point up */}
+      {/* kunai, point up */}
       <svg viewBox="0 0 24 24" className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true">
-        <path d="M12 2.5 18.5 10.5h-4.2V21h-4.6V10.5H5.5L12 2.5Z" fill="var(--cyan)" />
+        <path
+          d="M12 2.5 15 10c.6 1.6-.2 3.2-1.6 3.8v2.4h-2.8v-2.4C9.2 13.2 8.4 11.6 9 10L12 2.5Z"
+          fill="var(--ink)"
+        />
+        <path d="M10.6 16.2h2.8l.4 2.2h-3.6l.4-2.2Z" fill="var(--crimson)" />
+        <circle cx="12" cy="20.6" r="1.6" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
       </svg>
 
       {/* the visible tooltip is flavor; the accessible name stays "Back to top" */}
@@ -54,7 +59,7 @@ export function ScrollToTop() {
           "group-hover:opacity-100 group-focus-visible:opacity-100"
         )}
       >
-        yip yip
+        flying raijin
       </span>
     </button>
   );

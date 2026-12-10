@@ -342,6 +342,19 @@ html[data-preloading]::before {
     text-decoration: none;
     text-shadow: 0 0 18px var(--glow-atomic), 0 0 2px var(--glow-atomic);
   }
+  /* figures number themselves in reading order */
+  .post-body {
+    counter-reset: figure;
+  }
+  .post-figure {
+    counter-increment: figure;
+  }
+  .post-figure__label {
+    color: var(--post-accent);
+  }
+  .post-figure__label::before {
+    content: "Fig. " counter(figure);
+  }
   .post-body > * + * {
     margin-top: 1.25em;
   }
@@ -629,7 +642,7 @@ html[data-preloading]::before {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Jutsu overlays — shadow clones and the sky bison (components/jutsu) */
+/*  Jutsu overlays — shadow clones and Flying Raijin (components/jutsu) */
 /* ------------------------------------------------------------------ */
 .shadow-clone {
   position: absolute;
@@ -680,19 +693,28 @@ html[data-preloading]::before {
   100% { scale: 1.6; opacity: 0; }
 }
 
-.sky-bison {
-  animation: bison-flight 1.7s cubic-bezier(0.45, 0.05, 0.4, 1) both;
+.raijin-flight {
+  animation: raijin-flight 1.1s cubic-bezier(0.55, 0, 0.25, 1) both;
 }
-.sky-bison__bob {
-  animation: bison-bob 0.85s ease-in-out infinite alternate;
+.raijin-streak {
+  width: 42vw;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #ffd23f, rgb(255 210 63 / 0));
+  box-shadow: 0 0 14px 2px rgb(255 210 63 / 0.55);
 }
-@keyframes bison-flight {
+.raijin-flash {
+  background: radial-gradient(circle at 20% 22%, rgb(255 226 120 / 0.55), transparent 60%);
+  animation: raijin-flash 1.1s ease-out both;
+}
+@keyframes raijin-flight {
   from { transform: translateX(105vw); }
   to { transform: translateX(-30vw); }
 }
-@keyframes bison-bob {
-  from { transform: translateY(-6px) rotate(-2deg); }
-  to { transform: translateY(6px) rotate(2deg); }
+@keyframes raijin-flash {
+  0%, 60% { opacity: 0; }
+  72% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* ------------------------------------------------------------------ */
