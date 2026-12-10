@@ -10,4 +10,4 @@ npm run lint
 npm run build
 ```
 
-Everything else (design system, components, content, the blog, performance log) is in [DOCUMENTATION.md](DOCUMENTATION.md).
+Everything else (design system, components, content, the blog, performance log) is in [DOCUMENTATION.md](DOCUMENTATION.md). For portfolio analytics deployment, Neon database setup, secrets, and Vercel configuration, see [docs/analytics-setup.md](docs/analytics-setup.md).

@@ -11,6 +11,7 @@ import { CursorRing } from "@/components/effects/CursorRing";
 import { CommandPaletteHost } from "@/components/palette/CommandPaletteHost";
 import { ShadowClones } from "@/components/jutsu/ShadowClones";
 import { FlyingRaijin } from "@/components/jutsu/FlyingRaijin";
+import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 import { buildPaletteIndex } from "@/lib/palette-index";
 import { site, socials } from "@/data/site";
 import "./globals.css";
@@ -113,6 +114,7 @@ export default async function RootLayout({
       {/* Extensions (Grammarly etc.) stamp attributes on <body> before hydration. */}
       <body suppressHydrationWarning className="flex min-h-full flex-col">
         <ThemeProvider>
+          <AnalyticsTracker />
           <Preloader />
           <DockNav />
           <NinjaScrollbar />

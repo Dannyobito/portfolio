@@ -26,6 +26,7 @@ export function Channels() {
             key={s.label}
             type="button"
             onClick={copyEmail}
+            data-analytics-click="copy-email"
             className="panel group p-5 text-left transition-all duration-300 [--panel-accent:var(--cyan)] hover:-translate-y-1"
           >
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">email</p>
