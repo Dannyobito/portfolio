@@ -39,7 +39,8 @@ function viewportBucket(): "small" | "medium" | "large" {
 }
 
 function eventTargetForLink(anchor: HTMLAnchorElement): string | null {
-  if (anchor.hasAttribute("download") && anchor.pathname === "/resume.pdf") return "resume-pdf";
+  if (anchor.hasAttribute("download") && anchor.pathname === "/resume.pdf")
+    return "resume-pdf";
 
   let destination: URL;
   try {
@@ -52,7 +53,13 @@ function eventTargetForLink(anchor: HTMLAnchorElement): string | null {
   if (destination.origin === window.location.origin) return null;
 
   for (const [code, source] of Object.entries(ANALYTICS_SOURCES)) {
-    if (source.hosts.some((host) => destination.hostname === host || destination.hostname.endsWith(`.${host}`))) {
+    if (
+      source.hosts.some(
+        (host) =>
+          destination.hostname === host ||
+          destination.hostname.endsWith(`.${host}`),
+      )
+    ) {
       return code;
     }
   }
@@ -62,10 +69,16 @@ function eventTargetForLink(anchor: HTMLAnchorElement): string | null {
 
 function sectionName(section: HTMLElement, index: number): string {
   const explicit = section.dataset.analyticsSection;
-  if (explicit && /^[a-z0-9][a-z0-9_-]*$/i.test(explicit)) return explicit.slice(0, 80);
+  if (explicit && /^[a-z0-9][a-z0-9_-]*$/i.test(explicit))
+    return explicit.slice(0, 80);
 
-  const heading = section.querySelector("h1, h2, h3")?.textContent?.trim() ?? "";
-  const slug = heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
+  const heading =
+    section.querySelector("h1, h2, h3")?.textContent?.trim() ?? "";
+  const slug = heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 70);
   return slug || `section-${index + 1}`;
 }
 
@@ -91,22 +104,30 @@ export function AnalyticsTracker() {
       isInitialPage ? document.referrer : null,
       existing,
       new URL(site.url).hostname,
-      Date.now()
+      Date.now(),
     );
     memoryAttribution.current = capture.attribution;
 
     try {
-      sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(capture.attribution));
+      sessionStorage.setItem(
+        ATTRIBUTION_KEY,
+        JSON.stringify(capture.attribution),
+      );
     } catch {
       /* Attribution remains in memory for client-side route changes. */
     }
 
     if (capture.cleanedUrl !== window.location.href) {
       const cleanUrl = new URL(capture.cleanedUrl);
-      router.replace(`${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`, { scroll: false });
+      router.replace(`${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`, {
+        scroll: false,
+      });
     }
 
-    const send = (eventType: TrackingEvent["eventType"], details: Partial<TrackingEvent> = {}) => {
+    const send = (
+      eventType: TrackingEvent["eventType"],
+      details: Partial<TrackingEvent> = {},
+    ) => {
       const payload: TrackingEvent = {
         eventType,
         path: pathname,
@@ -119,10 +140,14 @@ export function AnalyticsTracker() {
         viewport: ANALYTICS_COLLECTION.viewport ? viewportBucket() : null,
         ...details,
       };
-      const body = new Blob([JSON.stringify(payload)], { type: "application/json" });
+      const body = new Blob([JSON.stringify(payload)], {
+        type: "application/json",
+      });
 
       if (navigator.sendBeacon?.("/api/track", body)) return;
-      void fetch("/api/track", { method: "POST", body, keepalive: true }).catch(() => undefined);
+      void fetch("/api/track", { method: "POST", body, keepalive: true }).catch(
+        () => undefined,
+      );
     };
 
     if (!isDuplicateEffect) {
@@ -131,7 +156,8 @@ export function AnalyticsTracker() {
       send("page_view");
     }
 
-    let activeSince: number | null = document.visibilityState === "visible" ? Date.now() : null;
+    let activeSince: number | null =
+      document.visibilityState === "visible" ? Date.now() : null;
     let pageDwell = 0;
     const emitPageDwell = () => {
       if (activeSince !== null) {
@@ -159,7 +185,8 @@ export function AnalyticsTracker() {
       if (!ANALYTICS_COLLECTION.scrollDepth || scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollable =
+          document.documentElement.scrollHeight - window.innerHeight;
         if (scrollable <= 0) return;
         const percent = Math.floor((window.scrollY / scrollable) * 100);
         for (const milestone of [25, 50, 75, 90]) {
@@ -173,7 +200,9 @@ export function AnalyticsTracker() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const activeSections = new Map<Element, number>();
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section"));
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("main section"),
+    );
     let observer: IntersectionObserver | null = null;
     const flushSections = () => {
       const now = Date.now();
@@ -181,7 +210,10 @@ export function AnalyticsTracker() {
         const durationMs = now - startedAt;
         if (durationMs >= 1000 && ANALYTICS_COLLECTION.sectionDwell) {
           const index = sections.indexOf(section as HTMLElement);
-          send("section_dwell", { target: sectionName(section as HTMLElement, index), durationMs });
+          send("section_dwell", {
+            target: sectionName(section as HTMLElement, index),
+            durationMs,
+          });
         }
       }
       activeSections.clear();
@@ -197,23 +229,32 @@ export function AnalyticsTracker() {
     document.addEventListener("visibilitychange", onSectionVisibilityChange);
 
     if (ANALYTICS_COLLECTION.sectionDwell && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && document.visibilityState === "visible") {
-            activeSections.set(entry.target, Date.now());
-          } else {
-            const startedAt = activeSections.get(entry.target);
-            if (startedAt !== undefined) {
-              const durationMs = Date.now() - startedAt;
-              if (durationMs >= 1000) {
-                const index = sections.indexOf(entry.target as HTMLElement);
-                send("section_dwell", { target: sectionName(entry.target as HTMLElement, index), durationMs });
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (
+              entry.isIntersecting &&
+              document.visibilityState === "visible"
+            ) {
+              activeSections.set(entry.target, Date.now());
+            } else {
+              const startedAt = activeSections.get(entry.target);
+              if (startedAt !== undefined) {
+                const durationMs = Date.now() - startedAt;
+                if (durationMs >= 1000) {
+                  const index = sections.indexOf(entry.target as HTMLElement);
+                  send("section_dwell", {
+                    target: sectionName(entry.target as HTMLElement, index),
+                    durationMs,
+                  });
+                }
+                activeSections.delete(entry.target);
               }
-              activeSections.delete(entry.target);
             }
           }
-        }
-      }, { threshold: 0.5 });
+        },
+        { threshold: 0.5 },
+      );
       sections.forEach((section) => observer?.observe(section));
     }
 
@@ -231,7 +272,10 @@ export function AnalyticsTracker() {
     const onSubmit = (event: Event) => {
       if (!ANALYTICS_COLLECTION.contactEvents) return;
       const form = event.target;
-      if (form instanceof HTMLFormElement && form.querySelector("#summon-name, #summon-message")) {
+      if (
+        form instanceof HTMLFormElement &&
+        form.querySelector("#summon-name, #summon-message")
+      ) {
         send("contact_submit", { target: "contact-form" });
       }
     };
@@ -248,7 +292,9 @@ export function AnalyticsTracker() {
         }
       }
 
-      const analyticsTarget = target.closest<HTMLElement>("[data-analytics-click]")?.dataset.analyticsClick;
+      const analyticsTarget = target.closest<HTMLElement>(
+        "[data-analytics-click]",
+      )?.dataset.analyticsClick;
       if (analyticsTarget && ANALYTICS_COLLECTION.outboundClicks) {
         send("outbound_click", { target: analyticsTarget });
       }
@@ -268,7 +314,10 @@ export function AnalyticsTracker() {
       flushSections();
       observer?.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
-      document.removeEventListener("visibilitychange", onSectionVisibilityChange);
+      document.removeEventListener(
+        "visibilitychange",
+        onSectionVisibilityChange,
+      );
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("submit", onSubmit, true);
       document.removeEventListener("click", onClick);

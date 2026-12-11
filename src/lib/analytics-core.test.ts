@@ -10,13 +10,18 @@ import { createDailyVisitorHash } from "./analytics-hash.ts";
 describe("stripSourceParameter", () => {
   it("removes only the source tag and preserves other URL state", () => {
     assert.equal(
-      stripSourceParameter("https://dev.dannyobito.com/projects?s=wa&utm_campaign=launch#featured"),
-      "https://dev.dannyobito.com/projects?utm_campaign=launch#featured"
+      stripSourceParameter(
+        "https://dev.dannyobito.com/projects?s=wa&utm_campaign=launch#featured",
+      ),
+      "https://dev.dannyobito.com/projects?utm_campaign=launch#featured",
     );
   });
 
   it("removes an unrecognized source tag too", () => {
-    assert.equal(stripSourceParameter("https://dev.dannyobito.com/?s=unknown"), "https://dev.dannyobito.com/");
+    assert.equal(
+      stripSourceParameter("https://dev.dannyobito.com/?s=unknown"),
+      "https://dev.dannyobito.com/",
+    );
   });
 });
 
@@ -27,14 +32,14 @@ describe("captureAttribution", () => {
       null,
       null,
       "dev.dannyobito.com",
-      100
+      100,
     );
     const refreshed = captureAttribution(
       "https://dev.dannyobito.com/projects",
       null,
       first.attribution,
       "dev.dannyobito.com",
-      200
+      200,
     );
 
     assert.equal(first.attribution.firstSource, "wa");
@@ -44,28 +49,67 @@ describe("captureAttribution", () => {
   });
 
   it("updates latest source without replacing first source", () => {
-    const first = captureAttribution("https://dev.dannyobito.com/?s=wa", null, null, "dev.dannyobito.com", 100);
+    const first = captureAttribution(
+      "https://dev.dannyobito.com/?s=wa",
+      null,
+      null,
+      "dev.dannyobito.com",
+      100,
+    );
     const second = captureAttribution(
       "https://dev.dannyobito.com/?s=li",
       null,
       first.attribution,
       "dev.dannyobito.com",
-      200
+      200,
     );
 
     assert.equal(second.attribution.firstSource, "wa");
     assert.equal(second.attribution.lastSource, "li");
   });
 
+  it("captures Snapchat links tagged with sc and infers Snapchat referrers", () => {
+    const tagged = captureAttribution(
+      "https://dev.dannyobito.com/?s=sc",
+      null,
+      null,
+      "dev.dannyobito.com",
+      100,
+    );
+    const referred = captureAttribution(
+      "https://dev.dannyobito.com/",
+      "https://www.snapchat.com/",
+      null,
+      "dev.dannyobito.com",
+      100,
+    );
+
+    assert.equal(tagged.attribution.firstSource, "sc");
+    assert.equal(referred.attribution.firstSource, "sc");
+    assert.equal(referred.attribution.referrerHost, "www.snapchat.com");
+  });
+
   it("marks a later source change as a touch event only when it changes the latest source", () => {
-    const first = captureAttribution("https://dev.dannyobito.com/?s=wa", null, null, "dev.dannyobito.com", 100);
-    const changed = captureAttribution("https://dev.dannyobito.com/?s=li", null, first.attribution, "dev.dannyobito.com", 200);
+    const first = captureAttribution(
+      "https://dev.dannyobito.com/?s=wa",
+      null,
+      null,
+      "dev.dannyobito.com",
+      100,
+    );
+    const changed = captureAttribution(
+      "https://dev.dannyobito.com/?s=li",
+      null,
+      first.attribution,
+      "dev.dannyobito.com",
+      200,
+    );
     const repeated = captureAttribution(
       "https://dev.dannyobito.com/?s=li",
       null,
       changed.attribution,
       "dev.dannyobito.com",
-      300
+      300,
     );
 
     assert.equal(changed.sourceChanged, true);
@@ -84,7 +128,7 @@ describe("captureAttribution", () => {
       null,
       previous,
       "dev.dannyobito.com",
-      100 + 24 * 60 * 60 * 1000 + 1
+      100 + 24 * 60 * 60 * 1000 + 1,
     );
 
     assert.equal(next.isNewSession, true);
@@ -98,14 +142,14 @@ describe("captureAttribution", () => {
       "https://www.linkedin.com/feed/",
       null,
       "dev.dannyobito.com",
-      100
+      100,
     );
     const internal = captureAttribution(
       "https://dev.dannyobito.com/projects",
       "https://dev.dannyobito.com/",
       linkedIn.attribution,
       "dev.dannyobito.com",
-      200
+      200,
     );
 
     assert.equal(linkedIn.attribution.firstSource, "li");
@@ -115,9 +159,24 @@ describe("captureAttribution", () => {
 
 describe("createDailyVisitorHash", () => {
   it("is stable for the same visitor on one day and rotates on the next", () => {
-    const first = createDailyVisitorHash("203.0.113.10", "Mozilla/5.0 Example", "2026-12-10", "secret");
-    const repeated = createDailyVisitorHash("203.0.113.10", "Mozilla/5.0 Example", "2026-12-10", "secret");
-    const nextDay = createDailyVisitorHash("203.0.113.10", "Mozilla/5.0 Example", "2026-12-11", "secret");
+    const first = createDailyVisitorHash(
+      "203.0.113.10",
+      "Mozilla/5.0 Example",
+      "2026-12-10",
+      "secret",
+    );
+    const repeated = createDailyVisitorHash(
+      "203.0.113.10",
+      "Mozilla/5.0 Example",
+      "2026-12-10",
+      "secret",
+    );
+    const nextDay = createDailyVisitorHash(
+      "203.0.113.10",
+      "Mozilla/5.0 Example",
+      "2026-12-11",
+      "secret",
+    );
 
     assert.equal(first, repeated);
     assert.notEqual(first, nextDay);
@@ -145,12 +204,22 @@ describe("parseTrackingEvent", () => {
 
   it("rejects dashboard and API events and caps dwell time", () => {
     assert.equal(
-      parseTrackingEvent({ eventType: "page_view", path: "/analytics", firstSource: "direct", lastSource: "direct" }),
-      null
+      parseTrackingEvent({
+        eventType: "page_view",
+        path: "/analytics",
+        firstSource: "direct",
+        lastSource: "direct",
+      }),
+      null,
     );
     assert.equal(
-      parseTrackingEvent({ eventType: "page_view", path: "/api/track", firstSource: "direct", lastSource: "direct" }),
-      null
+      parseTrackingEvent({
+        eventType: "page_view",
+        path: "/api/track",
+        firstSource: "direct",
+        lastSource: "direct",
+      }),
+      null,
     );
 
     const event = parseTrackingEvent({

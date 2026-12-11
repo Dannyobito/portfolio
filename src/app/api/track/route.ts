@@ -1,8 +1,6 @@
 import { isIP } from "node:net";
 import { ANALYTICS_COLLECTION } from "@/lib/analytics-config";
-import {
-  parseTrackingEvent,
-} from "@/lib/analytics-core";
+import { parseTrackingEvent } from "@/lib/analytics-core";
 import { createDailyVisitorHash } from "@/lib/analytics-hash";
 import {
   insertAnalyticsEvent,

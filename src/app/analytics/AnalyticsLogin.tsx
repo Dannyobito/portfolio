@@ -34,10 +34,17 @@ export function AnalyticsLogin() {
 
   return (
     <div className="mx-auto w-full max-w-md px-5 py-28 sm:py-36">
-      <p className="font-mono text-xs uppercase tracking-[0.25em] text-faint">private area</p>
+      <p className="font-mono text-xs uppercase tracking-[0.25em] text-faint">
+        private area
+      </p>
       <h1 className="mt-3 text-3xl font-black">Portfolio analytics</h1>
-      <form onSubmit={onSubmit} className="panel mt-8 p-6 [--panel-accent:var(--crimson)]">
-        <label htmlFor="analytics-password" className="block text-sm font-bold">Admin password</label>
+      <form
+        onSubmit={onSubmit}
+        className="panel mt-8 p-6 [--panel-accent:var(--crimson)]"
+      >
+        <label htmlFor="analytics-password" className="block text-sm font-bold">
+          Admin password
+        </label>
         <input
           id="analytics-password"
           type="password"
@@ -47,7 +54,11 @@ export function AnalyticsLogin() {
           onChange={(event) => setPassword(event.target.value)}
           className="mt-3 w-full rounded-md border border-line-field bg-bg px-3 py-2.5 text-sm text-ink outline-none focus:border-crimson"
         />
-        {error && <p role="alert" className="mt-3 text-sm text-crimson">{error}</p>}
+        {error && (
+          <p role="alert" className="mt-3 text-sm text-crimson">
+            {error}
+          </p>
+        )}
         <button
           type="submit"
           disabled={submitting}

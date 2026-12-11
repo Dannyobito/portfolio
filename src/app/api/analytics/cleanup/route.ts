@@ -8,8 +8,14 @@ export async function GET(request: Request): Promise<Response> {
 
   try {
     const deleted = await deleteExpiredAnalytics();
-    return Response.json({ deleted }, { headers: { "Cache-Control": "no-store" } });
+    return Response.json(
+      { deleted },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch {
-    return Response.json({ error: "Analytics cleanup failed." }, { status: 503, headers: { "Cache-Control": "no-store" } });
+    return Response.json(
+      { error: "Analytics cleanup failed." },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
   }
 }

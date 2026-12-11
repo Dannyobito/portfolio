@@ -7,23 +7,38 @@ function safeEqual(left: string, right: string): boolean {
   return timingSafeEqual(leftDigest, rightDigest);
 }
 
-export function verifyAnalyticsPassword(provided: string, expected: string): boolean {
+export function verifyAnalyticsPassword(
+  provided: string,
+  expected: string,
+): boolean {
   return safeEqual(provided, expected);
 }
 
-export function createAnalyticsSession(secret: string, now = Date.now()): string {
+export function createAnalyticsSession(
+  secret: string,
+  now = Date.now(),
+): string {
   const expiresAt = Math.floor(now / 1000) + ANALYTICS_SESSION_MAX_AGE_SECONDS;
-  const signature = createHmac("sha256", secret).update(`analytics-session:${expiresAt}`).digest("hex");
+  const signature = createHmac("sha256", secret)
+    .update(`analytics-session:${expiresAt}`)
+    .digest("hex");
   return `${expiresAt}.${signature}`;
 }
 
-export function verifyAnalyticsSession(token: string, secret: string, now = Date.now()): boolean {
+export function verifyAnalyticsSession(
+  token: string,
+  secret: string,
+  now = Date.now(),
+): boolean {
   const [expiresAtText, signature, extra] = token.split(".");
   if (!expiresAtText || !signature || extra) return false;
 
   const expiresAt = Number(expiresAtText);
-  if (!Number.isInteger(expiresAt) || expiresAt <= Math.floor(now / 1000)) return false;
+  if (!Number.isInteger(expiresAt) || expiresAt <= Math.floor(now / 1000))
+    return false;
 
-  const expected = createHmac("sha256", secret).update(`analytics-session:${expiresAt}`).digest("hex");
+  const expected = createHmac("sha256", secret)
+    .update(`analytics-session:${expiresAt}`)
+    .digest("hex");
   return safeEqual(signature, expected);
 }

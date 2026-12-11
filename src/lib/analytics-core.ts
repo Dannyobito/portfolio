@@ -4,6 +4,7 @@ export const ANALYTICS_SOURCES = {
   chatgpt: { label: "ChatGPT", hosts: ["chatgpt.com", "chat.openai.com"] },
   li: { label: "LinkedIn", hosts: ["linkedin.com", "lnkd.in"] },
   ig: { label: "Instagram", hosts: ["instagram.com"] },
+  sc: { label: "Snapchat", hosts: ["snapchat.com", "t.snapchat.com"] },
   gh: { label: "GitHub", hosts: ["github.com"] },
   wf: { label: "Wellfound", hosts: ["wellfound.com", "angel.co"] },
   em: { label: "Email", hosts: [] },
@@ -55,10 +56,15 @@ export interface TrackingEvent {
 
 function parseSourceCode(value: string | null): AnalyticsSourceCode | null {
   if (!value) return null;
-  return Object.hasOwn(ANALYTICS_SOURCES, value) ? (value as AnalyticsSourceCode) : null;
+  return Object.hasOwn(ANALYTICS_SOURCES, value)
+    ? (value as AnalyticsSourceCode)
+    : null;
 }
 
-function getExternalReferrer(referrer: string | null, siteHostname: string): {
+function getExternalReferrer(
+  referrer: string | null,
+  siteHostname: string,
+): {
   source: AnalyticsSource;
   hostname: string;
 } | null {
@@ -75,7 +81,11 @@ function getExternalReferrer(referrer: string | null, siteHostname: string): {
   if (hostname === siteHost || hostname.endsWith(`.${siteHost}`)) return null;
 
   for (const [code, source] of Object.entries(ANALYTICS_SOURCES)) {
-    if (source.hosts.some((host) => hostname === host || hostname.endsWith(`.${host}`))) {
+    if (
+      source.hosts.some(
+        (host) => hostname === host || hostname.endsWith(`.${host}`),
+      )
+    ) {
       return { source: code as AnalyticsSourceCode, hostname };
     }
   }
@@ -94,23 +104,29 @@ export function captureAttribution(
   referrer: string | null,
   existing: SessionAttribution | null,
   siteHostname: string,
-  now: number
+  now: number,
 ): AttributionCapture {
   const url = new URL(currentUrl);
   const taggedSource = parseSourceCode(url.searchParams.get("s"));
   const externalReferrer = getExternalReferrer(referrer, siteHostname);
   const incomingSource = taggedSource ?? externalReferrer?.source ?? null;
-  const isNewSession = !existing || now - existing.firstSeenAt > 24 * 60 * 60 * 1000;
+  const isNewSession =
+    !existing || now - existing.firstSeenAt > 24 * 60 * 60 * 1000;
   const priorAttribution = isNewSession ? null : existing;
-  const currentSource = incomingSource ?? priorAttribution?.lastSource ?? "direct";
-  const sourceChanged = !isNewSession && incomingSource !== null && incomingSource !== priorAttribution?.lastSource;
+  const currentSource =
+    incomingSource ?? priorAttribution?.lastSource ?? "direct";
+  const sourceChanged =
+    !isNewSession &&
+    incomingSource !== null &&
+    incomingSource !== priorAttribution?.lastSource;
 
   return {
     attribution: {
       firstSource: priorAttribution?.firstSource ?? currentSource,
       lastSource: currentSource,
       firstSeenAt: priorAttribution?.firstSeenAt ?? now,
-      referrerHost: priorAttribution?.referrerHost ?? externalReferrer?.hostname ?? null,
+      referrerHost:
+        priorAttribution?.referrerHost ?? externalReferrer?.hostname ?? null,
     },
     cleanedUrl: stripSourceParameter(currentUrl),
     isNewSession,
@@ -134,7 +150,15 @@ function parseReferrerHost(value: unknown): string | null {
 
   try {
     const url = new URL(`https://${value}`);
-    if (url.username || url.password || url.port || url.pathname !== "/" || url.search || url.hash) return null;
+    if (
+      url.username ||
+      url.password ||
+      url.port ||
+      url.pathname !== "/" ||
+      url.search ||
+      url.hash
+    )
+      return null;
     return url.hostname.toLowerCase();
   } catch {
     return null;
@@ -145,12 +169,21 @@ export function parseTrackingEvent(value: unknown): TrackingEvent | null {
   if (!value || typeof value !== "object") return null;
 
   const candidate = value as Record<string, unknown>;
-  if (!ANALYTICS_EVENT_TYPES.includes(candidate.eventType as AnalyticsEventType)) return null;
+  if (
+    !ANALYTICS_EVENT_TYPES.includes(candidate.eventType as AnalyticsEventType)
+  )
+    return null;
   if (typeof candidate.path !== "string") return null;
 
   const path = candidate.path.split(/[?#]/, 1)[0].trim();
-  if (!path.startsWith("/") || path.startsWith("//") || path.length > 240) return null;
-  if (path === "/analytics" || path.startsWith("/analytics/") || path.startsWith("/api/")) return null;
+  if (!path.startsWith("/") || path.startsWith("//") || path.length > 240)
+    return null;
+  if (
+    path === "/analytics" ||
+    path.startsWith("/analytics/") ||
+    path.startsWith("/api/")
+  )
+    return null;
 
   const durationMs = Number(candidate.durationMs);
   const scrollDepth = Number(candidate.scrollDepth);
@@ -160,12 +193,16 @@ export function parseTrackingEvent(value: unknown): TrackingEvent | null {
     eventType: candidate.eventType as AnalyticsEventType,
     path,
     target: parseTarget(candidate.target),
-    durationMs: Number.isFinite(durationMs) ? Math.min(Math.max(0, Math.round(durationMs)), 600_000) : null,
+    durationMs: Number.isFinite(durationMs)
+      ? Math.min(Math.max(0, Math.round(durationMs)), 600_000)
+      : null,
     scrollDepth: [25, 50, 75, 90].includes(scrollDepth) ? scrollDepth : null,
     firstSource: parseAnalyticsSource(candidate.firstSource),
     lastSource: parseAnalyticsSource(candidate.lastSource),
     referrerHost: parseReferrerHost(candidate.referrerHost),
-    viewport: viewport === "small" || viewport === "medium" || viewport === "large" ? viewport : null,
+    viewport:
+      viewport === "small" || viewport === "medium" || viewport === "large"
+        ? viewport
+        : null,
   };
 }
-

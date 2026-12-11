@@ -29,7 +29,9 @@ export function Channels() {
             data-analytics-click="copy-email"
             className="panel group p-5 text-left transition-all duration-300 [--panel-accent:var(--cyan)] hover:-translate-y-1"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">email</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
+              email
+            </p>
             <p className="mt-2 truncate text-sm font-bold transition-colors group-hover:text-cyan">
               {site.email}
             </p>
@@ -45,7 +47,9 @@ export function Channels() {
             rel="noreferrer noopener"
             className="panel group p-5 transition-all duration-300 hover:-translate-y-1"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">{s.label}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
+              {s.label}
+            </p>
             <p className="mt-2 truncate text-sm font-bold transition-colors group-hover:text-crimson">
               @{s.handle}
             </p>
@@ -53,12 +57,15 @@ export function Channels() {
               open channel →
             </p>
           </a>
-        )
+        ),
       )}
       <Link
         href="/resume"
-        className="panel group p-5 [--panel-accent:var(--ember)] transition-all duration-300 hover:-translate-y-1">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">Resume</p>
+        className="panel group p-5 [--panel-accent:var(--ember)] transition-all duration-300 hover:-translate-y-1"
+      >
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
+          Resume
+        </p>
         <p className="mt-2 truncate text-sm font-bold transition-colors group-hover:text-ember">
           the full dossier
         </p>
